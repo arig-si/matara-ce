@@ -56,7 +56,6 @@ Prerequisites: Docker with Compose, and a running Docker daemon.
 |---|---|
 | [matara](https://github.com/arig-si/matara) | The engine: Work Orders, Floors, Stations and History over REST, SSE and WebSocket. |
 | [matarunner](https://github.com/arig-si/matarunner) | The runner that runs an agent session for a Station. |
-| [matara-floor-services](https://github.com/arig-si/matara-floor-services) | Per-Floor services for Stations. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: work with a Matara from the terminal, including `matara docker up` for a local install. |
 | [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |
 
