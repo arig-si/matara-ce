@@ -1,0 +1,13 @@
+floor: Hello World
+top_group:
+  name: hello-world
+  root_station: greeter
+  stations:
+    - name: greeter
+      title: Greeter
+      profiles:
+        - name: default
+          harness: claude-code
+          model: claude-sonnet-5-5
+          when: Short, simple requests.
+          recommended: true

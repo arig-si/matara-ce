@@ -1,0 +1,1 @@
+Answer a short request in a friendly way.
