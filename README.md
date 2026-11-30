@@ -1,12 +1,12 @@
 # Matara Community Edition
 
-The development environment for Matara CE's components. Matara itself is used through its REST API and the `matara` command.
+The development environment for Matara CE's components. Matara is used through its screens in the browser, its REST API and the `matara` command.
 
 Status: early preview. Expect breaking changes.
 
 ## Quickstart
 
-Prerequisites: Docker with Compose, and a running Docker daemon.
+Prerequisites: Docker with Compose (2.24 or newer) and a running Docker daemon.
 
 1. Install the `matara` CLI.
 
@@ -18,27 +18,34 @@ Prerequisites: Docker with Compose, and a running Docker daemon.
 
    ```sh
    matara docker up
+   matara docker status
    ```
 
-3. Let the runners use your Claude account:
+   The CLI saves the address and an owner API token for the commands below.
+
+3. Give the runners access to a model by pointing them at a model proxy you run (the URL must be reachable from the runner containers):
 
    ```sh
-   matara docker login claude
+   matara docker up --model-proxy http://proxy.example.com:8317 /path/to/proxy-key
    ```
 
-4. Load the example Floor and make it the default:
+   Pass `--model-proxy` each time you start the stack. Without it, `matara docker up` uses the built-in proxy; `matara docker login claude` signs that proxy in (see the [CLI README](https://github.com/arig-si/matara-cli#start-a-local-matara)).
+
+4. Open the screens for Floors and Work Orders at <http://localhost:18080>. On the first start, Matara creates the owner `owner@example.com` and prints the path to the sign-in password, by default `~/.matara/docker/secrets/owner-password`.
+
+5. Load the example Floor:
 
    ```sh
-   matara floor load floors/hello-world --make-default
+   matara floor load floors/hello-world
    ```
 
-5. Create a Work Order on it:
+6. Create a Work Order on it. The command shows a summary and asks you to confirm, then follows the Work Order until it ends or needs you:
 
    ```sh
    matara wo create floors/hello-world/work-orders/say-hello.md
    ```
 
-6. See how it is going and, when it is done, what came back:
+7. Check on it and, when it is done, download what came back:
 
    ```sh
    matara wo list
@@ -54,10 +61,10 @@ Prerequisites: Docker with Compose, and a running Docker daemon.
 
 | Component | Description |
 |---|---|
-| [matara](https://github.com/arig-si/matara) | The engine: Work Orders, Floors, Stations and History over REST, SSE and WebSocket. |
-| [matarunner](https://github.com/arig-si/matarunner) | The runner that runs an agent session for a Station. |
-| [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: work with a Matara from the terminal, including `matara docker up` for a local install. |
-| [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |
+| [matara](https://github.com/arig-si/matara) | Coordinates work across agents: submit a brief and budget, then follow assignments, questions, spending and results in the web interface; also provides the APIs. |
+| [matarunner](https://github.com/arig-si/matarunner) | Executes one Work Item on behalf of its supplying Station, driving the agent harness and reporting progress, usage and transcripts. |
+| [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors, submit and follow Work Orders, and act on deliveries. |
+| [matara-docker](https://github.com/arig-si/matara-docker) | Runs Work Items in Docker containers on one machine. |
 
 Questions, ideas and feedback: [Discussions](https://github.com/arig-si/matara-ce/discussions).
 
