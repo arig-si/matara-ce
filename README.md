@@ -10,9 +10,11 @@ Prerequisites: Docker with Compose (2.24 or newer) and a running Docker daemon.
 
 1. Install the `matara` CLI.
 
-   TODO: install one-liner (published binaries coming)
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/arig-si/matara-cli/main/install.sh | sh
+   ```
 
-   Until then: `cargo install --git https://github.com/arig-si/matara-cli`
+   It installs the latest release for macOS or Linux (x86_64 or arm64) into `~/.local/bin`, without sudo. Binaries and checksums are on the [releases page](https://github.com/arig-si/matara-cli/releases).
 
 2. Start a local Matara in Docker:
 
