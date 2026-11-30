@@ -1,83 +1,56 @@
 # Matara Community Edition
 
-Start here to install and try Matara. The quickstart below takes you from nothing to a finished Work Order. Matara is used through its screens in the browser, its REST API and the `matara` command.
+> **Looking to install and use Matara?** Go to **[arig-si.github.io](https://arig-si.github.io)** for the install, the quickstart and the guides.
 
-This repository also holds the example Floors and is the development environment for Matara's components (see [Develop Matara](#develop-matara)). You don't need to know the components to use Matara.
+This repository is the development environment for Matara Community Edition. It brings Matara's open components together in one checkout and holds the example Floors.
 
 Status: early preview. Expect breaking changes.
 
-## Quickstart
+## Set up
 
-Prerequisites: Docker with Compose (2.24 or newer) and a running Docker daemon.
+You need git and [Task](https://taskfile.dev). The repository's `mise.toml` pins Task, so `mise install` gets it for you.
 
-1. Install the `matara` CLI.
+```sh
+git clone https://github.com/arig-si/matara-ce
+cd matara-ce
+task setup
+```
 
-   ```sh
-   curl -fsSL https://raw.githubusercontent.com/arig-si/matara-cli/main/install.sh | sh
-   ```
+`task setup` clones each component listed in [`components.yaml`](components.yaml) into `components/<name>`. The `components/` folder is ignored by this repository, so every checkout has its own clones.
 
-   It installs the latest release for macOS or Linux (x86_64 or arm64) into `~/.local/bin`, without sudo. Binaries and checksums are on the [releases page](https://github.com/arig-si/matara-cli/releases).
+| Command | What it does |
+|---|---|
+| `task setup` | Sets up the development environment and clones the missing components |
+| `task components` | Clones the missing components only |
+| `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
 
-2. Start a local Matara in Docker:
-
-   ```sh
-   matara docker up
-   matara docker status
-   ```
-
-   The CLI saves the address and an owner API token for the commands below.
-
-3. Give the runners access to a model by pointing them at a model proxy you run (the URL must be reachable from the runner containers):
-
-   ```sh
-   matara docker up --model-proxy http://proxy.example.com:8317 /path/to/proxy-key
-   ```
-
-   Pass `--model-proxy` each time you start the stack. Without it, `matara docker up` uses the built-in proxy; `matara docker login claude` signs that proxy in (see the [CLI README](https://github.com/arig-si/matara-cli#start-a-local-matara)).
-
-4. Open the screens for Floors and Work Orders at <http://localhost:18080>. On the first start, Matara creates the owner `owner@example.com` and prints the path to the sign-in password, by default `~/.matara/docker/secrets/owner-password`.
-
-5. Get the example Floor and load it:
-
-   ```sh
-   git clone https://github.com/arig-si/matara-ce
-   cd matara-ce
-   matara floor load floors/hello-world
-   ```
-
-6. Create a Work Order on it. The command shows a summary and asks you to confirm, then follows the Work Order until it ends or needs you:
-
-   ```sh
-   matara wo create floors/hello-world/work-orders/say-hello.md
-   ```
-
-7. Check on it and, when it is done, download what came back:
-
-   ```sh
-   matara wo list
-   matara wo show <id> --watch
-   matara wo download <id>
-   ```
-
-   The Work Order's id is in the output of `wo create` and in `wo list`.
-
-## Examples
-
-- [floors/hello-world](floors/hello-world): one Station that answers a short request.
-
-## Develop Matara
-
-Matara is made of these components. The `matara` command downloads and runs them for you, so you only need them to change Matara itself.
+## Components
 
 | Component | Description |
 |---|---|
-| [matara](https://github.com/arig-si/matara) | Coordinates work across agents: submit a brief and budget, then follow assignments, questions, spending and results in the web interface; also provides the APIs. |
-| [matarunner](https://github.com/arig-si/matarunner) | Executes one Work Item on behalf of its supplying Station, driving the agent harness and reporting progress, usage and transcripts. |
-| [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors, submit and follow Work Orders, and act on deliveries. |
-| [matara-docker](https://github.com/arig-si/matara-docker) | Runs Work Items in Docker containers on one machine. |
+| [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
+| [matarunner](https://github.com/arig-si/matarunner) | Runs one Work Item as a Station Worker, driving the agent harness and reporting progress, usage and transcripts. |
+| [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors and work with Work Orders. |
+| [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |
 
-Questions, ideas and feedback: [Discussions](https://github.com/arig-si/matara-ce/discussions).
+Each component's README says how to build and test it.
 
-Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) (DCO sign-off required).
+## Making a change
 
-License: Apache-2.0. Copyright Engineering Freedom Ltd.
+- Change a component in `components/<name>`. Branch off `main` before you change anything.
+- Commit with `git commit -s` (see [Sign your commits](CONTRIBUTING.md#sign-your-commits-dco)), push your branch to the component's repository and open a pull request there.
+- Changes to this repository itself (the Taskfile, scripts, example Floors, this README) are pull requests here.
+
+[AGENTS.md](AGENTS.md) has the same rules for coding agents working in this checkout.
+
+## Example Floors
+
+- [floors/hello-world](floors/hello-world): one Station that answers a short request. The [quickstart](https://arig-si.github.io/getting-started/quickstart/) runs it.
+
+## Feedback
+
+Questions, ideas and bug reports: [Discussions](https://github.com/arig-si/matara-ce/discussions). Security issues: report them privately through the affected repository's Security tab.
+
+## License
+
+Apache-2.0. Copyright Engineering Freedom Ltd. Contributions are accepted under the same licence with a DCO sign-off; see [CONTRIBUTING.md](CONTRIBUTING.md).
