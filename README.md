@@ -1,6 +1,8 @@
 # Matara Community Edition
 
-The development environment for Matara CE's components. Matara is used through its screens in the browser, its REST API and the `matara` command.
+Start here to install and try Matara. The quickstart below takes you from nothing to a finished Work Order. Matara is used through its screens in the browser, its REST API and the `matara` command.
+
+This repository also holds the example Floors and is the development environment for Matara's components (see [Develop Matara](#develop-matara)). You don't need to know the components to use Matara.
 
 Status: early preview. Expect breaking changes.
 
@@ -35,9 +37,11 @@ Prerequisites: Docker with Compose (2.24 or newer) and a running Docker daemon.
 
 4. Open the screens for Floors and Work Orders at <http://localhost:18080>. On the first start, Matara creates the owner `owner@example.com` and prints the path to the sign-in password, by default `~/.matara/docker/secrets/owner-password`.
 
-5. Load the example Floor:
+5. Get the example Floor and load it:
 
    ```sh
+   git clone https://github.com/arig-si/matara-ce
+   cd matara-ce
    matara floor load floors/hello-world
    ```
 
@@ -60,6 +64,10 @@ Prerequisites: Docker with Compose (2.24 or newer) and a running Docker daemon.
 ## Examples
 
 - [floors/hello-world](floors/hello-world): one Station that answers a short request.
+
+## Develop Matara
+
+Matara is made of these components. The `matara` command downloads and runs them for you, so you only need them to change Matara itself.
 
 | Component | Description |
 |---|---|
