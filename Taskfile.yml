@@ -1,0 +1,20 @@
+version: '3'
+
+silent: true
+
+tasks:
+  setup:
+    desc: Set up the development environment, cloning the missing components into components/ (needs only git)
+    cmds:
+      - task: components
+
+  components:
+    desc: Clone the missing components into components/, needing only git
+    cmds:
+      - scripts/components.sh
+
+  fetch:
+    desc: Fetch every component and fast-forward the ones that can
+    aliases: [components:pull]
+    cmds:
+      - scripts/fetch.sh

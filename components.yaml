@@ -1,0 +1,9 @@
+components:
+  - name: matara
+    url: https://github.com/arig-si/matara.git
+  - name: matarunner
+    url: https://github.com/arig-si/matarunner.git
+  - name: matara-cli
+    url: https://github.com/arig-si/matara-cli.git
+  - name: matara-docker
+    url: https://github.com/arig-si/matara-docker.git
