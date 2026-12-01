@@ -9,7 +9,8 @@ What changed in each Matara release, for people who run Matara. The component re
 - **Station setup scripts:** a Station can run a script before its harness starts. If the script fails, the Work Item is held and shows the end of its output.
 - **GitHub:** `matara docker up --extension github` runs the GitHub Extension, which gives Stations short-lived GitHub tokens.
 - **Transcripts** hold one line per agent message instead of one per streamed piece.
-- **Upgrading:** upgrade matara-docker and the matarunner image together, and rebuild Station images built on an older matarunner image. Matara encrypts secrets with `MATARA_SECRETS_KEY`; `matara docker up` creates it for a local stack.
+- **Station images** no longer need the runner inside them: Matara mounts the runner into each Station container and starts it itself, so any compatible Linux image works. The image's ENTRYPOINT and CMD do not run; use a Station setup script instead. An image that cannot run the runner, such as stock Alpine, is held with an explanation.
+- **Upgrading:** upgrade matara-docker and the matarunner image together. Matara encrypts secrets with `MATARA_SECRETS_KEY`; `matara docker up` creates it for a local stack.
 
 ## [0.2.0] - 2026-12-01
 
