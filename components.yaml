@@ -7,3 +7,5 @@ components:
     url: https://github.com/arig-si/matara-cli.git
   - name: matara-docker
     url: https://github.com/arig-si/matara-docker.git
+  - name: matara-ext-github
+    url: https://github.com/arig-si/matara-ext-github.git

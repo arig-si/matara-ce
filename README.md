@@ -32,6 +32,7 @@ task setup
 | [matarunner](https://github.com/arig-si/matarunner) | Runs one Work Item as a Station Worker, driving the agent harness and reporting progress, usage and transcripts. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors and work with Work Orders. |
 | [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |
+| [matara-ext-github](https://github.com/arig-si/matara-ext-github) | The GitHub Extension: gives Stations short-lived GitHub tokens for the repositories their Floor declares. |
 
 Each component's README says how to build and test it.
 
