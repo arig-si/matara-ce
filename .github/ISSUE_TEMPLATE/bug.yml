@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in Matara does not work as described.
+labels: [bug]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Where you saw the problem. Pick "Not sure" if you don't know.
+      options:
+        - Not sure
+        - matara (engine, web screens, REST API)
+        - matarunner (runs a Work Item with a harness)
+        - matara-docker (starts runner containers)
+        - matara-cli (the matara command)
+        - Website and docs
+        - Example Floors
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `matara --version`, and the image tag if you set one.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Paste commands and output. Remove tokens, passwords and secret values.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system, CPU architecture and Docker version.

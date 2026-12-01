@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/arig-si/matara-ce/discussions
+    about: Ask how to do something, or talk an idea through before filing it.
+  - name: Security problem
+    url: https://github.com/arig-si/matara-ce#feedback
+    about: Do not open an issue. Report it privately through the affected component repository's Security tab.

@@ -1,0 +1,25 @@
+name: Idea or request
+description: Something Matara should do, or do differently.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Not sure
+        - matara (engine, web screens, REST API)
+        - matarunner (runs a Work Item with a harness)
+        - matara-docker (starts runner containers)
+        - matara-cli (the matara command)
+        - Website and docs
+        - Example Floors
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The work you are trying to get done, and where Matara gets in the way.
+    validations:
+      required: true
