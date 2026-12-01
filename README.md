@@ -49,7 +49,7 @@ Each component's README says how to build and test it.
 
 ## Feedback
 
-Questions, ideas and bug reports: [Discussions](https://github.com/arig-si/matara-ce/discussions). Security issues: report them privately through the affected repository's Security tab.
+Bug reports and requests for any of Matara's open components go to this repository's [Issues](https://github.com/arig-si/matara-ce/issues); the component repositories do not take issues. Questions and open-ended ideas: [Discussions](https://github.com/arig-si/matara-ce/discussions). Security problems: report them privately through the affected repository's Security tab.
 
 ## License
 
