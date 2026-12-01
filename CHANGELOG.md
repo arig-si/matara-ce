@@ -1,0 +1,16 @@
+# Matara releases
+
+What changed in each Matara release, for people who run Matara. The component repositories have the full lists in their own CHANGELOG.md files: [matara](https://github.com/arig-si/matara/blob/main/CHANGELOG.md), [matarunner](https://github.com/arig-si/matarunner/blob/main/CHANGELOG.md), [matara-docker](https://github.com/arig-si/matara-docker/blob/main/CHANGELOG.md) and [matara-cli](https://github.com/arig-si/matara-cli/blob/main/CHANGELOG.md).
+
+## [Unreleased]
+
+- **MCP servers:** Stations can use MCP servers, with Floor secrets stored encrypted by Matara.
+- **Extensions:** Stations can call services registered with Matara, which holds their keys.
+- **Station setup scripts:** a Station can run a script before its harness starts. If the script fails, the Work Item is held and shows the end of its output.
+- **GitHub:** `matara docker up --extension github` runs the GitHub Extension, which gives Stations short-lived GitHub tokens.
+- **Transcripts** hold one line per agent message instead of one per streamed piece.
+- **Upgrading:** upgrade matara-docker and the matarunner image together, and rebuild Station images built on an older matarunner image. Matara encrypts secrets with `MATARA_SECRETS_KEY`; `matara docker up` creates it for a local stack.
+
+## [0.2.0] - 2026-12-01
+
+Changes up to this version are not listed here.
