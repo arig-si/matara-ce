@@ -4,6 +4,8 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
 - **MCP servers:** Stations can use MCP servers, with Floor secrets stored encrypted by Matara.
 - **Extensions:** Stations can call services registered with Matara, which holds their keys.
 - **Station setup scripts:** a Station can run a script before its harness starts. If the script fails, the Work Item is held and shows the end of its output.
