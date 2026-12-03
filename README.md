@@ -23,6 +23,9 @@ task setup
 | `task setup` | Sets up the development environment and clones the missing components |
 | `task components` | Clones the missing components only |
 | `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
+| `task update` | Updates the local Matara in Docker to the code checked out under `components/` |
+
+`task update` needs a stack started by `matara docker up` and the `matara` command. It builds the images from your checkouts, including uncommitted changes, backs up the database to `~/.matara/docker/backups/` and restarts the stack on those images. It stops each runner still on an older version, interrupting any turn in progress. Its volumes are kept, and Matara starts it again when its Work Item needs it. A later plain `matara docker up` puts the stack back on the release images.
 
 ## Components
 
