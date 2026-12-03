@@ -18,3 +18,8 @@ tasks:
     aliases: [components:pull]
     cmds:
       - scripts/fetch.sh
+
+  update:
+    desc: Update the local Matara in Docker to the code checked out under components/
+    cmds:
+      - scripts/update.sh
