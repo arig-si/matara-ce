@@ -3,20 +3,15 @@ defmodule Acceptance.Stack do
 
   alias Acceptance.Matara
 
-  @port 28080
+  @name "acceptance"
 
-  def target, do: "acceptance"
+  def target, do: @name
 
-  def up?, do: File.exists?(Matara.path()) and listening?()
-
-  defp listening? do
-    case :gen_tcp.connect(~c"localhost", @port, [], 2_000) do
-      {:ok, socket} ->
-        :gen_tcp.close(socket)
-        true
-
-      {:error, _} ->
-        false
-    end
+  def up? do
+    File.exists?(Matara.path()) and
+      match?(
+        {:ok, %{"data" => %{"running" => true}}},
+        Matara.run(~w[docker status --name #{@name}])
+      )
   end
 end

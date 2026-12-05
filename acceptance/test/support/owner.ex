@@ -3,5 +3,5 @@ defmodule Acceptance.Owner do
 
   alias Acceptance.{Matara, Stack}
 
-  def matara(args), do: Matara.run(Stack.target(), args)
+  def matara(args), do: Matara.run!(["--target", Stack.target() | args])
 end
