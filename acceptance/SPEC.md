@@ -15,9 +15,16 @@
 - The suite SHOULD be readable.
 - The suite SHOULD function as an executable specification of the system.
 - The suite SHOULD separate areas of concern into designated areas of its codebase.
-- The suite SHOULD drive the system through APIs the components expose, either actor APIs or test-specific APIs.
+- The suite SHOULD drive the system through the components' real APIs as much as possible.
 - The suite MAY use previously compiled artifacts for components that sit on a released version, building only what differs.
 - The suite MAY support running a single area of concern for faster iteration.
+
+## Out of scope
+
+- When the suite runs in GitHub Actions, and whether a failure blocks a merge.
+- What to do about a test that fails only sometimes.
+- What a failed test hands to whoever has to find out why.
+- When a new test gets added, and who decides a path is critical.
 
 ## Decisions
 
@@ -55,3 +62,17 @@
 - Areas SHOULD be divided by what the product does, not by component or surface.
 - The top level is open. A new top-level area MAY be added for tests that do not fit, such as system-level behavior, error conditions, or behavior that exists on one surface only.
 - A behavior is not required to be tested on every surface. Testing it through one tool its actor would use is enough. It MAY be tested on another surface as well when that matters.
+
+### Language
+
+- The language SHOULD be the most expressive one with the least ceremony, so a test reads as what it says.
+- The language SHOULD have a concurrency model that composes well for tests in parallel.
+- The suite is written in Elixir with ExUnit. This is a first try and may be revisited.
+
+### First critical paths
+
+1. A new system comes up and its owner signs in.
+2. An owner creates a Floor.
+3. Work submitted to a Floor runs to the end, with the scripted agent doing the work.
+4. A Station asks a question and a human answers it, and the work continues.
+5. A Station needs approval for an action, and a human allows or rejects it.
