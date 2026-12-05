@@ -42,3 +42,16 @@
 - A GitHub Actions run always starts from scratch. A developer may keep the stack up all day, and SHOULD restart it from scratch when big things change.
 - A Floor SHOULD be the unit of isolation between tests.
 - Tests that touch instance-wide state SHOULD run in sequence, and MAY be run less often than the rest.
+
+### Tests
+
+- A test is code, and is first of all a test. It SHOULD be clean and well organized.
+- The tests also serve as documentation. The likely readers are a contributor and an agent working for a user of Matara, who reads a test to see exactly what is supported.
+- Tests SHOULD use the glossary of the system under test where possible.
+
+### Scope and organization
+
+- The suite covers the product's critical paths: the few behaviors the business cares about most. It is not expected to grow with every PR.
+- Areas SHOULD be divided by what the product does, not by component or surface.
+- The top level is open. A new top-level area MAY be added for tests that do not fit, such as system-level behavior, error conditions, or behavior that exists on one surface only.
+- A behavior is not required to be tested on every surface. Testing it through one tool its actor would use is enough. It MAY be tested on another surface as well when that matters.
