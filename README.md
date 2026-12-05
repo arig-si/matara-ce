@@ -34,10 +34,11 @@ task setup
 
 ## Acceptance suite
 
-[`acceptance/`](acceptance) holds the tests of the components working together, written in Elixir with ExUnit. It is new: it has no real tests yet.
+[`acceptance/`](acceptance) holds the tests of the components working together, written in Elixir with ExUnit. The suite runs against the [acceptance stack](#acceptance-stack), which must be up: when it is not, the suite stops before any test starts.
 
 ```sh
 mise install
+task acceptance:up
 task acceptance
 ```
 

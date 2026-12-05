@@ -19,7 +19,8 @@ A way to bring the acceptance stack up from scratch out of the checked-out compo
 
 - [x] Named stacks in `matara-cli` (arig-si/matara-cli#13)
 - [x] Bring the acceptance stack up and take it down
-- [ ] The first real test: the system is up and its owner signs in
+- [x] The first real test: the owner of a new system uses it through the CLI
+- [ ] The owner signs in through the web application
 
 ## 3. The same thing in GitHub Actions
 
