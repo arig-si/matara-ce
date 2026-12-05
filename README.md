@@ -8,11 +8,12 @@ Status: early preview. Expect breaking changes.
 
 ## Set up
 
-You need git and [Task](https://taskfile.dev). The repository's `mise.toml` pins Task, and the Erlang and Elixir that the [acceptance suite](#acceptance-suite) needs, so `mise install` gets them for you.
+You need `git` and [`mise`](https://mise.jdx.dev) installed. `mise install` gets the rest; see [`mise.toml`](mise.toml) for details.
 
 ```sh
 git clone https://github.com/arig-si/matara-ce
 cd matara-ce
+mise install
 task setup
 ```
 
