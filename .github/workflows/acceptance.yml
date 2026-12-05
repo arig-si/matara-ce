@@ -1,0 +1,36 @@
+name: Acceptance
+
+# Runs the acceptance suite from a clean runner, with the tasks a developer
+# runs, so that breaking those tasks shows up as a failing run. Each component
+# is tested at the default branch `task setup` clones. See acceptance/SPEC.md.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install mise
+        uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+      - run: mise install
+      - run: task setup
+      # Rust comes from the runner's rustup, which installs the version
+      # matara-cli pins.
+      - run: task acceptance:up
+      - run: task acceptance
+      - name: task acceptance:down
+        if: always()
+        run: task acceptance:down

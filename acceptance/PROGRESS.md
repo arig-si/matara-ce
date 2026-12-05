@@ -26,6 +26,12 @@ A way to bring the acceptance stack up from scratch out of the checked-out compo
 
 Right away, while there is one test. This is where we learn how long setup really takes and what differs from a Mac, before the suite is big enough for that to hurt.
 
+One pull request:
+
+- [x] A workflow that runs the suite from a clean runner with the developer's tasks, on pull requests and by hand.
+- [x] Say in the README that the suite runs in GitHub Actions, and on what.
+- [x] Measure how long each step takes on a cold runner, and find what differs on Linux.
+
 ## 4. Creating a Floor
 
 The second critical path. Here the suite learns how a test acts as a person using the CLI, and how each test gets a Floor of its own.
