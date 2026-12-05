@@ -38,14 +38,6 @@ mise install
 task acceptance
 ```
 
-Arguments after `--` go to `mix test`, with paths relative to `acceptance/`:
-
-```sh
-task acceptance -- test/acceptance_test.exs
-task acceptance -- test/acceptance_test.exs:4
-task acceptance -- --only some_tag
-```
-
 ## Components
 
 | Component | Description |
