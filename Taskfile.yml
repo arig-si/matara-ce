@@ -2,6 +2,11 @@ version: '3'
 
 silent: true
 
+includes:
+  acceptance:
+    taskfile: ./acceptance/tasks.yaml
+    dir: ./acceptance
+
 tasks:
   setup:
     desc: Set up the development environment, cloning the missing components into components/ (needs only git)
@@ -23,19 +28,3 @@ tasks:
     desc: Update the local Matara in Docker to the code checked out under components/
     cmds:
       - scripts/update.sh
-
-  acceptance:
-    desc: Run the acceptance suite, passing arguments after -- to mix test
-    dir: acceptance
-    cmds:
-      - mix test {{.CLI_ARGS}}
-
-  acceptance:up:
-    desc: Build the checkouts under components/ and start the acceptance stack on them, from scratch
-    cmds:
-      - scripts/acceptance.sh up
-
-  acceptance:down:
-    desc: Stop the acceptance stack and delete everything it keeps, without asking
-    cmds:
-      - scripts/acceptance.sh down

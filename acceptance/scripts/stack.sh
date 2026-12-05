@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Brings up the acceptance suite's own stack, built from the code checked out under components/, and
 # takes it down again. `up` starts from scratch; `down` deletes everything the stack keeps.
-source "$(dirname "$0")/lib.sh"
-source "$(dirname "$0")/images.sh"
+source "$(dirname "$0")/../../scripts/lib.sh"
+source "$(dirname "$0")/../../scripts/images.sh"
 
 # One fixed stack beside the developer's. Its name gives its Docker Compose project, network and
 # target. Every `matara docker` call names it and its folder, whatever MATARA_STACK_* says.
@@ -64,7 +64,8 @@ down() {
 }
 
 case ${1-} in
+  build_cli) build_cli ;;
   up) up ;;
   down) down ;;
-  *) die "usage: $0 up|down" ;;
+  *) die "usage: $0 build_cli|up|down" ;;
 esac
