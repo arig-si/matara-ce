@@ -8,10 +8,10 @@ A small Elixir project inside `matara-ce` with one trivial test, so there is a p
 
 One pull request:
 
-- [ ] Pin Erlang and Elixir for `matara-ce`, at the versions `matara` uses.
-- [ ] Create the Elixir project in `acceptance/` with one trivial passing test.
-- [ ] Add a task that runs the suite and passes a file or a tag through to the test runner.
-- [ ] Say how to run it in the README, and add `acceptance/AGENTS.md` pointing at `SPEC.md` and `PROGRESS.md`.
+- [x] Pin Erlang and Elixir for `matara-ce`, at the versions `matara` uses.
+- [x] Create the Elixir project in `acceptance/` with one trivial passing test.
+- [x] Add a task that runs the suite and passes a file or a tag through to the test runner.
+- [x] Say how to run it in the README, and add `acceptance/AGENTS.md` pointing at `SPEC.md` and `PROGRESS.md`.
 
 ## 2. A stack to test against
 

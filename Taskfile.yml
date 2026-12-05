@@ -23,3 +23,9 @@ tasks:
     desc: Update the local Matara in Docker to the code checked out under components/
     cmds:
       - scripts/update.sh
+
+  acceptance:
+    desc: Run the acceptance suite, passing arguments after -- to mix test
+    dir: acceptance
+    cmds:
+      - mix test {{.CLI_ARGS}}
