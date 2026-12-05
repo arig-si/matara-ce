@@ -8,11 +8,12 @@ Status: early preview. Expect breaking changes.
 
 ## Set up
 
-You need git and [Task](https://taskfile.dev). The repository's `mise.toml` pins Task, so `mise install` gets it for you.
+You need `git` and [`mise`](https://mise.jdx.dev) installed. `mise install` gets the rest; see [`mise.toml`](mise.toml) for details.
 
 ```sh
 git clone https://github.com/arig-si/matara-ce
 cd matara-ce
+mise install
 task setup
 ```
 
@@ -24,8 +25,18 @@ task setup
 | `task components` | Clones the missing components only |
 | `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
 | `task update` | Updates the local Matara in Docker to the code checked out under `components/` |
+| `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
 
 `task update` needs a stack started by `matara docker up` and the `matara` command. It builds the images from your checkouts, including uncommitted changes, backs up the database to `~/.matara/docker/backups/` and restarts the stack on those images. It stops each runner still on an older version, interrupting any turn in progress. Its volumes are kept, and Matara starts it again when its Work Item needs it. A later plain `matara docker up` puts the stack back on the release images.
+
+## Acceptance suite
+
+[`acceptance/`](acceptance) holds the tests of the components working together, written in Elixir with ExUnit. It is new: it has no real tests yet.
+
+```sh
+mise install
+task acceptance
+```
 
 ## Components
 
