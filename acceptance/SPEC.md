@@ -10,13 +10,11 @@
 - The suite SHOULD run in GitHub Actions.
 - The suite SHOULD run on a local dev machine. The two environments MAY be invoked differently; they need not share one command.
 - The suite SHOULD run against the code checked out in each `components/<name>`.
-- The suite SHOULD measure code coverage per component.
-- The suite SHOULD complete in under 5 minutes, excluding setup. This target may be relaxed later; it holds for the small initial coverage.
+- The suite SHOULD complete in under 5 minutes, excluding setup. This target may be relaxed later; it holds while the suite is small.
 - The suite SHOULD be readable.
 - The suite SHOULD function as an executable specification of the system.
 - The suite SHOULD separate areas of concern into designated areas of its codebase.
 - The suite SHOULD drive the system through the components' real APIs as much as possible.
-- The suite MAY use previously compiled artifacts for components that sit on a released version, building only what differs.
 - The suite MAY support running a single area of concern for faster iteration.
 
 ## Out of scope
