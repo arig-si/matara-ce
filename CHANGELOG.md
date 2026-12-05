@@ -4,6 +4,8 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Give the acceptance suite a home (#20)
+
 ## [0.3.0] - 2026-12-01
 
 - **MCP servers:** Stations can use MCP servers, with Floor secrets stored encrypted by Matara.
