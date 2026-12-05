@@ -42,8 +42,6 @@ task acceptance:up
 task acceptance
 ```
 
-The suite also [runs in GitHub Actions](.github/workflows/acceptance.yml), on pull requests to this repository and when started by hand. It runs on an `ubuntu-24.04` runner that starts clean, with the same tasks, and tests each component at the default branch `task setup` clones.
-
 ### Acceptance stack
 
 The suite has a stack of its own, named `acceptance`, which runs next to yours. Matara is on port 28080 and the model proxy on port 28317, its folder is `~/.matara/acceptance`, and the `matara` command reaches it as the target `acceptance`.

@@ -29,7 +29,6 @@ Right away, while there is one test. This is where we learn how long setup reall
 One pull request:
 
 - [x] A workflow that runs the suite from a clean runner with the developer's tasks, on pull requests and by hand.
-- [x] Say in the README that the suite runs in GitHub Actions, and on what.
 - [x] Measure how long each step takes on a cold runner, and find what differs on Linux.
 
 ## 4. Creating a Floor
