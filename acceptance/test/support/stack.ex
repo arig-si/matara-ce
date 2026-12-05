@@ -1,14 +1,13 @@
 defmodule Acceptance.Stack do
   @moduledoc "The acceptance stack as `task acceptance:up` leaves it."
 
-  @root Path.expand("../../..", __DIR__)
-  @port 28080
+  alias Acceptance.Matara
 
-  def cli, do: Path.join(@root, "components/matara-cli/target/release/matara")
+  @port 28080
 
   def target, do: "acceptance"
 
-  def up?, do: File.exists?(cli()) and listening?()
+  def up?, do: File.exists?(Matara.path()) and listening?()
 
   defp listening? do
     case :gen_tcp.connect(~c"localhost", @port, [], 2_000) do
