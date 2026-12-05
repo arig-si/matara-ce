@@ -1,0 +1,31 @@
+name: Acceptance
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install mise
+        uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+      - run: mise install
+      - run: task setup
+      - run: task acceptance:up
+      - run: task acceptance
+      - name: task acceptance:down
+        if: always()
+        run: task acceptance:down
