@@ -29,3 +29,13 @@ tasks:
     dir: acceptance
     cmds:
       - mix test {{.CLI_ARGS}}
+
+  acceptance:up:
+    desc: Build the checkouts under components/ and start the acceptance stack on them, from scratch
+    cmds:
+      - scripts/acceptance.sh up
+
+  acceptance:down:
+    desc: Stop the acceptance stack and delete everything it keeps, without asking
+    cmds:
+      - scripts/acceptance.sh down
