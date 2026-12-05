@@ -1,0 +1,25 @@
+# Included by the root Taskfile.yml as `acceptance`.
+version: '3'
+
+silent: true
+
+tasks:
+  default:
+    desc: Run the acceptance suite, passing arguments after -- to mix test
+    cmds:
+      - mix test {{.CLI_ARGS}}
+
+  build_cli:
+    desc: Build the matara command from components/matara-cli
+    cmds:
+      - ./scripts/stack.sh build_cli
+
+  up:
+    desc: Build the checkouts under components/ and start the acceptance stack on them, from scratch
+    cmds:
+      - ./scripts/stack.sh up
+
+  down:
+    desc: Stop the acceptance stack and delete everything it keeps, without asking
+    cmds:
+      - ./scripts/stack.sh down

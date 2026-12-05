@@ -26,6 +26,9 @@ task setup
 | `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
 | `task update` | Updates the local Matara in Docker to the code checked out under `components/` |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
+| `task acceptance:build_cli` | Builds the `matara` command from `components/matara-cli` |
+| `task acceptance:up` | Builds your checkouts and starts the [acceptance stack](#acceptance-stack) on them |
+| `task acceptance:down` | Stops the acceptance stack and deletes everything it keeps |
 
 `task update` needs a stack started by `matara docker up` and the `matara` command. It builds the images from your checkouts, including uncommitted changes, backs up the database to `~/.matara/docker/backups/` and restarts the stack on those images. It stops each runner still on an older version, interrupting any turn in progress. Its volumes are kept, and Matara starts it again when its Work Item needs it. A later plain `matara docker up` puts the stack back on the release images.
 
@@ -37,6 +40,19 @@ task setup
 mise install
 task acceptance
 ```
+
+### Acceptance stack
+
+The suite has a stack of its own, named `acceptance`, which runs next to yours. Matara is on port 28080 and the model proxy on port 28317, its folder is `~/.matara/acceptance`, and the `matara` command reaches it as the target `acceptance`.
+
+```sh
+task acceptance:up
+task acceptance:down
+```
+
+`task acceptance:up` needs Docker and Rust, in the version [`matara-cli`](https://github.com/arig-si/matara-cli) pins. It builds the `matara`, `matara-docker` and `matarunner` images and the `matara` command from your checkouts, including uncommitted changes, and starts a new stack on them with that command, which it leaves in `components/matara-cli/target/release/matara`. It does not start the GitHub Extension. `task acceptance:build_cli` builds the command alone.
+
+The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. To pick up changed code, take it down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data, its folder and its target. Images and build caches stay.
 
 ## Components
 

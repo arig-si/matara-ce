@@ -17,6 +17,10 @@ One pull request:
 
 A way to bring the acceptance stack up from scratch out of the checked-out components, and take it down again. This reuses the developer scripts, and they will need to grow a little, because today they update a stack that already exists rather than create one. Once this works, the first real test is the first critical path: the system comes up and its owner signs in.
 
+- [x] Named stacks in `matara-cli` (arig-si/matara-cli#13)
+- [x] Bring the acceptance stack up and take it down
+- [ ] The first real test: the system is up and its owner signs in
+
 ## 3. The same thing in GitHub Actions
 
 Right away, while there is one test. This is where we learn how long setup really takes and what differs from a Mac, before the suite is big enough for that to hurt.

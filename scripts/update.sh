@@ -3,6 +3,7 @@
 # builds the images from the checkouts, backs up the database, restarts the stack on those images,
 # replaces runners that still carry an older payload and confirms what each container runs.
 source "$(dirname "$0")/lib.sh"
+source "$(dirname "$0")/images.sh"
 
 STACK=${MATARA_STACK_DIR:-$HOME/.matara/docker}
 RUNNER_WAIT_SECONDS=60
@@ -15,41 +16,15 @@ setting() { sed -n "s/^$1=//p" "$STACK/docker.env"; }
 PROJECT=$(setting PROJECT)
 INSTANCE=$(setting INSTANCE)
 
-# The commit checked out in a component, marked when the working tree differs from it.
-revision() {
-  local dir=$ROOT/components/$1 sha
-  sha=$(git -C "$dir" rev-parse HEAD)
-  [ -z "$(git -C "$dir" status --porcelain)" ] || sha=$sha-dirty
-  echo "$sha"
-}
-
-image() {
-  local rev
-  rev=$(revision "$1")
-  case $rev in
-    *-dirty) echo "matara-local/$1:${rev:0:12}-dirty" ;;
-    *) echo "matara-local/$1:${rev:0:12}" ;;
-  esac
-}
-
 components="matara matara-docker matarunner matara-ext-github"
-for name in $components; do
-  [ -e "$ROOT/components/$name/.git" ] || die "$name is not cloned, run task components"
-done
+require_cloned $components
 
 matara_image=$(image matara)
 docker_image=$(image matara-docker)
 runner_image=$(image matarunner)
 github_image=$(image matara-ext-github)
 
-for name in $components; do
-  tag=$(image "$name")
-  echo "==> building $tag"
-  # Without provenance, an unchanged checkout builds the same image ID, so nothing is restarted for it.
-  docker build --quiet --provenance=false \
-    --label "org.opencontainers.image.revision=$(revision "$name")" \
-    --tag "$tag" "$ROOT/components/$name"
-done
+build_images $components
 
 # The container of a stack service, running or not.
 service_container() {
