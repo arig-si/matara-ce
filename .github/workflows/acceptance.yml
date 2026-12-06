@@ -30,6 +30,13 @@ jobs:
           install-chromedriver: true
       - run: task acceptance:up
       - run: task acceptance
+      - name: Keep the screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: acceptance/screenshots
+          if-no-files-found: ignore
       - name: task acceptance:down
         if: always()
         run: task acceptance:down
