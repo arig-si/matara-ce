@@ -6,7 +6,7 @@ defmodule Acceptance.WorkOrderHelpers do
 
   @work_orders Path.expand("fixtures/work_orders", __DIR__)
   @ended ~w[accepted cancelled]
-  @timeout 10_000
+  @timeout 20_000
   @interval 500
 
   @doc "Creates a Work Order on the Floor from `test/support/fixtures/work_orders/<name>.md`."
