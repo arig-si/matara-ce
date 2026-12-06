@@ -31,6 +31,7 @@ One pull request:
 - [x] A workflow that runs the suite from a clean runner with the developer's tasks, on pull requests and by hand.
 - [x] Measure how long each step takes on a cold runner, and find what differs on Linux.
 - [x] Pull the images the components publish for every `main` commit instead of building them.
+- [x] Download the `matara` command that `matara-cli` publishes for every `main` commit instead of building it.
 
 ## 4. Creating a Floor
 
