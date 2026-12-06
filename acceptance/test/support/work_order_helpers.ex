@@ -6,7 +6,7 @@ defmodule Acceptance.WorkOrderHelpers do
 
   @work_orders Path.expand("fixtures/work_orders", __DIR__)
   @ended ~w[accepted cancelled]
-  @timeout 45_000
+  @timeout 20_000
   @interval 500
 
   @doc "Creates a Work Order on the Floor from `test/support/fixtures/work_orders/<name>.md`."
@@ -19,98 +19,93 @@ defmodule Acceptance.WorkOrderHelpers do
   Waits until the Floor returns the Work Order and returns the review it waits for. Fails the test when the Work Order
   ends or gets into trouble first, or when a turn of the test's scripted agent fails.
   """
-  def wait_for_review(id) do
-    wait_for_review(id, System.monotonic_time(:millisecond) + @timeout)
+  def wait_for_review(id, opts \\ []) do
+    wait(opts, fn timeout ->
+      shown = Stack.run_cli(~w[wo show #{id}])
+
+      cond do
+        review = Enum.find(shown["needs_you"], &(&1["kind"] == "review")) ->
+          {:done, review}
+
+        shown["state"] in @ended ->
+          {:fail, "Work Order #{id} ended #{shown["state"]} before the Floor returned it"}
+
+        shown["trouble"] != [] ->
+          {:fail, "Work Order #{id} got into trouble: #{inspect(shown["trouble"])}"}
+
+        true ->
+          {:pending,
+           "The Floor did not return Work Order #{id} within #{timeout} ms; it is #{shown["status"]}"}
+      end
+    end)
   end
 
-  defp wait_for_review(id, deadline) do
-    shown = Stack.run_cli(~w[wo show #{id}])
+  def wait_for_ask(owner, id, opts \\ []) do
+    wait(opts, fn timeout ->
+      shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
+      %{"asks" => %{"data" => asks}, "root" => root} = shown["needs_you"]
+      trouble = shown["trouble"]["data"]
 
-    cond do
-      review = Enum.find(shown["needs_you"], &(&1["kind"] == "review")) ->
-        review
+      cond do
+        asks != [] ->
+          {:done, hd(asks)}
 
-      shown["state"] in @ended ->
-        flunk("Work Order #{id} ended #{shown["state"]} before the Floor returned it")
+        match?(%{"kind" => "review"}, root) ->
+          {:fail, "The Floor returned Work Order #{id} before it asked anything"}
 
-      shown["trouble"] != [] ->
-        flunk("Work Order #{id} got into trouble: #{inspect(shown["trouble"])}")
+        trouble != [] ->
+          {:fail, "Work Order #{id} got into trouble: #{inspect(trouble)}"}
 
-      System.monotonic_time(:millisecond) > deadline ->
-        flunk(
-          "The Floor did not return Work Order #{id} within #{@timeout} ms; it is #{shown["status"]}"
-        )
+        true ->
+          {:pending, "The Floor did not ask about Work Order #{id} within #{timeout} ms"}
+      end
+    end)
+  end
 
-      true ->
+  def wait_for_approval_request(owner, id, opts \\ []) do
+    wait(opts, fn timeout ->
+      shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
+      %{"approval_requests" => %{"data" => approvals}, "root" => root} = shown["needs_you"]
+      trouble = shown["trouble"]["data"]
+
+      cond do
+        approvals != [] ->
+          {:done, hd(approvals)}
+
+        match?(%{"kind" => "review"}, root) ->
+          {:fail, "The Floor returned Work Order #{id} before it asked for approval"}
+
+        trouble != [] ->
+          {:fail, "Work Order #{id} got into trouble: #{inspect(trouble)}"}
+
+        true ->
+          {:pending,
+           "The Floor did not ask for approval on Work Order #{id} within #{timeout} ms"}
+      end
+    end)
+  end
+
+  defp wait(opts, read) do
+    timeout = Keyword.get(opts, :timeout, @timeout)
+    wait(read, timeout, System.monotonic_time(:millisecond) + timeout)
+  end
+
+  defp wait(read, timeout, deadline) do
+    case read.(timeout) do
+      {:done, result} ->
+        result
+
+      {:fail, message} ->
+        flunk(message)
+
+      {:pending, timeout_message} ->
+        if System.monotonic_time(:millisecond) > deadline, do: flunk(timeout_message)
+
         receive do
           {:scripted_agent_failed, failure} ->
             flunk("A turn of the scripted agent failed:\n#{failure}")
         after
-          @interval -> wait_for_review(id, deadline)
-        end
-    end
-  end
-
-  def wait_for_ask(owner, id) do
-    wait_for_ask(owner, id, System.monotonic_time(:millisecond) + @timeout)
-  end
-
-  defp wait_for_ask(owner, id, deadline) do
-    shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
-    %{"asks" => %{"data" => asks}, "root" => root} = shown["needs_you"]
-    trouble = shown["trouble"]["data"]
-
-    cond do
-      asks != [] ->
-        hd(asks)
-
-      match?(%{"kind" => "review"}, root) ->
-        flunk("The Floor returned Work Order #{id} before it asked anything")
-
-      trouble != [] ->
-        flunk("Work Order #{id} got into trouble: #{inspect(trouble)}")
-
-      System.monotonic_time(:millisecond) > deadline ->
-        flunk("The Floor did not ask about Work Order #{id} within #{@timeout} ms")
-
-      true ->
-        receive do
-          {:scripted_agent_failed, failure} ->
-            flunk("A turn of the scripted agent failed:\n#{failure}")
-        after
-          @interval -> wait_for_ask(owner, id, deadline)
-        end
-    end
-  end
-
-  def wait_for_approval_request(owner, id) do
-    wait_for_approval_request(owner, id, System.monotonic_time(:millisecond) + @timeout)
-  end
-
-  defp wait_for_approval_request(owner, id, deadline) do
-    shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
-    %{"approval_requests" => %{"data" => approvals}, "root" => root} = shown["needs_you"]
-    trouble = shown["trouble"]["data"]
-
-    cond do
-      approvals != [] ->
-        hd(approvals)
-
-      match?(%{"kind" => "review"}, root) ->
-        flunk("The Floor returned Work Order #{id} before it asked for approval")
-
-      trouble != [] ->
-        flunk("Work Order #{id} got into trouble: #{inspect(trouble)}")
-
-      System.monotonic_time(:millisecond) > deadline ->
-        flunk("The Floor did not ask for approval on Work Order #{id} within #{@timeout} ms")
-
-      true ->
-        receive do
-          {:scripted_agent_failed, failure} ->
-            flunk("A turn of the scripted agent failed:\n#{failure}")
-        after
-          @interval -> wait_for_approval_request(owner, id, deadline)
+          @interval -> wait(read, timeout, deadline)
         end
     end
   end
