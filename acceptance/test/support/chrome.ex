@@ -39,8 +39,11 @@ defmodule Acceptance.Chrome do
     )
   end
 
-  defp installed(pattern),
-    do: @cache |> Path.join(pattern) |> Path.wildcard() |> Enum.max(fn -> nil end)
+  defp installed(patterns) do
+    patterns
+    |> Enum.flat_map(&Path.wildcard(Path.join(@cache, &1)))
+    |> Enum.max(fn -> nil end)
+  end
 
   defp machine_chrome do
     Enum.find_value(@chrome_commands, &System.find_executable/1) ||

@@ -4,7 +4,7 @@ defmodule Acceptance.WebLoginHelpers do
   import Wallaby.Browser
   alias Wallaby.Query
 
-  def navbar_log_in_link, do: Query.link("Log in")
+  def navbar_log_in_link, do: Query.css("header .site-sign-in", text: "Log in")
 
   def submit_login_form(session, owner) do
     find(session, Query.css("#login_form_password"), fn form ->
