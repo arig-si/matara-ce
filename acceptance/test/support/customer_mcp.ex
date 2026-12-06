@@ -9,7 +9,6 @@ defmodule Acceptance.CustomerMcp do
 
   @protocol "2025-11-25"
 
-  @doc "Calls a tool as the owner and returns its result. Raises, failing the test, when the tool reports an error."
   def call(%Owner{} = owner, tool, arguments) do
     case Anubis.Client.call_tool(client(owner), tool, arguments) do
       {:ok, %Response{is_error: false, result: result}} -> result |> text() |> JSON.decode!()

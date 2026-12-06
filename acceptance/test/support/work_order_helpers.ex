@@ -51,10 +51,6 @@ defmodule Acceptance.WorkOrderHelpers do
     end
   end
 
-  @doc """
-  Waits until the Work Order has an open Ask for the owner and returns it, read through the customer MCP. Fails the
-  test when the Work Order gets into trouble or is returned first, or when a turn of the test's scripted agent fails.
-  """
   def wait_for_ask(owner, id) do
     wait_for_ask(owner, id, System.monotonic_time(:millisecond) + @timeout)
   end

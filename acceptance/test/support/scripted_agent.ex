@@ -31,10 +31,6 @@ defmodule Acceptance.ScriptedAgent do
     end
   end
 
-  @doc """
-  Sets what the agent does. A function runs on every turn; a list of functions runs one per turn, in order. A function
-  gets an `Acceptance.StandIn.AcpServer.Turn` and returns it.
-  """
   def script(agent, script) when is_function(script, 1) or is_list(script) do
     Agent.update(via(agent.id), &%{&1 | script: script, turns: 0})
   end
