@@ -50,6 +50,7 @@ The third critical path: work running to the end. This is the biggest unknown in
 The fourth and fifth critical paths. Both build on the scripted agent: now it asks something or wants permission, and the person in the test responds.
 
 - [x] A Station asks the owner a question, and the owner answers it
+- [x] A Station asks the owner for approval, and goes on once it is allowed
 
 ## 7. A look back
 

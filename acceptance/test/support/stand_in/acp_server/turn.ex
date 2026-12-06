@@ -33,6 +33,24 @@ defmodule Acceptance.StandIn.AcpServer.Turn do
     text
   end
 
+  @doc "Asks the Station Worker for permission to run a tool and returns the id of the option the owner chose."
+  def request_permission(turn, title, options) do
+    result =
+      request(turn, "session/request_permission", %{
+        sessionId: turn.session_id,
+        toolCall: %{toolCallId: "tool-#{System.unique_integer([:positive])}", title: title},
+        options: options
+      })
+
+    case result do
+      %{"outcome" => %{"outcome" => "selected", "optionId" => option_id}} ->
+        option_id
+
+      %{"outcome" => %{"outcome" => outcome}} ->
+        raise "the owner did not choose an option: #{outcome}"
+    end
+  end
+
   defp mcp(turn, method, params) do
     request_id = "request-#{System.unique_integer([:positive])}"
     params = Map.put(params, :_meta, @mcp_meta)

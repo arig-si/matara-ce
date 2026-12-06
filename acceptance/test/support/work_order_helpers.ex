@@ -4,12 +4,12 @@ defmodule Acceptance.WorkOrderHelpers do
   import ExUnit.Assertions, only: [flunk: 1]
   alias Acceptance.{CustomerMcp, Stack}
 
-  @work_orders Path.expand("../fixtures/work_orders", __DIR__)
+  @work_orders Path.expand("fixtures/work_orders", __DIR__)
   @ended ~w[accepted cancelled]
   @timeout 45_000
   @interval 500
 
-  @doc "Creates a Work Order on the Floor from `test/fixtures/work_orders/<name>.md`."
+  @doc "Creates a Work Order on the Floor from `test/support/fixtures/work_orders/<name>.md`."
   def create_work_order(floor, name) do
     file = Path.join(@work_orders, "#{name}.md")
     Stack.run_cli(["wo", "create", file, "--floor", floor, "--yes", "--detach"])
@@ -79,6 +79,38 @@ defmodule Acceptance.WorkOrderHelpers do
             flunk("A turn of the scripted agent failed:\n#{failure}")
         after
           @interval -> wait_for_ask(owner, id, deadline)
+        end
+    end
+  end
+
+  def wait_for_approval_request(owner, id) do
+    wait_for_approval_request(owner, id, System.monotonic_time(:millisecond) + @timeout)
+  end
+
+  defp wait_for_approval_request(owner, id, deadline) do
+    shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
+    %{"approval_requests" => %{"data" => approvals}, "root" => root} = shown["needs_you"]
+    trouble = shown["trouble"]["data"]
+
+    cond do
+      approvals != [] ->
+        hd(approvals)
+
+      match?(%{"kind" => "review"}, root) ->
+        flunk("The Floor returned Work Order #{id} before it asked for approval")
+
+      trouble != [] ->
+        flunk("Work Order #{id} got into trouble: #{inspect(trouble)}")
+
+      System.monotonic_time(:millisecond) > deadline ->
+        flunk("The Floor did not ask for approval on Work Order #{id} within #{@timeout} ms")
+
+      true ->
+        receive do
+          {:scripted_agent_failed, failure} ->
+            flunk("A turn of the scripted agent failed:\n#{failure}")
+        after
+          @interval -> wait_for_approval_request(owner, id, deadline)
         end
     end
   end

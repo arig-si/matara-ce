@@ -21,5 +21,12 @@ defmodule Acceptance.ScriptedAgentHelpers do
     turn
   end
 
+  def request_approval(turn, title) do
+    Turn.request_permission(turn, title, [
+      %{optionId: "allow_once", name: "Allow once", kind: "allow_once"},
+      %{optionId: "reject_once", name: "Reject", kind: "reject_once"}
+    ])
+  end
+
   def inbox(turn), do: Turn.call_tool(turn, "inbox", %{})
 end

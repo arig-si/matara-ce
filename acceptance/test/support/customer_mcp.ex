@@ -29,7 +29,7 @@ defmodule Acceptance.CustomerMcp do
          transport:
            {:streamable_http,
             base_url: Stack.url(), headers: %{"authorization" => "Bearer #{owner.token}"}},
-         client_info: %{"name" => "acceptance", "version" => "1"},
+         client_info: %{"name" => "acceptance-#{name}", "version" => "1"},
          capabilities: %{},
          protocol_version: @protocol}
       )
