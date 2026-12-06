@@ -24,6 +24,19 @@ jobs:
           cache: false
       - run: mise install
       - run: task setup
+      - name: Check the runner's Chrome and chromedriver
+        id: browser
+        run: |
+          major() { "$1" --version | grep -oE '[0-9]+' | head -n 1; }
+          if command -v google-chrome >/dev/null && command -v chromedriver >/dev/null \
+            && [ "$(major google-chrome)" = "$(major chromedriver)" ]; then
+            echo "working=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Chrome and chromedriver
+        if: steps.browser.outputs.working != 'true'
+        uses: browser-actions/setup-chrome@v2
+        with:
+          install-chromedriver: true
       - run: task acceptance:up
       - run: task acceptance
       - name: task acceptance:down

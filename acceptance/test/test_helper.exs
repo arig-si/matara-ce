@@ -3,4 +3,14 @@ unless Acceptance.Stack.up?() do
   System.halt(1)
 end
 
+Acceptance.Chrome.announce!()
+
+Application.put_env(:wallaby, :base_url, Acceptance.Stack.url())
+
+Application.put_env(:wallaby, :chromedriver,
+  headless: System.get_env("ACCEPTANCE_HEADFUL") == nil
+)
+
+{:ok, _} = Application.ensure_all_started(:wallaby)
+
 ExUnit.start()

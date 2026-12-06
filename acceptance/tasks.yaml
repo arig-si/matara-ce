@@ -9,6 +9,13 @@ tasks:
     cmds:
       - mix test {{.CLI_ARGS}}
 
+  headful:
+    desc: Run the acceptance suite with the browser visible, passing arguments after -- to mix test
+    env:
+      ACCEPTANCE_HEADFUL: '1'
+    cmds:
+      - mix test {{.CLI_ARGS}}
+
   build_cli:
     desc: Build the matara command from components/matara-cli
     cmds:
