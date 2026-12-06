@@ -68,7 +68,7 @@ defmodule Acceptance.WorkOrderHelpers do
       asks != [] ->
         hd(asks)
 
-      root == "review" ->
+      match?(%{"kind" => "review"}, root) ->
         flunk("The Floor returned Work Order #{id} before it asked anything")
 
       trouble != [] ->

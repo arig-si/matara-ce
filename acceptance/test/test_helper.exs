@@ -9,5 +9,7 @@ Application.put_env(:wallaby, :js_logger, nil)
 Application.put_env(:wallaby, :screenshot_on_failure, true)
 {:ok, _} = Application.ensure_all_started(:wallaby)
 
+{:ok, _} = Finch.start_link(name: Anubis.Finch)
+Logger.configure(level: :warning)
 Acceptance.StandIn.start!()
 ExUnit.start()
