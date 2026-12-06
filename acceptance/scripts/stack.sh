@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Brings up the acceptance suite's own stack, built from the code checked out under components/, and
+# Brings up the acceptance suite's own stack, running the code checked out under components/, and
 # takes it down again. `up` starts from scratch; `down` deletes everything the stack keeps.
 source "$(dirname "$0")/../../scripts/lib.sh"
 source "$(dirname "$0")/../../scripts/images.sh"
@@ -28,21 +28,49 @@ build_cli() {
   (cd "$CLI" && cargo build --quiet --release --locked --target-dir "$CLI/target")
 }
 
+# Sets IMAGE to the image to run a component's checkout from: the published one when there is one,
+# otherwise a local build, which GitHub Actions does not allow.
+provide_image() {
+  local name=$1 rev reason
+  rev=$(revision "$name")
+  case $rev in
+    *-dirty) reason="the checkout has changes" ;;
+    *)
+      IMAGE=ghcr.io/arig-si/$name:$rev
+      if reason=$(docker pull --quiet "$IMAGE" 2>&1 >/dev/null); then
+        echo "==> $name: pulled $IMAGE"
+        return
+      fi
+      reason="could not pull $IMAGE: $reason"
+      ;;
+  esac
+  [ "${GITHUB_ACTIONS-}" != true ] || die "$name at commit ${rev%-dirty}: $reason"
+  echo "==> $name: not pulled, $reason"
+  build_images "$name"
+  IMAGE=$(image "$name")
+  echo "==> $name: built $IMAGE"
+}
+
 up() {
   [ ! -e "$STACK" ] || die "the $NAME stack already exists in $STACK: take it down with task acceptance:down"
   require_tools docker git cargo
-  local components="matara matara-docker matarunner"
-  require_cloned matara-cli $components
+  require_cloned matara-cli matara matara-docker matarunner
 
+  # Before the command is built, so that a run that may not build an image fails at once.
+  provide_image matara
+  local matara_image=$IMAGE
+  provide_image matara-docker
+  local docker_image=$IMAGE
+  provide_image matarunner
+  local runner_image=$IMAGE
   build_cli
-  build_images $components
 
   echo "==> starting the $NAME stack"
   "$MATARA" docker up --name "$NAME" --dir "$STACK" \
     --port "$PORT" --proxy-port "$PROXY_PORT" \
-    --matara-image "$(image matara)" \
-    --docker-image "$(image matara-docker)" \
-    --runner-image "$(image matarunner)"
+    --matara-image "$matara_image" \
+    --docker-image "$docker_image" \
+    --runner-image "$runner_image"
   echo "command: $MATARA --target $NAME"
 }
 
