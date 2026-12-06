@@ -1,4 +1,4 @@
-defmodule Acceptance.StandIn.Connection do
+defmodule Acceptance.StandIn.AcpServer.Connection do
   @moduledoc """
   One Station Worker's ACP connection: JSON-RPC in text frames.
 
@@ -9,7 +9,7 @@ defmodule Acceptance.StandIn.Connection do
   @behaviour WebSock
 
   alias Acceptance.ScriptedAgent
-  alias Acceptance.StandIn.Turn
+  alias Acceptance.StandIn.AcpServer.Turn
 
   @impl true
   def init(_), do: {:ok, %{next_id: 1, pending: %{}, sessions: %{}}}

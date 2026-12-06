@@ -7,7 +7,7 @@ defmodule Acceptance.StandIn do
   """
 
   alias Acceptance.Stack
-  alias Acceptance.StandIn.Endpoint
+  alias Acceptance.StandIn.AcpServer.Endpoint
 
   @image "matara-acceptance/scripted-runner"
 

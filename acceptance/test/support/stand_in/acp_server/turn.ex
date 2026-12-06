@@ -1,4 +1,4 @@
-defmodule Acceptance.StandIn.Turn do
+defmodule Acceptance.StandIn.AcpServer.Turn do
   @moduledoc "One turn of a scripted agent. Its script calls Matara's work item tools through it."
 
   @enforce_keys [:connection, :session_id, :server_id]

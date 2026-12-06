@@ -2,7 +2,7 @@ defmodule Acceptance.ScriptedAgentHelpers do
   @moduledoc "What a test scripts its agent to do: each step calls a work item tool of Matara's MCP server and returns the turn."
 
   alias Acceptance.ScriptedAgent
-  alias Acceptance.StandIn.Turn
+  alias Acceptance.StandIn.AcpServer.Turn
 
   defdelegate script(agent, fun), to: ScriptedAgent
 

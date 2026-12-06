@@ -31,7 +31,7 @@ defmodule Acceptance.ScriptedAgent do
     end
   end
 
-  @doc "Sets the function the agent runs on each turn. It gets an `Acceptance.StandIn.Turn` and returns it."
+  @doc "Sets the function the agent runs on each turn. It gets an `Acceptance.StandIn.AcpServer.Turn` and returns it."
   def script(agent, fun), do: Agent.update(via(agent.id), &%{&1 | script: fun})
 
   @doc "Runs the agent's script for one turn, and tells the test when it fails."
