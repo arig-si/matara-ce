@@ -6,7 +6,7 @@ defmodule Acceptance.WorkOrderHelpers do
 
   @work_orders Path.expand("fixtures/work_orders", __DIR__)
   @ended ~w[accepted cancelled]
-  @timeout 45_000
+  @timeout 10_000
   @interval 500
 
   @doc "Creates a Work Order on the Floor from `test/support/fixtures/work_orders/<name>.md`."
@@ -19,8 +19,8 @@ defmodule Acceptance.WorkOrderHelpers do
   Waits until the Floor returns the Work Order and returns the review it waits for. Fails the test when the Work Order
   ends or gets into trouble first, or when a turn of the test's scripted agent fails.
   """
-  def wait_for_review(id) do
-    wait(fn ->
+  def wait_for_review(id, opts \\ []) do
+    wait(opts, fn timeout ->
       shown = Stack.run_cli(~w[wo show #{id}])
 
       cond do
@@ -35,13 +35,13 @@ defmodule Acceptance.WorkOrderHelpers do
 
         true ->
           {:pending,
-           "The Floor did not return Work Order #{id} within #{@timeout} ms; it is #{shown["status"]}"}
+           "The Floor did not return Work Order #{id} within #{timeout} ms; it is #{shown["status"]}"}
       end
     end)
   end
 
-  def wait_for_ask(owner, id) do
-    wait(fn ->
+  def wait_for_ask(owner, id, opts \\ []) do
+    wait(opts, fn timeout ->
       shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
       %{"asks" => %{"data" => asks}, "root" => root} = shown["needs_you"]
       trouble = shown["trouble"]["data"]
@@ -57,13 +57,13 @@ defmodule Acceptance.WorkOrderHelpers do
           {:fail, "Work Order #{id} got into trouble: #{inspect(trouble)}"}
 
         true ->
-          {:pending, "The Floor did not ask about Work Order #{id} within #{@timeout} ms"}
+          {:pending, "The Floor did not ask about Work Order #{id} within #{timeout} ms"}
       end
     end)
   end
 
-  def wait_for_approval_request(owner, id) do
-    wait(fn ->
+  def wait_for_approval_request(owner, id, opts \\ []) do
+    wait(opts, fn timeout ->
       shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
       %{"approval_requests" => %{"data" => approvals}, "root" => root} = shown["needs_you"]
       trouble = shown["trouble"]["data"]
@@ -80,15 +80,18 @@ defmodule Acceptance.WorkOrderHelpers do
 
         true ->
           {:pending,
-           "The Floor did not ask for approval on Work Order #{id} within #{@timeout} ms"}
+           "The Floor did not ask for approval on Work Order #{id} within #{timeout} ms"}
       end
     end)
   end
 
-  defp wait(read), do: wait(read, System.monotonic_time(:millisecond) + @timeout)
+  defp wait(opts, read) do
+    timeout = Keyword.get(opts, :timeout, @timeout)
+    wait(read, timeout, System.monotonic_time(:millisecond) + timeout)
+  end
 
-  defp wait(read, deadline) do
-    case read.() do
+  defp wait(read, timeout, deadline) do
+    case read.(timeout) do
       {:done, result} ->
         result
 
@@ -102,7 +105,7 @@ defmodule Acceptance.WorkOrderHelpers do
           {:scripted_agent_failed, failure} ->
             flunk("A turn of the scripted agent failed:\n#{failure}")
         after
-          @interval -> wait(read, deadline)
+          @interval -> wait(read, timeout, deadline)
         end
     end
   end
