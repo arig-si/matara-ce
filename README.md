@@ -26,7 +26,7 @@ task setup
 | `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
 | `task update` | Updates the local Matara in Docker to the code checked out under `components/` |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
-| `task acceptance:build_cli` | Builds the `matara` command from `components/matara-cli` |
+| `task acceptance:build_cli` | Always builds the `matara` command from `components/matara-cli`, whatever is published |
 | `task acceptance:up` | Starts the [acceptance stack](#acceptance-stack) on your checkouts |
 | `task acceptance:down` | Stops the acceptance stack and deletes everything it keeps |
 
@@ -52,6 +52,8 @@ task acceptance:down
 ```
 
 The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. To pick up changed code, take it down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data, its folder and its target. Images and build caches stay.
+
+`task acceptance:up` runs the stack on the component images and the `matara` command that the components publish for every `main` commit, found by the full commit SHA of each checkout: images in `ghcr.io/arig-si/<component>`, the command as one tarball per target in `ghcr.io/arig-si/matara-cli` (downloaded with `oras`, which `mise install` provides, and put at `components/matara-cli/target/release/matara`). A clean checkout with a published commit uses what is published; anything else is built from the checkout, which needs Docker and Rust, and the output says for each which of the two happened. In GitHub Actions nothing is built: a component whose commit is not published, or whose checkout has changes, fails the run at once, naming the component and the commit.
 
 ## Components
 
