@@ -2,7 +2,7 @@ defmodule Acceptance.WorkOrderHelpers do
   @moduledoc "What the owner does with Work Orders through the CLI."
 
   import ExUnit.Assertions, only: [flunk: 1]
-  alias Acceptance.Stack
+  alias Acceptance.{CustomerMcp, Stack}
 
   @work_orders Path.expand("../fixtures/work_orders", __DIR__)
   @ended ~w[accepted cancelled]
@@ -47,6 +47,38 @@ defmodule Acceptance.WorkOrderHelpers do
             flunk("A turn of the scripted agent failed:\n#{failure}")
         after
           @interval -> wait_for_review(id, deadline)
+        end
+    end
+  end
+
+  def wait_for_ask(owner, id) do
+    wait_for_ask(owner, id, System.monotonic_time(:millisecond) + @timeout)
+  end
+
+  defp wait_for_ask(owner, id, deadline) do
+    shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})
+    %{"asks" => %{"data" => asks}, "root" => root} = shown["needs_you"]
+    trouble = shown["trouble"]["data"]
+
+    cond do
+      asks != [] ->
+        hd(asks)
+
+      match?(%{"kind" => "review"}, root) ->
+        flunk("The Floor returned Work Order #{id} before it asked anything")
+
+      trouble != [] ->
+        flunk("Work Order #{id} got into trouble: #{inspect(trouble)}")
+
+      System.monotonic_time(:millisecond) > deadline ->
+        flunk("The Floor did not ask about Work Order #{id} within #{@timeout} ms")
+
+      true ->
+        receive do
+          {:scripted_agent_failed, failure} ->
+            flunk("A turn of the scripted agent failed:\n#{failure}")
+        after
+          @interval -> wait_for_ask(owner, id, deadline)
         end
     end
   end

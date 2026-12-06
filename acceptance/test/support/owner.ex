@@ -3,11 +3,18 @@ defmodule Acceptance.Owner do
 
   alias Acceptance.Stack
 
-  @enforce_keys [:email, :password]
-  defstruct [:email, :password]
+  @enforce_keys [:email, :password, :token]
+  defstruct @enforce_keys
 
   def new do
-    password = [Stack.dir(), "secrets", "owner-password"] |> Path.join() |> File.read!()
-    %__MODULE__{email: "owner@example.com", password: String.trim(password)}
+    %__MODULE__{
+      email: "owner@example.com",
+      password: secret("owner-password"),
+      token: secret("owner-token")
+    }
+  end
+
+  defp secret(name) do
+    [Stack.dir(), "secrets", name] |> Path.join() |> File.read!() |> String.trim()
   end
 end

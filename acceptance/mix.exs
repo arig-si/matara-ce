@@ -10,7 +10,8 @@ defmodule Acceptance.MixProject do
       deps: [
         {:wallaby, "~> 0.30", runtime: false},
         {:bandit, "~> 1.6"},
-        {:websock_adapter, "~> 0.5"}
+        {:websock_adapter, "~> 0.5"},
+        {:anubis_mcp, "~> 2.2.0"}
       ]
     ]
   end

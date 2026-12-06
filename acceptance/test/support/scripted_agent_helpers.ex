@@ -4,7 +4,7 @@ defmodule Acceptance.ScriptedAgentHelpers do
   alias Acceptance.ScriptedAgent
   alias Acceptance.StandIn.AcpServer.Turn
 
-  defdelegate script(agent, fun), to: ScriptedAgent
+  defdelegate script(agent, script), to: ScriptedAgent
 
   def commit_work_item(turn, understanding \\ "I will do as the request asks.") do
     Turn.call_tool(turn, "commit_work_item", %{understanding: understanding})
@@ -15,4 +15,11 @@ defmodule Acceptance.ScriptedAgentHelpers do
     Turn.call_tool(turn, "return_result", %{result: result})
     turn
   end
+
+  def ask(turn, text) do
+    Turn.call_tool(turn, "ask", %{text: text})
+    turn
+  end
+
+  def inbox(turn), do: Turn.call_tool(turn, "inbox", %{})
 end
