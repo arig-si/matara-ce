@@ -37,6 +37,8 @@ One pull request:
 
 The second critical path. Here the suite learns how a test acts as a person using the CLI, and how each test gets a Floor of its own.
 
+- [x] The owner loads a Floor folder and gets a new Floor with its first Revision as its default
+
 ## 5. The scripted agent
 
 The third critical path: work running to the end. This is the biggest unknown in the whole epic. We need a stand-in for the model that a test can script. We treat it as an exploration first, to find out how it can be done, and only then write the test.
