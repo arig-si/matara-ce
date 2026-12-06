@@ -1,0 +1,6 @@
+floor: Minimal
+top_group:
+  name: minimal
+  root_station: only
+  stations:
+    - name: only
