@@ -12,13 +12,11 @@ tasks:
 
   default:
     desc: Run the acceptance suite, passing arguments after -- to mix test
-    deps: [deps]
     cmds:
       - mix test {{.CLI_ARGS}}
 
   headful:
     desc: Run the acceptance suite with the browser visible, passing arguments after -- to mix test
-    deps: [deps]
     env:
       ACCEPTANCE_HEADFUL: '1'
     cmds:
@@ -30,6 +28,11 @@ tasks:
       - npx @puppeteer/browsers install chrome@stable --path "$HOME/.cache/chrome-for-testing"
       - npx @puppeteer/browsers install chromedriver@stable --path "$HOME/.cache/chrome-for-testing"
 
+  compile:
+    desc: Compile the suite and its dependencies
+    cmds:
+      - MIX_ENV=test mix compile
+
   build_cli:
     desc: Build the matara command from components/matara-cli
     cmds:
@@ -37,6 +40,7 @@ tasks:
 
   up:
     desc: Start the acceptance stack from scratch on the checkouts under components/, pulling or building their images
+    deps: [deps]
     cmds:
       - ./scripts/stack.sh up
 

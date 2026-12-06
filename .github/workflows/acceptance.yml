@@ -29,6 +29,7 @@ jobs:
         with:
           install-chromedriver: true
       - run: task acceptance:up
+      - run: task acceptance:compile
       - run: task acceptance
       - name: Keep the screenshots of failed tests
         if: failure()
