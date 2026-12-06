@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
-# Brings up the acceptance suite's own stack, running the code checked out under components/, and
-# takes it down again. `up` starts from scratch; `down` deletes everything the stack keeps.
 source "$(dirname "$0")/../../scripts/lib.sh"
 source "$(dirname "$0")/../../scripts/images.sh"
 
-# One fixed stack beside the developer's. Its name gives its Docker Compose project, network and
-# target. Every `matara docker` call names it and its folder, whatever MATARA_STACK_* says.
 NAME=acceptance
 STACK=$HOME/.matara/$NAME
 PORT=28080
@@ -29,13 +25,10 @@ build_cli() {
   require_tools cargo
   require_cloned matara-cli
   echo "==> building matara $(revision matara-cli)"
-  # From inside the component, so that the Rust toolchain it pins is the one used.
   (cd "$CLI" && cargo build --quiet --release --locked --target-dir "$CLI/target")
   install_cli "$CLI/target/release/matara"
 }
 
-# Sets IMAGE to the image to run a component's checkout from: the published one when there is one,
-# otherwise a local build, which GitHub Actions does not allow.
 provide_image() {
   local name=$1 rev reason
   rev=$(revision "$name")
@@ -132,15 +125,12 @@ down() {
     echo "no $NAME stack: $STACK does not exist"
     return
   fi
-  # Without a compose file the CLI never started anything here, or has already removed it.
   if [ -f "$STACK/compose.yaml" ]; then
     require_tools docker git
-    # The command that is already built, so that a checkout that no longer builds can still be taken down.
     [ -x "$MATARA" ] || provide_cli
     echo "==> stopping the $NAME stack and deleting its data"
     "$MATARA" docker down --name "$NAME" --dir "$STACK" --remove-data --yes
   fi
-  # The CLI keeps a folder that holds files it did not put there.
   rm -rf "$STACK"
 }
 
