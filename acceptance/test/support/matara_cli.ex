@@ -1,4 +1,4 @@
-defmodule Acceptance.Matara do
+defmodule Acceptance.MataraCli do
   @moduledoc "The `matara` command that `task acceptance:up` provides for `components/matara-cli`, with its output read as JSON."
 
   @path Path.expand("../../../.local/bin/matara", __DIR__)

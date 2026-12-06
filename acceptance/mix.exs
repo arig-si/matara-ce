@@ -6,7 +6,12 @@ defmodule Acceptance.MixProject do
       app: :acceptance,
       version: "0.1.0",
       elixir: "~> 1.20",
-      elixirc_paths: ["test/support"]
+      elixirc_paths: ["test/support"],
+      deps: [{:wallaby, "~> 0.30", runtime: false}]
     ]
+  end
+
+  def application do
+    [extra_applications: [:logger]]
   end
 end
