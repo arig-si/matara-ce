@@ -7,6 +7,8 @@ defmodule Acceptance.AcceptanceCase do
 
       alias Acceptance.{Owner, Stack}
       import Acceptance.SetupHelpers
+      import Acceptance.WorkOrderHelpers
+      import Acceptance.ScriptedAgentHelpers
     end
     |> then(&if(opts[:browser], do: [&1, browser()], else: &1))
   end

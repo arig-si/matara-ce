@@ -43,6 +43,8 @@ The second critical path. Here the suite learns how a test acts as a person usin
 
 The third critical path: work running to the end. This is the biggest unknown in the whole epic. We need a stand-in for the model that a test can script. We treat it as an exploration first, to find out how it can be done, and only then write the test.
 
+- [x] The owner creates a Work Order, the Floor returns a result, and the owner accepts it
+
 ## 6. A question and an approval
 
 The fourth and fifth critical paths. Both build on the scripted agent: now it asks something or wants permission, and the person in the test responds.

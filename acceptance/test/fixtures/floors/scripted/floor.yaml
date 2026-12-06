@@ -1,0 +1,15 @@
+floor: Scripted
+runtime:
+  docker:
+    image: SCRIPTED_RUNNER_IMAGE
+top_group:
+  name: scripted
+  root_station: only
+  stations:
+    - name: only
+      profiles:
+        - name: scripted
+          harness: remote-acp
+          model: scripted
+          when: Always.
+          recommended: true
