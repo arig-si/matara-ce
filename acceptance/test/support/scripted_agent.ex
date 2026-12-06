@@ -16,7 +16,7 @@ defmodule Acceptance.ScriptedAgent do
   def child_spec(agent) do
     %{
       id: {__MODULE__, agent.id},
-      start: {Agent, :start_link, [fn -> %{agent: agent, script: nil} end, [name: via(agent.id)]]}
+      start: {Agent, :start_link, [fn -> %{agent: agent, script: nil, turns: 0} end, [name: via(agent.id)]]}
     }
   end
 
@@ -31,16 +31,21 @@ defmodule Acceptance.ScriptedAgent do
     end
   end
 
-  @doc "Sets the function the agent runs on each turn. It gets an `Acceptance.StandIn.AcpServer.Turn` and returns it."
-  def script(agent, fun), do: Agent.update(via(agent.id), &%{&1 | script: fun})
+  @doc """
+  Sets what the agent does. A function runs on every turn; a list of functions runs one per turn, in order. A function
+  gets an `Acceptance.StandIn.AcpServer.Turn` and returns it.
+  """
+  def script(agent, script) when is_function(script, 1) or is_list(script) do
+    Agent.update(via(agent.id), &%{&1 | script: script, turns: 0})
+  end
 
   @doc "Runs the agent's script for one turn, and tells the test when it fails."
   def run_turn(id, turn) do
-    %{agent: agent, script: script} = Agent.get(via(id), & &1)
+    %{agent: agent, script: script, turns: turns} =
+      Agent.get_and_update(via(id), &{&1, %{&1 | turns: &1.turns + 1}})
 
     try do
-      if script == nil, do: raise("scripted agent #{id} has no script")
-      script.(turn)
+      step(id, script, turns).(turn)
       :ok
     catch
       kind, reason ->
@@ -48,6 +53,14 @@ defmodule Acceptance.ScriptedAgent do
         send(agent.test, {:scripted_agent_failed, failure})
         {:error, failure}
     end
+  end
+
+  defp step(id, nil, _turns), do: raise("scripted agent #{id} has no script")
+  defp step(_id, script, _turns) when is_function(script, 1), do: script
+
+  defp step(id, script, turns) do
+    Enum.at(script, turns) ||
+      raise "scripted agent #{id} has no step for turn #{turns + 1}; its script has #{length(script)}"
   end
 
   defp via(id), do: {:via, Registry, {Acceptance.StandIn.registry(), id}}

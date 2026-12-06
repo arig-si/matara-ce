@@ -16,6 +16,6 @@ defmodule Acceptance.MixProject do
   end
 
   def application do
-    [extra_applications: [:logger]]
+    [extra_applications: [:logger, :inets]]
   end
 end
