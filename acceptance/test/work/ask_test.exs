@@ -14,7 +14,9 @@ defmodule Acceptance.Work.AskTest do
     %{"id" => id} = create_work_order(floor, "say-hello")
 
     assert %{"ask_id" => ask_id, "text" => "Who should I greet?"} = wait_for_ask(owner, id)
-    assert %{"state" => "answered"} = CustomerMcp.call(owner, "answer", %{ask_id: ask_id, answer: "Neer"})
+
+    assert %{"state" => "answered"} =
+             CustomerMcp.call(owner, "answer", %{ask_id: ask_id, answer: "Neer"})
 
     assert %{"kind" => "review", "text" => result} = wait_for_review(id)
     assert result =~ "Neer"
