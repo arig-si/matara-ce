@@ -33,6 +33,11 @@ tasks:
     cmds:
       - MIX_ENV=test mix compile
 
+  check_format:
+    desc: Check that the suite's code is formatted
+    cmds:
+      - mix format --check-formatted
+
   build_cli:
     desc: Build the matara command from components/matara-cli
     cmds:

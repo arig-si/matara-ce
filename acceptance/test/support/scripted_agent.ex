@@ -16,7 +16,9 @@ defmodule Acceptance.ScriptedAgent do
   def child_spec(agent) do
     %{
       id: {__MODULE__, agent.id},
-      start: {Agent, :start_link, [fn -> %{agent: agent, script: nil, turns: 0} end, [name: via(agent.id)]]}
+      start:
+        {Agent, :start_link,
+         [fn -> %{agent: agent, script: nil, turns: 0} end, [name: via(agent.id)]]}
     }
   end
 
