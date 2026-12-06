@@ -11,7 +11,7 @@ STACK=$HOME/.matara/$NAME
 PORT=28080
 PROXY_PORT=28317
 CLI=$ROOT/components/matara-cli
-MATARA=$CLI/target/release/matara
+MATARA=$ROOT/.local/bin/matara
 
 require_tools() {
   local tool
@@ -20,14 +20,18 @@ require_tools() {
   done
 }
 
+install_cli() {
+  mkdir -p "$(dirname "$MATARA")"
+  cp "$1" "$MATARA"
+}
+
 build_cli() {
   require_tools cargo
   require_cloned matara-cli
   echo "==> building matara $(revision matara-cli)"
-  # Cargo does not notice that a downloaded command replaced its output, so it must link it again.
-  rm -f "$MATARA"
   # From inside the component, so that the Rust toolchain it pins is the one used.
   (cd "$CLI" && cargo build --quiet --release --locked --target-dir "$CLI/target")
+  install_cli "$CLI/target/release/matara"
 }
 
 # Sets IMAGE to the image to run a component's checkout from: the published one when there is one,
@@ -53,7 +57,6 @@ provide_image() {
   echo "==> $name: built $IMAGE"
 }
 
-# The target the published command of this machine is built for, empty when there is none.
 cli_target() {
   case $(uname -s)-$(uname -m) in
     Darwin-arm64) echo aarch64-apple-darwin ;;
@@ -62,8 +65,6 @@ cli_target() {
   esac
 }
 
-# Downloads the command that matara-cli published for the checked-out commit, and puts it at
-# $MATARA. Fails, saying why, when there is none.
 download_cli() {
   local sha=$1 target dir tarball
   target=$(cli_target)
@@ -82,15 +83,10 @@ download_cli() {
     return 1
   fi
   tar -xzf "$tarball" -C "$dir"
-  mkdir -p "$(dirname "$MATARA")"
-  # Always replaced, so that the command is the one of the commit checked out now.
-  rm -f "$MATARA"
-  mv "$dir/$(basename "$tarball" .tar.gz)/matara" "$MATARA"
+  install_cli "$dir/$(basename "$tarball" .tar.gz)/matara"
   rm -rf "$dir"
 }
 
-# Puts the matara command of the matara-cli checkout at $MATARA: the published one when there is
-# one, otherwise a local build, which GitHub Actions does not allow.
 provide_cli() {
   local rev reason
   rev=$(revision matara-cli)
@@ -114,7 +110,6 @@ up() {
   require_tools docker git
   require_cloned matara-cli matara matara-docker matarunner
 
-  # The quick one first, so that a run that may not build fails at once.
   provide_cli
   provide_image matara
   local matara_image=$IMAGE
