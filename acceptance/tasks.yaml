@@ -4,13 +4,21 @@ version: '3'
 silent: true
 
 tasks:
+  deps:
+    desc: Get the suite's Elixir dependencies
+    cmds:
+      - mix local.hex --force --if-missing
+      - mix deps.get
+
   default:
     desc: Run the acceptance suite, passing arguments after -- to mix test
+    deps: [deps]
     cmds:
       - mix test {{.CLI_ARGS}}
 
   headful:
     desc: Run the acceptance suite with the browser visible, passing arguments after -- to mix test
+    deps: [deps]
     env:
       ACCEPTANCE_HEADFUL: '1'
     cmds:
