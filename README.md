@@ -26,7 +26,7 @@ task setup
 | `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
 | `task update` | Updates the local Matara in Docker to the code checked out under `components/` |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
-| `task acceptance:build_cli` | Always builds the `matara` command from `components/matara-cli`, whatever is published |
+| `task acceptance:build_cli` | Builds the `matara` command from `components/matara-cli` |
 | `task acceptance:up` | Starts the [acceptance stack](#acceptance-stack) on your checkouts |
 | `task acceptance:down` | Stops the acceptance stack and deletes everything it keeps |
 
