@@ -5,7 +5,7 @@ defmodule Acceptance.AcceptanceCase do
     quote do
       use ExUnit.Case, async: unquote(Keyword.get(opts, :async, true))
 
-      alias Acceptance.{Owner, Stack}
+      alias Acceptance.{CustomerMcp, Owner, Stack}
       import Acceptance.SetupHelpers
       import Acceptance.WorkOrderHelpers
       import Acceptance.ScriptedAgentHelpers
