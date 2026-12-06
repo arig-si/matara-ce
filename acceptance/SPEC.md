@@ -38,6 +38,13 @@
 - The scripted agent SHOULD be outside the system under test and SHOULD live in the suite's codebase.
 - Tests SHOULD drive the system through the real tools used by the actor they represent. For agents: `matara cli`, REST API and the MCP endpoint. For humans `matara cli` and the web application. A test MAY use a direct API when it has a good reason, for example when the surface being tested is not one the CLI goes through.
 
+### Component images
+
+- A component's published image is the one for exactly the commit checked out in it.
+- In GitHub Actions, the images of `matara`, `matara-docker` and `matarunner` MUST be the published ones, and a run MUST NOT build them. When one cannot be had, because the commit has no published image or the checkout has changes, the run MUST fail at once and name the component and the commit.
+- On a local dev machine, a component with a clean checkout whose commit has a published image MUST run from that image. Any other component MUST run from an image built from its checkout.
+- Bringing the stack up MUST say, for each of these components, whether its image was pulled or built.
+
 ### Isolation
 
 - The suite SHOULD have a stack of its own, apart from the developer's. Everything that belongs to it lives in `~/.matara/acceptance`.
