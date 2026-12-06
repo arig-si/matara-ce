@@ -51,8 +51,6 @@ task acceptance:up
 task acceptance:down
 ```
 
-`task acceptance:up` needs Docker and Rust, in the version [`matara-cli`](https://github.com/arig-si/matara-cli) pins. For each of `matara`, `matara-docker` and `matarunner` with a clean checkout, it pulls the image published for the checked-out commit, `ghcr.io/arig-si/<name>:<commit SHA>`; when it cannot, or the checkout has uncommitted changes, it builds the image from your checkout. In GitHub Actions it never builds an image and fails instead. It builds the `matara` command from your checkout and starts a new stack with it, leaving it in `components/matara-cli/target/release/matara`. It does not start the GitHub Extension. `task acceptance:build_cli` builds the command alone.
-
 The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. To pick up changed code, take it down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data, its folder and its target. Images and build caches stay.
 
 ## Components
