@@ -14,7 +14,6 @@ defmodule Acceptance.AcceptanceCase do
   defp browser do
     quote do
       use Wallaby.Feature
-      import Acceptance.BrowserHelpers
       import Acceptance.WebLoginHelpers
     end
   end

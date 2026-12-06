@@ -6,6 +6,8 @@ defmodule Acceptance.WebLoginHelpers do
 
   def navbar_log_in_link, do: Query.css("header .site-sign-in", text: "Log in")
 
+  def navbar_link(text), do: Query.css("header a", text: text)
+
   def submit_login_form(session, owner) do
     find(session, Query.css("#login_form_password"), fn form ->
       form

@@ -5,6 +5,7 @@ end
 
 Acceptance.Chrome.configure!()
 Application.put_env(:wallaby, :base_url, Acceptance.Stack.url())
+Application.put_env(:wallaby, :js_logger, nil)
 {:ok, _} = Application.ensure_all_started(:wallaby)
 
 ExUnit.start()

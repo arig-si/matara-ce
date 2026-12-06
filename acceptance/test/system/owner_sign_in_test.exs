@@ -3,11 +3,16 @@ defmodule Acceptance.System.OwnerSignInTest do
 
   setup :setup_owner
 
-  feature "owner signs in and lands on the Floors page", %{session: session, owner: owner} do
+  feature "owner signs in and sees their Work Orders and Floors", %{
+    session: session,
+    owner: owner
+  } do
     session
     |> visit("/")
     |> click(navbar_log_in_link())
     |> submit_login_form(owner)
-    |> assert_path("/floors")
+    |> assert_has(navbar_link("Work Orders"))
+    |> assert_has(navbar_link("Floors"))
+    |> refute_has(navbar_log_in_link())
   end
 end
