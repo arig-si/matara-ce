@@ -3,7 +3,7 @@ defmodule Acceptance.SetupHelpers do
 
   alias Acceptance.{Owner, ScriptedAgent, Stack, StandIn}
 
-  @floors Path.expand("../fixtures/floors", __DIR__)
+  @floors Path.expand("fixtures/floors", __DIR__)
 
   def setup_owner(_context), do: [owner: Owner.new()]
 
