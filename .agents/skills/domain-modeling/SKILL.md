@@ -54,11 +54,11 @@ A `GLOSSARY-MAP.md` lists the contexts, where each one's glossary lives, and how
 
 ### Challenge against the glossary
 
-When a work item, spec or answer uses a term that conflicts with `GLOSSARY.md`, settle it from the glossary or ask your requester: "WI-12 uses *Cancellation* for X, but the glossary defines it as Y. Which is meant?"
+When an issue, spec or answer uses a term that conflicts with `GLOSSARY.md`, settle it from the glossary or ask your requester: "Issue #12 uses *Cancellation* for X, but the glossary defines it as Y. Which is meant?"
 
 ### Sharpen fuzzy language
 
-When a term is vague or overloaded, propose a precise canonical term to your requester: "WI-12 says *Account*: the *Customer* or the *User*? Those are different things."
+When a term is vague or overloaded, propose a precise canonical term to your requester: "Issue #12 says *Account*: the *Customer* or the *User*? Those are different things."
 
 ### Discuss concrete scenarios
 
@@ -66,7 +66,7 @@ Stress-test domain relationships with specific scenarios that probe edge cases. 
 
 ### Cross-reference with code
 
-When a work item or spec says how something works, check whether the code agrees. If it doesn't, report it to your requester: "The code cancels entire *Orders*, but WI-12 says *Partial Cancellation* is possible. Which is right?"
+When an issue or spec says how something works, check whether the code agrees. If it doesn't, report it to your requester: "The code cancels entire *Orders*, but Issue #12 says *Partial Cancellation* is possible. Which is right?"
 
 ### Update GLOSSARY.md inline
 
