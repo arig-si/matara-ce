@@ -1,0 +1,1 @@
+The assets are adapted from the `elixir`, `phoenix`, `otp` and `ecto` skills in `plugins/elixir-dev/skills/` of https://github.com/georgeguimaraes/elixir-agent-tools at commit ac3a5a1661a087158b39d5eb742b3c25fe3c7b44, under the accompanying Apache License 2.0 (`LICENSE`). Their frontmatter was removed; the skill's own `SKILL.md` lists them instead.
