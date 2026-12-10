@@ -7,4 +7,4 @@ This repository is the development environment for Matara Community Edition. The
 - In a component, branch off `main` before changing anything, commit with `git commit -s` (DCO sign-off), and `git push -u origin <branch>`; `origin` is `github.com/arig-si/<name>`. To update a pull request, merge `main` into it; do not rebase pushed commits.
 - Add a line for every user-visible change under `## [Unreleased]` in the component's CHANGELOG.md, as its CONTRIBUTING.md describes.
 - `task fetch` fetches every component and fast-forwards the ones on a clean `main`.
-- Changes to this repository itself (Taskfile, scripts, floors, README) are committed here as usual.
+- Changes to this repository itself (Taskfile, scripts, floors, README) are committed here.
