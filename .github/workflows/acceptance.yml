@@ -25,10 +25,7 @@ jobs:
       - run: mise install
       - run: task setup
       - run: task acceptance:check_format
-      - name: Install Chrome and chromedriver
-        uses: browser-actions/setup-chrome@v2
-        with:
-          install-chromedriver: true
+      - run: task acceptance:install_browser
       - name: Wait for the published artifacts
         run: acceptance/scripts/wait-for-artifacts.sh
         env:
