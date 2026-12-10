@@ -21,7 +21,7 @@ Most repos have a single context:
 └── src/
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If the repo has multiple contexts, a `GLOSSARY-MAP.md` points to where each one lives. The repo's AGENTS.md says where the map is; if it doesn't, look for it at the repository root:
 
 ```
 /
@@ -35,7 +35,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 
 Read the map to find the contexts, and work in the one the current topic belongs to; if that is unclear, ask your requester.
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one at the root when the first term is resolved.
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, ask for help on establishing a domain language for the context. Do not work without a `GLOSSARY.md`.
 
 ## Format
 
