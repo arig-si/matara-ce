@@ -122,7 +122,7 @@ end
 
 ## Idioms
 
-- Process dictionary is typically unidiomatic—pass state explicitly
+- Avoid the process dictionary in production code—pass state explicitly. In tests it is a last resort: use it only to reach deep into the process under test and make a process-local change.
 - Reserve `is_thing` names for guards only
 - Use structs over maps when shape is known: `defstruct [:name, :age]`
 - Prepend to lists `[new | list]` not `list ++ [new]`
@@ -167,7 +167,7 @@ Same goes for type-only predicates: `assert is_map(user)` / `assert is_list(post
 | Problem | Solution |
 |---------|----------|
 | `Application.put_env` | Pass config as function argument |
-| Feature flags | Inject via process dictionary or context |
+| Feature flags | Pass as a function argument or through the test context |
 | ETS tables | Create per-test tables with unique names |
 | External APIs | Use Mox with explicit allowances |
 | File system operations | Use `@tag :tmp_dir` (see below) |
