@@ -1,4 +1,5 @@
 /components/
 /.local/
 /.expert/
-/tmp
+/tmp/*
+!/tmp/.gitkeep

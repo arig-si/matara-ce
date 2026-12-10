@@ -4,10 +4,39 @@ version: '3'
 silent: true
 
 tasks:
+  deps:
+    desc: Get the suite's Elixir dependencies
+    cmds:
+      - mix local.hex --force --if-missing
+      - mix deps.get
+
   default:
     desc: Run the acceptance suite, passing arguments after -- to mix test
     cmds:
       - mix test {{.CLI_ARGS}}
+
+  headful:
+    desc: Run the acceptance suite with the browser visible, passing arguments after -- to mix test
+    env:
+      ACCEPTANCE_HEADFUL: '1'
+    cmds:
+      - mix test {{.CLI_ARGS}}
+
+  install_browser:
+    desc: Install Chrome for Testing and its chromedriver into ~/.cache/chrome-for-testing (needs npx)
+    cmds:
+      - npx @puppeteer/browsers install chrome@stable --path "$HOME/.cache/chrome-for-testing"
+      - npx @puppeteer/browsers install chromedriver@stable --path "$HOME/.cache/chrome-for-testing"
+
+  compile:
+    desc: Compile the suite and its dependencies
+    cmds:
+      - MIX_ENV=test mix compile
+
+  check_format:
+    desc: Check that the suite's code is formatted
+    cmds:
+      - mix format --check-formatted
 
   build_cli:
     desc: Build the matara command from components/matara-cli
@@ -15,7 +44,8 @@ tasks:
       - ./scripts/stack.sh build_cli
 
   up:
-    desc: Build the checkouts under components/ and start the acceptance stack on them, from scratch
+    desc: Start the acceptance stack from scratch on the checkouts under components/, pulling or building their images
+    deps: [deps]
     cmds:
       - ./scripts/stack.sh up
 

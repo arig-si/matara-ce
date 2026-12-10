@@ -20,7 +20,7 @@ A way to bring the acceptance stack up from scratch out of the checked-out compo
 - [x] Named stacks in `matara-cli` (arig-si/matara-cli#13)
 - [x] Bring the acceptance stack up and take it down
 - [x] The first real test: the owner of a new system uses it through the CLI
-- [ ] The owner signs in through the web application
+- [x] The owner signs in through the web application
 
 ## 3. The same thing in GitHub Actions
 
@@ -30,18 +30,27 @@ One pull request:
 
 - [x] A workflow that runs the suite from a clean runner with the developer's tasks, on pull requests and by hand.
 - [x] Measure how long each step takes on a cold runner, and find what differs on Linux.
+- [x] Pull the images the components publish for every `main` commit instead of building them.
+- [x] Download the `matara` command that `matara-cli` publishes for every `main` commit instead of building it.
 
 ## 4. Creating a Floor
 
 The second critical path. Here the suite learns how a test acts as a person using the CLI, and how each test gets a Floor of its own.
 
+- [x] The owner loads a Floor folder and gets a new Floor with its first Revision as its default
+
 ## 5. The scripted agent
 
 The third critical path: work running to the end. This is the biggest unknown in the whole epic. We need a stand-in for the model that a test can script. We treat it as an exploration first, to find out how it can be done, and only then write the test.
 
+- [x] The owner creates a Work Order, the Floor returns a result, and the owner accepts it
+
 ## 6. A question and an approval
 
 The fourth and fifth critical paths. Both build on the scripted agent: now it asks something or wants permission, and the person in the test responds.
+
+- [x] A Station asks the owner a question, and the owner answers it
+- [x] A Station asks the owner for approval, and goes on once it is allowed
 
 ## 7. A look back
 

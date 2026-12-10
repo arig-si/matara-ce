@@ -24,8 +24,25 @@ jobs:
           cache: false
       - run: mise install
       - run: task setup
+      - run: task acceptance:check_format
+      - name: Install Chrome and chromedriver
+        uses: browser-actions/setup-chrome@v2
+        with:
+          install-chromedriver: true
+      - name: Wait for the published artifacts
+        run: acceptance/scripts/wait-for-artifacts.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: task acceptance:up
+      - run: task acceptance:compile
       - run: task acceptance
+      - name: Keep the screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: acceptance/screenshots
+          if-no-files-found: ignore
       - name: task acceptance:down
         if: always()
         run: task acceptance:down
