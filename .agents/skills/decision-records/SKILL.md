@@ -39,7 +39,7 @@ Add these sections only when they add genuine value. Most ADRs won't need them:
 
 ## Listing the ADRs
 
-There is no index file. To list the ADRs, with their status, title and summary, run:
+There is no index file. To list the ADRs, with their status, title and summary, run the `list-adrs.sh` script in this skill's `scripts/` folder. It needs `jq`.
 
 ```
 scripts/list-adrs.sh [--json] [docs/adr]
