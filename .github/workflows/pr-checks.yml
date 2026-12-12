@@ -12,4 +12,4 @@ concurrency:
 
 jobs:
   common-pr-checks:
-    uses: arig-si/.github/.github/workflows/common-pr-checks.yml@common-pr-checks
+    uses: arig-si/.github/.github/workflows/common-pr-checks.yml@main
