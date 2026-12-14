@@ -5,6 +5,7 @@ This repository is the development environment for Matara Community Edition. The
 - Change a component only in `components/<name>` under this checkout's root. If it is missing, run `task components`.
 - Matara's bounded contexts are inside the `matara` component, and `components/matara/GLOSSARY-MAP.md` lists them and where each one's glossary lives. The other components use Matara as their backend and speak its language.
 - In a component, branch off `main` before changing anything, commit with `git commit -s` (DCO sign-off), and `git push -u origin <branch>`; `origin` is `github.com/arig-si/<name>`. To update a pull request, merge `main` into it; do not rebase pushed commits.
+- When running `matara` tests in a worktree, set `MIX_TEST_PARTITION` to a short suffix unique to that worktree (for example, `_work_test_deadlock`). Reuse the same suffix for every run. Before removing the worktree, verify the database name and drop only the test database created for that worktree.
 - Add a line for every user-visible change under `## [Unreleased]` in the component's CHANGELOG.md, as its CONTRIBUTING.md describes.
 - `task fetch` fetches every component and fast-forwards the ones on a clean `main`.
 - Changes to this repository itself (Taskfile, scripts, floors, README) are committed here.
