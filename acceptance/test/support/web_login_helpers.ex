@@ -4,16 +4,21 @@ defmodule Acceptance.WebLoginHelpers do
   import Wallaby.Browser
   alias Wallaby.Query
 
-  def navbar_log_in_link, do: Query.css("header .site-sign-in", text: "Log in")
+  def navbar_log_in_link, do: navbar_css("a[href='/users/log-in']", text: "Log in")
 
-  def navbar_link(text), do: Query.css("header a", text: text)
+  def navbar_link(text), do: navbar_css("a", text: text)
 
   def submit_login_form(session, owner) do
-    find(session, Query.css("#login_form_password"), fn form ->
+    session
+    |> assert_has(Query.css("#login_form_password fieldset:not([disabled])"))
+    |> find(Query.css("#login_form_password"), fn form ->
       form
       |> fill_in(Query.text_field("Email"), with: owner.email)
       |> fill_in(Query.text_field("Password"), with: owner.password)
       |> click(Query.button("Log in only this time"))
     end)
   end
+
+  defp navbar_css(selector, opts),
+    do: Query.css("nav[aria-label='Main navigation'] #{selector}", opts)
 end
