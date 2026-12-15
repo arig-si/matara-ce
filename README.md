@@ -19,6 +19,10 @@ task setup
 
 `task setup` clones each component listed in [`components.yaml`](components.yaml) into `components/<name>`. The `components/` folder is ignored by this repository, so every checkout has its own clones.
 
+Edit shared Svelte components and styles in `components/ducktory-design-system/src/`.
+Matara reads that checkout directly during development and when `task update` builds its image.
+Run `task components` once in an older checkout to get the design system.
+
 | Command | What it does |
 |---|---|
 | `task setup` | Sets up the development environment and clones the missing components |
@@ -59,6 +63,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | Component | Description |
 |---|---|
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
+| [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
 | [matarunner](https://github.com/arig-si/matarunner) | Runs one Work Item as a Station Worker, driving the agent harness and reporting progress, usage and transcripts. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors and work with Work Orders. |
 | [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |

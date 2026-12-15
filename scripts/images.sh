@@ -27,12 +27,17 @@ image() {
 
 build_images() {
   local name tag
+  local -a options
   for name; do
     tag=$(image "$name")
     echo "==> building $tag"
+    options=(--label "org.opencontainers.image.revision=$(revision "$name")")
+    if [ "$name" = matara ]; then
+      require_cloned ducktory-design-system
+      options+=(--build-context "design-system=$ROOT/components/ducktory-design-system"
+                --label "si.arig.ducktory-design-system.revision=$(revision ducktory-design-system)")
+    fi
     # Without provenance, an unchanged checkout builds the same image ID, so nothing is restarted for it.
-    docker build --quiet --provenance=false \
-      --label "org.opencontainers.image.revision=$(revision "$name")" \
-      --tag "$tag" "$ROOT/components/$name"
+    docker build --quiet --provenance=false "${options[@]}" --tag "$tag" "$ROOT/components/$name"
   done
 }

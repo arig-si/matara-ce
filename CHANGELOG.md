@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Check out the Ducktory design system alongside Matara
 - Give the acceptance suite a home (#20)
 
 ## [0.3.0] - 2026-12-01

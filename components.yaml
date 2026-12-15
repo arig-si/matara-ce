@@ -1,6 +1,8 @@
 components:
   - name: matara
     url: https://github.com/arig-si/matara.git
+  - name: ducktory-design-system
+    url: https://github.com/arig-si/ducktory-design-system.git
   - name: matarunner
     url: https://github.com/arig-si/matarunner.git
   - name: matara-cli
