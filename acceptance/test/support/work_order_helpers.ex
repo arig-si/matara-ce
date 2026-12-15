@@ -40,6 +40,37 @@ defmodule Acceptance.WorkOrderHelpers do
     end)
   end
 
+  @doc """
+  Waits until a turn of the test's scripted agent fails and the Work Order is blocked, and returns it as `matara wo show`
+  reports it. Fails the test when the Floor returns the Work Order, or it ends, first.
+  """
+  def wait_for_blocker(id, opts \\ []) do
+    timeout = Keyword.get(opts, :timeout, @timeout)
+
+    receive do
+      {:scripted_agent_failed, _} -> :ok
+    after
+      timeout -> flunk("No turn of the scripted agent failed within #{timeout} ms")
+    end
+
+    wait(opts, fn timeout ->
+      shown = Stack.run_cli(~w[wo show #{id}])
+      kinds = Enum.map(shown["needs_you"], & &1["kind"])
+
+      cond do
+        "blocker" in kinds ->
+          {:done, shown}
+
+        "review" in kinds or shown["state"] in @ended ->
+          {:fail, "Work Order #{id} was never blocked; it is #{shown["status"]}"}
+
+        true ->
+          {:pending,
+           "Work Order #{id} was not blocked within #{timeout} ms; it is #{shown["status"]}"}
+      end
+    end)
+  end
+
   def wait_for_ask(owner, id, opts \\ []) do
     wait(opts, fn timeout ->
       shown = CustomerMcp.call(owner, "get_work_order", %{work_order_id: id})

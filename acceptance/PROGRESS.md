@@ -55,3 +55,9 @@ The fourth and fifth critical paths. Both build on the scripted agent: now it as
 ## 7. A look back
 
 With five paths running, we see what shape the tests have taken, tidy how they are organized, and write down how to add the next one.
+
+## 8. A Blocker
+
+What a person does when work gets stuck.
+
+- [x] A Station's agent gives up, the owner sees the Blocker and retries the Work Item
