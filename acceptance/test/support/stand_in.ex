@@ -35,6 +35,7 @@ defmodule Acceptance.StandIn do
     File.write!(Path.join(dir, "Dockerfile"), """
     FROM #{Stack.runner_image()}
     ENV MATARUNNER_REMOTE_ACP_URL=#{url} MATARUNNER_REMOTE_ACP_SECRET=#{secret}
+    ENV MATARUNNER_TURN_RETRIES=0
     """)
 
     case System.cmd("docker", ["build", "--quiet", "--tag", @image, dir], stderr_to_stdout: true) do
