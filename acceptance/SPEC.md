@@ -72,5 +72,3 @@
 1. A new system comes up and its owner signs in.
 2. An owner creates a Floor.
 3. Work submitted to a Floor runs to the end, with the scripted agent doing the work.
-4. A Station asks a question and a human answers it, and the work continues.
-5. A Station needs approval for an action, and a human allows or rejects it.

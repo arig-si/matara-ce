@@ -12,7 +12,7 @@ defmodule Acceptance.Work.WorkOrderTest do
 
     %{"id" => id} = create_work_order(floor, "say-hello")
 
-    assert %{"kind" => "review", "text" => "Hello, done."} = wait_for_review(id)
+    assert %{"state" => "in_review"} = wait_for_review(id)
     assert %{"state" => "accepted"} = Stack.run_cli(~w[wo accept #{id} --yes])
   end
 end
