@@ -1,5 +1,7 @@
 # Working in matara-ce
 
+This file conforms to BCP 14.
+
 This repository is the development environment for Matara Community Edition. The code lives in the component repositories listed in `components.yaml`, each cloned into `components/<name>` of this checkout by `task setup`. `components/` is gitignored, so each checkout or worktree has its own clones.
 
 - Change a component only in `components/<name>` under this checkout's root. If it is missing, run `task components`.
@@ -9,13 +11,11 @@ This repository is the development environment for Matara Community Edition. The
 - Put everything else for the reviewer, such as reviewer notes and how the change was checked, in a comment on the pull request. Post it right after opening the pull request, and edit that comment when the branch changes.
 - When running `matara` tests in a worktree, set `MIX_TEST_PARTITION` to a short suffix unique to that worktree (for example, `_work_test_deadlock`). Reuse the same suffix for every run. Before removing the worktree, verify the database name and drop only the test database created for that worktree.
 - Add a line for every user-visible change under `## [Unreleased]` in the component's CHANGELOG.md, as its CONTRIBUTING.md describes.
-- Before changing or judging a component's design, read the ADRs in its `docs/adr/` that touch your work.
+- An agent SHOULD list Matara's ADRs when a session starts, and read the ones that touch its work: `.agents/skills/decision-records/scripts/list-adrs.sh components/matara/docs/adr`
 - `task fetch` fetches every component and fast-forwards the ones on a clean `main`.
 - Changes to this repository itself (Taskfile, scripts, floors, README) are committed here.
 
 ## Skills
-
-This section conforms to BCP 14.
 
 1. An agent MUST have the `ubiquitous-language` skill in context at all times.
 2. An agent that reasons about, writes or needs to understand Elixir code SHOULD load the `elixir-thinking` skill.
