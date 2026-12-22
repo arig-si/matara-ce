@@ -23,7 +23,7 @@ token_file: /etc/matara/provider-token
 offers:
   - name: matara-workbench
     labels: { os: linux }
-    capacity: 4
+    capacity: 12
     image: $COMPOSE_PROJECT_NAME-workbench-claude-code:latest
 workbenches:
   network: $NAME-workbenches
