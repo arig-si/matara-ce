@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/../../scripts/lib.sh"
-source "$(dirname "$0")/../../scripts/images.sh"
+source "$(dirname "$0")/../../scripts/stack/lib.sh"
+source "$ROOT/scripts/images.sh"
 
-NAME=acceptance
-STACK=$HOME/.matara/$NAME
-PORT=28080
-PROXY_PORT=28317
+export STACK_SETTINGS=$ROOT/acceptance/stack.env
+export STACK_OVERRIDES=$ROOT/acceptance/stack-overrides.sh
+ENV_FILE=$STACK_SETTINGS
 CLI=$ROOT/components/matara-cli
 MATARA=$ROOT/.local/bin/matara
 
@@ -27,27 +26,6 @@ build_cli() {
   echo "==> building matara $(revision matara-cli)"
   (cd "$CLI" && cargo build --quiet --release --locked --target-dir "$CLI/target")
   install_cli "$CLI/target/release/matara"
-}
-
-provide_image() {
-  local name=$1 rev reason
-  rev=$(revision "$name")
-  case $rev in
-    *-dirty) reason="the checkout has changes" ;;
-    *)
-      IMAGE=ghcr.io/arig-si/$name:$rev
-      if reason=$(docker pull --quiet "$IMAGE" 2>&1 >/dev/null); then
-        echo "==> $name: pulled $IMAGE"
-        return
-      fi
-      reason="could not pull $IMAGE: $reason"
-      ;;
-  esac
-  [ "${GITHUB_ACTIONS-}" != true ] || die "$name at commit ${rev%-dirty}: $reason"
-  echo "==> $name: not pulled, $reason"
-  build_images "$name"
-  IMAGE=$(image "$name")
-  echo "==> $name: built $IMAGE"
 }
 
 cli_target() {
@@ -99,39 +77,29 @@ provide_cli() {
 }
 
 up() {
-  [ ! -e "$STACK" ] || die "the $NAME stack already exists in $STACK: take it down with task acceptance:down"
+  load_settings
+  [ ! -e "$STACK_DIR" ] || die "the $NAME stack already exists in $STACK_DIR: take it down with task acceptance:down"
   require_tools docker git
-  require_cloned matara-cli matara matara-docker matarunner
+  require_cloned matara-cli matara ducktory-design-system ducktory-workbench-docker matara-ext-github
 
   provide_cli
-  provide_image matara
-  local matara_image=$IMAGE
-  provide_image matara-docker
-  local docker_image=$IMAGE
-  provide_image matarunner
-  local runner_image=$IMAGE
 
-  echo "==> starting the $NAME stack"
-  "$MATARA" docker up --name "$NAME" --dir "$STACK" \
-    --port "$PORT" --proxy-port "$PROXY_PORT" \
-    --matara-image "$matara_image" \
-    --docker-image "$docker_image" \
-    --runner-image "$runner_image"
-  echo "command: $MATARA --target $NAME"
+  echo "==> building the images of the $NAME stack"
+  # up.sh builds only missing images, and the images of an earlier stack stay.
+  compose build
+  "$ROOT/scripts/stack/up.sh"
 }
 
 down() {
-  if [ ! -e "$STACK" ]; then
-    echo "no $NAME stack: $STACK does not exist"
+  load_settings
+  if [ ! -e "$STACK_DIR" ]; then
+    echo "no $NAME stack: $STACK_DIR does not exist"
     return
   fi
-  if [ -f "$STACK/compose.yaml" ]; then
-    require_tools docker git
-    [ -x "$MATARA" ] || provide_cli
-    echo "==> stopping the $NAME stack and deleting its data"
-    "$MATARA" docker down --name "$NAME" --dir "$STACK" --remove-data --yes
-  fi
-  rm -rf "$STACK"
+  require_tools docker
+  echo "==> stopping the $NAME stack and deleting its data"
+  "$ROOT/scripts/stack/down.sh" --remove-data
+  rm -rf "$STACK_DIR"
 }
 
 case ${1-} in

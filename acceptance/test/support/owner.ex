@@ -10,7 +10,7 @@ defmodule Acceptance.Owner do
     %__MODULE__{
       email: "owner@example.com",
       password: secret("owner-password"),
-      token: secret("owner-token")
+      token: Stack.owner_token()
     }
   end
 

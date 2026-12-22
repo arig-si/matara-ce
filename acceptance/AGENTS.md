@@ -6,4 +6,6 @@
 
 ## How to run
 
-In this folder, run `mix test`.
+In this folder, run `mix test`, against the stack that `task acceptance:up` starts.
+
+The stack is the development stack of `stack/` and `scripts/stack/`, with its settings in `stack.env` and its differences in `stack-overrides.sh`. No model is involved: a Station names the Harness `stand-in`, which dials `Acceptance.StandIn`. A Floor must be granted to the Workbench Provider after it is loaded (`Acceptance.Stack.grant_floors/0`).

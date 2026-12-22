@@ -2,6 +2,8 @@
 # Starts this checkout's stack and gives it what a Work Order needs. Safe to run again.
 source "$(dirname "$0")/lib.sh"
 source "$(dirname "$0")/bootstrap.sh"
+# Another stack than the development one replaces what bootstrap.sh says about its Harness.
+[ -z "${STACK_OVERRIDES:-}" ] || source "$STACK_OVERRIDES"
 
 for tool in docker curl jq openssl; do
   command -v "$tool" >/dev/null || die "$tool is not on PATH"
@@ -15,8 +17,7 @@ done
   die "components/ducktory-workbench-docker has no Dockerfile, run task fetch"
 
 prepare_folders
-grep -qE '^(CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY)=.' "$SECRETS/harnesses/claude-code.env" 2>/dev/null ||
-  die "Claude Code has no credentials in $SECRETS/harnesses/claude-code.env: run task login -- claude"
+require_harness_credentials
 
 write_secrets
 write_provider_config
@@ -29,8 +30,7 @@ bootstrap_owner
 bootstrap_provider
 bootstrap_extension
 
-docker image inspect "$COMPOSE_PROJECT_NAME-workbench-claude-code:latest" >/dev/null 2>&1 ||
-  compose build workbench-claude-code
+build_workbench_image
 
 echo "==> starting the Workbench Provider and the GitHub Extension"
 compose up --detach ducktory-workbench-docker matara-ext-github

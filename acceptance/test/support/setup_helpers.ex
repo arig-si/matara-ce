@@ -1,7 +1,7 @@
 defmodule Acceptance.SetupHelpers do
   @moduledoc "Setup callbacks that put what a test needs in its context."
 
-  alias Acceptance.{Owner, ScriptedAgent, Stack, StandIn}
+  alias Acceptance.{Owner, ScriptedAgent, Stack}
 
   @floors Path.expand("fixtures/floors", __DIR__)
 
@@ -19,11 +19,11 @@ defmodule Acceptance.SetupHelpers do
 
     {folder, name} =
       copy_floor("scripted", "Scripted", %{
-        "SCRIPTED_RUNNER_IMAGE" => StandIn.image(),
         "SCRIPTED_AGENT" => ScriptedAgent.introduction(agent)
       })
 
     Stack.run_cli(["floor", "load", folder])
+    Stack.grant_floors()
     [floor_folder: folder, floor_name: name, agent: agent]
   end
 

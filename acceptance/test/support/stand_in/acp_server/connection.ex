@@ -1,9 +1,9 @@
 defmodule Acceptance.StandIn.AcpServer.Connection do
   @moduledoc """
-  One Station Worker's ACP connection: JSON-RPC in text frames.
+  One agent's ACP connection: JSON-RPC in text frames.
 
-  It answers the Station Worker as an agent would, runs each prompt as a turn of the session's scripted agent, and
-  carries the turn's own requests (Matara's MCP tools) to the Station Worker and their answers back.
+  It answers Matara as an agent would, runs each prompt as a turn of the session's scripted agent, and
+  carries the turn's own requests (Matara's MCP tools) to Matara and their answers back.
   """
 
   @behaviour WebSock

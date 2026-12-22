@@ -28,13 +28,13 @@
 
 ### System under test
 
-- The systems under test are `matara-ce` components: `matara`, `matara-cli`, `matara-docker`, `matara-ext-github` and `matarunner`.
+- The systems under test are `matara-ce` components: `matara`, `matara-cli`, `matara-ext-github` and `ducktory-workbench-docker`.
 - The initial suite MUST NOT involve an LLM. This may be revisited.
 - `matara-ext-github` SHOULD NOT be in the initial suite's scope. This may be revisited.
 - GitHub SHOULD NOT be part of the system under test.
 - The suite process SHOULD run on the host, next to the CLI, against the Docker stack.
 - The suite Github actions workflow SHOULD bring the system up with the same scripts a developer uses, so that breaking those scripts shows up as a failing run. The suite is not required to assert on the setup path itself.
-- Flows that reach a model SHOULD stay in scope, with the model replaced at the ACP seam by a scripted agent speaking HTTP ACP.
+- Flows that reach a model SHOULD stay in scope, with the model replaced at the ACP seam by a scripted agent speaking ACP over WebSocket.
 - The scripted agent SHOULD be outside the system under test and SHOULD live in the suite's codebase.
 - Tests SHOULD drive the system through the real tools used by the actor they represent. For agents: `matara cli`, REST API and the MCP endpoint. For humans `matara cli` and the web application. A test MAY use a direct API when it has a good reason, for example when the surface being tested is not one the CLI goes through.
 

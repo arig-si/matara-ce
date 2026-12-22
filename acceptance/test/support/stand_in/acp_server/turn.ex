@@ -33,7 +33,7 @@ defmodule Acceptance.StandIn.AcpServer.Turn do
     text
   end
 
-  @doc "Asks the Station Worker for permission to run a tool and returns the id of the option the owner chose."
+  @doc "Asks Matara for permission to run a tool and returns the id of the option the owner chose."
   def request_permission(turn, title, options) do
     result =
       request(turn, "session/request_permission", %{

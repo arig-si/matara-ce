@@ -16,23 +16,40 @@ write_secrets() {
   [ -e "$SECRETS/provider-token" ] || : | write_private "$SECRETS/provider-token"
 }
 
-write_provider_config() {
-  write_private "$STACK_DIR/config/provider.yaml" <<YAML
-matara_url: ws://matara:$MATARA_PORT/workbench-provider/v1/socket
-token_file: /etc/matara/provider-token
+require_harness_credentials() {
+  grep -qE '^(CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY)=.' "$SECRETS/harnesses/claude-code.env" 2>/dev/null ||
+    die "Claude Code has no credentials in $SECRETS/harnesses/claude-code.env: run task login -- claude"
+}
+
+build_workbench_image() {
+  docker image inspect "$COMPOSE_PROJECT_NAME-workbench-claude-code:latest" >/dev/null 2>&1 ||
+    compose build workbench-claude-code
+}
+
+# The provider's configuration from `offers` down.
+offers_and_harnesses() {
+  cat <<YAML
 offers:
   - name: matara-workbench
     labels: { os: linux }
     capacity: 12
     image: $COMPOSE_PROJECT_NAME-workbench-claude-code:latest
-workbenches:
-  network: $NAME-workbenches
-  labels:
-    com.docker.compose.project: $NAME-workbenches
 harnesses:
   claude-code:
     command: [/opt/matara/bin/claude-agent-acp]
     env_file: /etc/matara/harnesses/claude-code.env
+YAML
+}
+
+write_provider_config() {
+  write_private "$STACK_DIR/config/provider.yaml" <<YAML
+matara_url: ws://matara:$MATARA_PORT/workbench-provider/v1/socket
+token_file: /etc/matara/provider-token
+workbenches:
+  network: $NAME-workbenches
+  labels:
+    com.docker.compose.project: $NAME-workbenches
+$(offers_and_harnesses)
 YAML
   PROVIDER_CONFIG_DIGEST=$(openssl dgst -sha256 -r "$STACK_DIR/config/provider.yaml" | cut -d' ' -f1)
   export PROVIDER_CONFIG_DIGEST

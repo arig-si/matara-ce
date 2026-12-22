@@ -1,7 +1,7 @@
 # The settings, secrets and compose project of this checkout's stack. Sourced.
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
-ENV_FILE=$ROOT/.env.local
+ENV_FILE=${STACK_SETTINGS:-$ROOT/.env.local}
 
 setting() { sed -n "s/^$1=//p" "$ENV_FILE" | tail -1; }
 
