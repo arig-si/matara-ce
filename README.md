@@ -96,14 +96,14 @@ task acceptance
 
 ### Acceptance stack
 
-The suite has a stack of its own, named `acceptance`, which runs next to yours. Matara is on port 28080 and the model proxy on port 28317, its folder is `~/.matara/acceptance`, and the `matara` command reaches it as the target `acceptance`.
+The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080, the GitHub Extension on port 28081 and its folder is `~/.matara/acceptance`. It needs no model credential: the Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite. [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh) holds that difference.
 
 ```sh
 task acceptance:up
 task acceptance:down
 ```
 
-The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. To pick up changed code, take it down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data, its folder and its target. Images and build caches stay.
+The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. It builds the images from your checkouts under `components/` and takes the `matara` command that `matara-cli` publishes for your commit, or builds it. To pick up changed code, take the stack down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data and its folder. Images and build caches stay.
 
 ## Components
 

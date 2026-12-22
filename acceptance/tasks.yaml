@@ -44,7 +44,7 @@ tasks:
       - ./scripts/stack.sh build_cli
 
   up:
-    desc: Start the acceptance stack from scratch on the checkouts under components/, pulling or building their images
+    desc: Start the acceptance stack from scratch on the checkouts under components/, building their images
     deps: [deps]
     cmds:
       - ./scripts/stack.sh up

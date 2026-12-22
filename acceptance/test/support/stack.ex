@@ -3,35 +3,51 @@ defmodule Acceptance.Stack do
 
   alias Acceptance.MataraCli
 
-  @name "acceptance"
-  @dir Path.join([System.user_home!(), ".matara", @name])
+  @root Path.expand("../../..", __DIR__)
+  @settings_file Path.join(@root, "acceptance/stack.env")
+  @external_resource @settings_file
+  @settings @settings_file
+            |> File.read!()
+            |> String.split("\n", trim: true)
+            |> Map.new(&(&1 |> String.split("=", parts: 2) |> List.to_tuple()))
 
-  def url, do: "http://localhost:28080"
+  @name Map.fetch!(@settings, "MATARA_ENV_NAME")
+  @url "http://localhost:#{Map.fetch!(@settings, "MATARA_PORT")}"
 
-  def dir, do: @dir
+  def url, do: @url
 
-  @doc "The image the stack runs a Station Worker on by default."
-  def runner_image, do: docker_env()["IMAGE_RUNNER"]
+  def dir, do: Path.join([System.user_home!(), ".matara", @name])
 
-  @doc "The Docker network the stack and its Stations run on."
-  def network, do: docker_env()["PROJECT"]
+  @doc "The Docker network the stack's Workbenches join."
+  def network, do: "#{@name}-workbenches"
+
+  @doc "The folder whose files the Workbench Provider reads as its Harnesses' `env_file`."
+  def harness_env_dir, do: Path.join([dir(), "secrets", "harnesses"])
 
   @doc "Runs the `matara` command against the stack, as its owner, and returns its output."
-  def run_cli(args), do: MataraCli.run!(["--target", @name | args])
+  def run_cli(args), do: MataraCli.run!(args, env())
+
+  @doc "Grants every Floor to the stack's Workbench Provider, as `task floors:grant` does."
+  def grant_floors do
+    :global.trans({__MODULE__, self()}, fn ->
+      script = Path.join(@root, "scripts/stack/grant.sh")
+
+      case System.cmd(script, [], env: [{"STACK_SETTINGS", @settings_file}]) do
+        {_, 0} -> :ok
+        {_, status} -> raise "#{script} exited with status #{status}"
+      end
+    end)
+  end
 
   def up? do
-    File.exists?(MataraCli.path()) and
-      match?(
-        {:ok, %{"data" => %{"running" => true}}},
-        MataraCli.run(~w[docker status --name #{@name}])
-      )
+    File.exists?(MataraCli.path()) and File.exists?(token_file()) and
+      match?({:ok, _}, MataraCli.run(~w[wo list], env()))
   end
 
-  defp docker_env do
-    [@dir, "docker.env"]
-    |> Path.join()
-    |> File.read!()
-    |> String.split("\n", trim: true)
-    |> Map.new(&(&1 |> String.split("=", parts: 2) |> List.to_tuple()))
-  end
+  @doc "The access token of the stack's owner."
+  def owner_token, do: token_file() |> File.read!() |> String.trim()
+
+  defp token_file, do: Path.join([dir(), "secrets", "owner-token"])
+
+  defp env, do: [{"MATARA_URL", url()}, {"MATARA_TOKEN", owner_token()}]
 end

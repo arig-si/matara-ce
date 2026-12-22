@@ -1,5 +1,5 @@
 defmodule Acceptance.StandIn.AcpServer.Endpoint do
-  @moduledoc "Lets a Station that knows the secret open an ACP connection at `/acp`."
+  @moduledoc "Lets a Harness that knows the secret open an ACP connection at `/acp`."
 
   @behaviour Plug
   import Plug.Conn

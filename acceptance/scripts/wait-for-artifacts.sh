@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Waits for what the acceptance stack pulls in GitHub Actions: the images of matara, matara-docker
-# and matarunner and the command of matara-cli, each for the commit checked out in components/.
-# Components publish them from the CI of their main branch a few minutes after a commit lands.
+# Waits for what the acceptance suite downloads in GitHub Actions: the command of matara-cli for the
+# commit checked out in components/. The CI of its main branch publishes it a few minutes after a
+# commit lands.
 source "$(dirname "$0")/../../scripts/lib.sh"
 source "$(dirname "$0")/../../scripts/images.sh"
 
-COMPONENTS=(matara matara-docker matarunner matara-cli)
+COMPONENTS=(matara-cli)
 TIMEOUT=${WAIT_TIMEOUT:-900}
 INTERVAL=${WAIT_INTERVAL:-15}
 NO_RUN_GRACE=${WAIT_NO_RUN_GRACE:-180}
