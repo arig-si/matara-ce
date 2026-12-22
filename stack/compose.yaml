@@ -1,0 +1,86 @@
+# The development stack: `task up`. Run it through scripts/stack/, which sets the variables.
+services:
+  postgres:
+    image: postgres:18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: matara
+      POSTGRES_DB: matara_${MIX_ENV}
+    env_file:
+      - path: ${STACK_DIR}/secrets/postgres.env
+        required: false
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - pgsocket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "matara"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  matara:
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MATARA_PORT}:${MATARA_PORT}"
+    environment:
+      PORT: ${MATARA_PORT}
+      # Workbench containers are not on this network; they clone through the port published on the host.
+      MATARA_RUNNER_URL: http://host.docker.internal:${MATARA_PORT}
+      MATARA_DATA_DIR: /data/matara
+    volumes:
+      - matara-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:$${PORT}/favicon.ico"]
+      interval: 2s
+      timeout: 5s
+      retries: 90
+
+  ducktory-workbench-docker:
+    build: ../components/ducktory-workbench-docker
+    restart: unless-stopped
+    init: true
+    depends_on:
+      matara:
+        condition: service_healthy
+    environment:
+      # The configuration is a mounted file; this recreates the container when it changes.
+      CONFIG_DIGEST: ${PROVIDER_CONFIG_DIGEST:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${STACK_DIR}/config/provider.yaml:/etc/matara/workbench-provider.yaml:ro
+      - ${STACK_DIR}/secrets/provider-token:/etc/matara/provider-token:ro
+      - ${STACK_DIR}/secrets/harnesses:/etc/matara/harnesses:ro
+      - ducktory-data:/var/lib/ducktory
+
+  matara-ext-github:
+    build: ../components/matara-ext-github
+    restart: unless-stopped
+    depends_on:
+      matara:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${GITHUB_PORT}:8080"
+    environment:
+      MATARA_EXTENSION_PUBLIC_URL: http://localhost:${GITHUB_PORT}
+    env_file:
+      - path: ${STACK_DIR}/secrets/extension-github.env
+        required: false
+    volumes:
+      - extension-github-data:/data
+
+  # Never started: the image of the Workbenches the provider creates.
+  workbench-claude-code:
+    profiles: [images]
+    image: ${COMPOSE_PROJECT_NAME}-workbench-claude-code:latest
+    build: ../components/ducktory-workbench-docker/images/claude-code
+
+volumes:
+  pgdata:
+  pgsocket:
+  matara-data:
+  ducktory-data:
+  extension-github-data:

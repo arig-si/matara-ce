@@ -3,3 +3,4 @@
 /.expert/
 /tmp/*
 !/tmp/.gitkeep
+/.env.local

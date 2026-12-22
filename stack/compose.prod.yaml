@@ -1,0 +1,13 @@
+services:
+  matara:
+    build:
+      context: ../components/matara
+      additional_contexts:
+        design-system: ../components/ducktory-design-system
+    environment:
+      PHX_HOST: localhost
+      PHX_SCHEME: http
+      PHX_PUBLIC_PORT: ${MATARA_PORT}
+    env_file:
+      - path: ${STACK_DIR}/secrets/matara-prod.env
+        required: false

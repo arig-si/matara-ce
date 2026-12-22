@@ -1,0 +1,13 @@
+services:
+  matara:
+    build:
+      context: ../components/matara
+      dockerfile: ../../stack/matara.dev.Dockerfile
+      additional_contexts:
+        design-system: ../components/ducktory-design-system
+    environment:
+      # config/dev.exs connects through a Unix socket.
+      PGHOST: /var/run/postgresql
+      PGUSER: matara
+    volumes:
+      - pgsocket:/var/run/postgresql
