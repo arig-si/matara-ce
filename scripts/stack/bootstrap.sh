@@ -25,6 +25,10 @@ offers:
     labels: { os: linux }
     capacity: 4
     image: $COMPOSE_PROJECT_NAME-workbench-claude-code:latest
+workbenches:
+  network: $NAME-workbenches
+  labels:
+    com.docker.compose.project: $NAME-workbenches
 harnesses:
   claude-code:
     command: [/opt/matara/bin/claude-agent-acp]

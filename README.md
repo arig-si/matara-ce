@@ -42,7 +42,7 @@ Run `task components` once in an older checkout to get the components added sinc
 
 ## Development stack
 
-Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub Extension, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker Desktop, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub Extension, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
 
 ```sh
 task setup             # once per checkout
@@ -51,6 +51,8 @@ task up
 ```
 
 `task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+
+Workbench containers join the network `<name>-workbenches`, which only Matara shares with them, and Docker groups them under that name.
 
 To load Floors, point the `matara` command at the stack, then let the provider serve them:
 
@@ -74,7 +76,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 
 Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, open `http://localhost:<GITHUB_PORT>/#key=<MATARA_EXTENSION_OWNER_KEY>`, with the key from `extension-github.env`.
 
-`task down` removes the stack's containers and network, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
+`task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
 A new Harness's sign-in is a script in [`scripts/login/`](scripts/login) that saves its variables in `~/.matara/<name>/secrets/harnesses/<harness>.env`; its entry in the provider's configuration is in [`scripts/stack/bootstrap.sh`](scripts/stack/bootstrap.sh).
 

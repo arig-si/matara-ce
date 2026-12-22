@@ -28,11 +28,14 @@ services:
       - "127.0.0.1:${MATARA_PORT}:${MATARA_PORT}"
     environment:
       PORT: ${MATARA_PORT}
-      # Workbench containers are not on this network; they clone through the port published on the host.
-      MATARA_RUNNER_URL: http://host.docker.internal:${MATARA_PORT}
+      # Where Workbench containers clone from, over the network they share with Matara.
+      MATARA_RUNNER_URL: http://matara:${MATARA_PORT}
       MATARA_DATA_DIR: /data/matara
     volumes:
       - matara-data:/data
+    networks:
+      - default
+      - workbenches
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:$${PORT}/favicon.ico"]
       interval: 2s
@@ -77,6 +80,11 @@ services:
     profiles: [images]
     image: ${COMPOSE_PROJECT_NAME}-workbench-claude-code:latest
     build: ../components/ducktory-workbench-docker/images/claude-code
+
+networks:
+  # Matara and the Workbench containers only, which the provider starts outside this project.
+  workbenches:
+    name: ${MATARA_ENV_NAME}-workbenches
 
 volumes:
   pgdata:

@@ -10,11 +10,13 @@ case ${1:-} in
   *) die "usage: task down [-- --remove-data]" ;;
 esac
 load_settings
-compose "${args[@]}"
 
 # The provider starts Workbench containers outside the compose project; with it stopped, none comes back.
+# They go first: the network they are on cannot be removed while they are.
+compose stop ducktory-workbench-docker
 if [ -s "$STACK_DIR/config/provider-id" ]; then
   workbenches=$(docker ps --all --quiet \
     --filter "label=si.arig.ducktory.workbench-provider=$(cat "$STACK_DIR/config/provider-id")")
   [ -z "$workbenches" ] || docker rm --force --volumes $workbenches >/dev/null
 fi
+compose "${args[@]}"
