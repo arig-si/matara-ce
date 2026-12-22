@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Run the development environment as its own stack with `task up`; the update of a `matara docker` stack is now `task update:docker` (#47)
 - Check out the Ducktory design system alongside Matara (#41)
 - Give the acceptance suite a home (#20)
 
