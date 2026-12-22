@@ -17,25 +17,72 @@ mise install
 task setup
 ```
 
-`task setup` clones each component listed in [`components.yaml`](components.yaml) into `components/<name>`. The `components/` folder is ignored by this repository, so every checkout has its own clones.
+`task setup` clones each component listed in [`components.yaml`](components.yaml) into `components/<name>` and creates `.env.local`, the settings of this checkout's [development stack](#development-stack). The `components/` folder is ignored by this repository, so every checkout has its own clones.
 
 Edit shared Svelte components and styles in `components/ducktory-design-system/src/`.
 Matara reads that checkout directly during development and when `task update` builds its image.
-Run `task components` once in an older checkout to get the design system.
+Run `task components` once in an older checkout to get the components added since.
 
 | Command | What it does |
 |---|---|
-| `task setup` | Sets up the development environment and clones the missing components |
+| `task setup` | Clones the missing components and creates `.env.local` if it is missing |
 | `task components` | Clones the missing components only |
 | `task fetch` | Fetches every component and fast-forwards the ones on a clean `main` |
-| `task update` | Updates the local Matara in Docker to the code checked out under `components/` |
+| `task up` | Starts the [development stack](#development-stack) |
+| `task down` | Stops it |
+| `task update` | Rebuilds its images from `components/`, then starts it |
+| `task login -- claude` | Signs Claude Code in for it |
+| `task floors:grant` | Grants every Floor to its Workbench Provider |
+| `task update:docker` | Updates the local Matara of `matara docker up` to the code checked out under `components/` |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
 | `task acceptance:headful` | Runs the acceptance suite with the browser visible |
 | `task acceptance:build_cli` | Builds the `matara` command from `components/matara-cli` |
 | `task acceptance:up` | Starts the [acceptance stack](#acceptance-stack) on your checkouts |
 | `task acceptance:down` | Stops the acceptance stack and deletes everything it keeps |
 
-`task update` needs a stack started by `matara docker up` and the `matara` command. It builds the images from your checkouts, including uncommitted changes, backs up the database to `~/.matara/docker/backups/` and restarts the stack on those images. It stops each runner still on an older version, interrupting any turn in progress. Its volumes are kept, and Matara starts it again when its Work Item needs it. A later plain `matara docker up` puts the stack back on the release images.
+## Development stack
+
+Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub Extension, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+
+```sh
+task setup             # once per checkout
+task login -- claude   # once per environment
+task up
+```
+
+`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+
+Workbench containers join the network `<name>-workbenches`, which only Matara shares with them, and Docker groups them under that name.
+
+To load Floors, point the `matara` command at the stack, then let the provider serve them:
+
+```sh
+export MATARA_URL=http://localhost:4100                      # MATARA_PORT in .env.local
+export MATARA_TOKEN=$(cat ~/.matara/dev-stack/secrets/owner-token)   # MATARA_ENV_NAME in .env.local
+matara floor load floors/hello-world
+task floors:grant
+```
+
+Run `task floors:grant` again after loading a new Floor. A Station runs on this stack when it declares a `worker` whose harness is `claude-code`.
+
+`.env.local` is not committed. It holds what differs between checkouts, so that two can run a stack each:
+
+| Setting | Meaning |
+|---|---|
+| `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
+| `MATARA_PORT` | Matara's port on this machine |
+| `GITHUB_PORT` | The GitHub Extension's port on this machine |
+| `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
+
+Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, open `http://localhost:<GITHUB_PORT>/#key=<MATARA_EXTENSION_OWNER_KEY>`, with the key from `extension-github.env`.
+
+`task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
+
+A new Harness's sign-in is a script in [`scripts/login/`](scripts/login) that saves its variables in `~/.matara/<name>/secrets/harnesses/<harness>.env`; its entry in the provider's configuration is in [`scripts/stack/bootstrap.sh`](scripts/stack/bootstrap.sh).
+
+### The `matara docker` stack
+
+`task update:docker` needs a stack started by `matara docker up` and the `matara` command. It builds the images from your checkouts, including uncommitted changes, backs up the database to `~/.matara/docker/backups/` and restarts the stack on those images. It stops each runner still on an older version, interrupting any turn in progress. Its volumes are kept, and Matara starts it again when its Work Item needs it. A later plain `matara docker up` puts the stack back on the release images.
 
 ## Acceptance suite
 
@@ -68,6 +115,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors and work with Work Orders. |
 | [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |
 | [matara-ext-github](https://github.com/arig-si/matara-ext-github) | The GitHub Extension: gives Stations short-lived GitHub tokens for the repositories their Floor declares. |
+| [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
 Each component's README says how to build and test it.
 

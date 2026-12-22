@@ -12,6 +12,7 @@ tasks:
     desc: Set up the development environment, cloning the missing components into components/ (needs only git)
     cmds:
       - task: components
+      - scripts/stack/setup.sh
 
   components:
     desc: Clone the missing components into components/, needing only git
@@ -24,7 +25,35 @@ tasks:
     cmds:
       - scripts/fetch.sh
 
+  up:
+    desc: Start this checkout's stack on the checkouts under components/
+    interactive: true
+    cmds:
+      - scripts/stack/up.sh
+
+  down:
+    desc: Stop this checkout's stack, keeping its data unless given -- --remove-data
+    cmds:
+      - scripts/stack/down.sh {{.CLI_ARGS}}
+
   update:
-    desc: Update the local Matara in Docker to the code checked out under components/
+    desc: Rebuild this checkout's stack from components/, then start it
+    interactive: true
+    cmds:
+      - scripts/stack/update.sh
+
+  floors:grant:
+    desc: Grant every Floor to the stack's Workbench Provider, after matara floor load
+    cmds:
+      - scripts/stack/grant.sh
+
+  login:
+    desc: Sign a Harness in for the stack, for example task login -- claude
+    interactive: true
+    cmds:
+      - scripts/stack/login.sh {{.CLI_ARGS}}
+
+  update:docker:
+    desc: Update the local Matara of matara docker up to the code checked out under components/
     cmds:
       - scripts/update.sh

@@ -11,3 +11,5 @@ components:
     url: https://github.com/arig-si/matara-docker.git
   - name: matara-ext-github
     url: https://github.com/arig-si/matara-ext-github.git
+  - name: ducktory-workbench-docker
+    url: https://github.com/arig-si/ducktory-workbench-docker.git
