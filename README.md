@@ -33,7 +33,6 @@ Run `task components` once in an older checkout to get the components added sinc
 | `task update` | Rebuilds its images from `components/`, then starts it |
 | `task login -- claude` | Signs Claude Code in for it |
 | `task floors:grant` | Grants every Floor to its Workbench Provider |
-| `task update:docker` | Updates the local Matara of `matara docker up` to the code checked out under `components/` |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
 | `task acceptance:headful` | Runs the acceptance suite with the browser visible |
 | `task acceptance:build_cli` | Builds the `matara` command from `components/matara-cli` |
@@ -80,10 +79,6 @@ Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign 
 
 A new Harness's sign-in is a script in [`scripts/login/`](scripts/login) that saves its variables in `~/.matara/<name>/secrets/harnesses/<harness>.env`; its entry in the provider's configuration is in [`scripts/stack/bootstrap.sh`](scripts/stack/bootstrap.sh).
 
-### The `matara docker` stack
-
-`task update:docker` needs a stack started by `matara docker up` and the `matara` command. It builds the images from your checkouts, including uncommitted changes, backs up the database to `~/.matara/docker/backups/` and restarts the stack on those images. It stops each runner still on an older version, interrupting any turn in progress. Its volumes are kept, and Matara starts it again when its Work Item needs it. A later plain `matara docker up` puts the stack back on the release images.
-
 ## Acceptance suite
 
 [`acceptance/`](acceptance) holds the tests of the components working together, written in Elixir with ExUnit. The suite runs against the [acceptance stack](#acceptance-stack), which must be up: when it is not, the suite stops before any test starts.
@@ -111,9 +106,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 |---|---|
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
 | [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
-| [matarunner](https://github.com/arig-si/matarunner) | Runs one Work Item as a Station Worker, driving the agent harness and reporting progress, usage and transcripts. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: starts a local Matara with Docker or connects to an existing one to load Floors and work with Work Orders. |
-| [matara-docker](https://github.com/arig-si/matara-docker) | Runs a Floor's Stations as Docker containers on one machine. |
 | [matara-ext-github](https://github.com/arig-si/matara-ext-github) | The GitHub Extension: gives Stations short-lived GitHub tokens for the repositories their Floor declares. |
 | [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
