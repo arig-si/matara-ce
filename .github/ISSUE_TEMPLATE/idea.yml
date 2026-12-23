@@ -9,8 +9,6 @@ body:
       options:
         - Not sure
         - matara (engine, web screens, REST API)
-        - matarunner (runs a Work Item with a harness)
-        - matara-docker (starts runner containers)
         - matara-cli (the matara command)
         - matara-ext-github (the GitHub Extension)
         - Website and docs
