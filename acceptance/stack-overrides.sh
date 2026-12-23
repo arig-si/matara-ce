@@ -15,12 +15,12 @@ offers:
     capacity: 50
     image: $COMPOSE_PROJECT_NAME-workbench:latest
 harnesses:
-  # The suite writes the env_file when it starts.
+  # The suite writes the env_file when it starts. The header shows the stand-in what Setup left.
   stand-in:
     command:
       - sh
       - -c
-      - 'exec websocat -t -E --buffer-size 10000000 --header="Authorization: Bearer \$STAND_IN_SECRET" "\$STAND_IN_URL"'
+      - 'exec websocat -t -E --buffer-size 10000000 --header="Authorization: Bearer \$STAND_IN_SECRET" --header="X-Stand-In-Notes: \$(base64 -w0 notes.txt 2>/dev/null)" "\$STAND_IN_URL"'
     env_file: /etc/matara/harnesses/stand-in.env
 YAML
 }

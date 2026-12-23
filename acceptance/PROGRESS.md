@@ -45,6 +45,14 @@ The third critical path: work running to the end. This is the biggest unknown in
 
 - [x] The owner creates a Work Order, the Floor returns a result, and the owner accepts it
 
-## 6. A look back
+## 6. Setup and Blockers
+
+What happens to a new Workbench before its agent starts, and what a person does when work gets stuck.
+
+- [x] A Station's `setup` script leaves a file the agent finds, and a failing one raises a Blocker
+- [x] An Extension prepares the Workbench before the Station's script
+- [x] A Station's agent gives up, the owner sees the Blocker and retries the Work Item
+
+## 7. A look back
 
 With the paths running, we see what shape the tests have taken, tidy how they are organized, and write down how to add the next one.

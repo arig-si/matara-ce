@@ -11,4 +11,6 @@ FROM websocat-${TARGETARCH} AS websocat
 
 FROM debian:trixie-20261123-slim
 COPY --from=websocat /websocat /usr/local/bin/websocat
+RUN mkdir /workspace && chown nobody /workspace
 USER nobody
+WORKDIR /workspace

@@ -12,7 +12,7 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
   alias Acceptance.StandIn.AcpServer.Turn
 
   @impl true
-  def init(_), do: {:ok, %{next_id: 1, pending: %{}, sessions: %{}}}
+  def init(notes), do: {:ok, %{next_id: 1, pending: %{}, sessions: %{}, notes: notes}}
 
   @impl true
   def handle_in({text, opcode: :text}, state), do: text |> JSON.decode!() |> handle(state)
@@ -72,7 +72,14 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
          state
        ) do
     %{agent_id: agent_id, server_id: server_id} = state.sessions[session_id]
-    turn = %Turn{connection: self(), session_id: session_id, server_id: server_id}
+
+    turn = %Turn{
+      connection: self(),
+      session_id: session_id,
+      server_id: server_id,
+      notes: state.notes
+    }
+
     Turn.start(turn, agent_id, id)
     {:ok, state}
   end

@@ -8,6 +8,9 @@ defmodule Acceptance.WebLoginHelpers do
 
   def navbar_link(text), do: navbar_css("a", text: text)
 
+  @doc "The dot the top bar shows while Extensions are not healthy."
+  def extension_fault_dot, do: Query.css("button[aria-label='Extensions are not healthy']")
+
   def submit_login_form(session, owner) do
     session
     |> assert_has(Query.css("#login_form_password fieldset:not([disabled])"))

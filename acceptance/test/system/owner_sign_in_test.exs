@@ -13,6 +13,7 @@ defmodule Acceptance.System.OwnerSignInTest do
     |> submit_login_form(owner)
     |> assert_has(navbar_link("Work Orders"))
     |> assert_has(navbar_link("Floors"))
+    |> refute_has(extension_fault_dot())
     |> refute_has(navbar_log_in_link())
   end
 end

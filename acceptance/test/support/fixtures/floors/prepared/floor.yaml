@@ -1,0 +1,14 @@
+floor: Scripted
+top_group:
+  name: scripted
+  root_station: only
+  stations:
+    - name: only
+      worker:
+        llm:
+          harness:
+            stand-in: {}
+      extensions:
+        com.example.acceptance:
+          note: prepared by the stand-in Extension
+      setup: echo "written by the setup script" >> notes.txt

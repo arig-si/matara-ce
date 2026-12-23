@@ -35,6 +35,7 @@ build_workbench_image
 echo "==> starting the Workbench Provider and the GitHub Extension"
 compose up --detach ducktory-workbench-docker matara-ext-github
 wait_for_provider
+wait_for_extension
 
 echo
 echo "Matara runs at $MATARA_URL (environment $NAME, MIX_ENV=$MIX_ENV)"

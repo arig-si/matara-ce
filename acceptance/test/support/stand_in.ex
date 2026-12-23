@@ -20,7 +20,7 @@ defmodule Acceptance.StandIn do
       Bandit.start_link(plug: {Endpoint, secret}, ip: {0, 0, 0, 0}, port: 0, startup_log: false)
 
     {:ok, {_, port}} = ThousandIsland.listener_info(server)
-    write_env_file!("ws://#{host_seen_from_workbenches()}:#{port}/acp", secret)
+    write_env_file!("ws://#{Stack.host_seen_from_containers()}:#{port}/acp", secret)
     ExUnit.after_suite(fn _ -> File.rm(env_file()) end)
   end
 
@@ -30,20 +30,5 @@ defmodule Acceptance.StandIn do
     File.touch!(env_file())
     File.chmod!(env_file(), 0o600)
     File.write!(env_file(), "STAND_IN_URL=#{url}\nSTAND_IN_SECRET=#{secret}\n")
-  end
-
-  defp host_seen_from_workbenches do
-    case :os.type() do
-      {:unix, :linux} ->
-        format = "{{(index .IPAM.Config 0).Gateway}}"
-
-        {gateway, 0} =
-          System.cmd("docker", ["network", "inspect", Stack.network(), "--format", format])
-
-        String.trim(gateway)
-
-      _ ->
-        "host.docker.internal"
-    end
   end
 end
