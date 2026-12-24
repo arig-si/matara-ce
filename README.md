@@ -74,10 +74,9 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
 | `MATARA_PORT` | Matara's port on this machine |
-| `GITHUB_PORT` | The GitHub Extension's port on this machine |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
-Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, open `http://localhost:<GITHUB_PORT>/#key=<MATARA_EXTENSION_OWNER_KEY>`, with the key from `extension-github.env`.
+Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, use the GitHub card on Matara's Settings page.
 
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
@@ -95,7 +94,7 @@ task acceptance
 
 ### Acceptance stack
 
-The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080, the GitHub Extension on port 28081 and its folder is `~/.matara/acceptance`. It needs no model credential: the Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite. It also has a stand-in Extension, `com.example.acceptance`, registered by `task acceptance:up`: for a Station that declares `extensions.com.example.acceptance.note`, it adds the note to `notes.txt` in the Workbench. [`acceptance/compose.yaml`](acceptance/compose.yaml) and [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh) hold these differences.
+The suite has a stack of its own, named `acceptance`, which runs next to yours on port 28080. It needs no model credential: a stand-in Harness and a stand-in Extension take the place of the real ones. [`acceptance/`](acceptance) holds what differs from the development stack.
 
 ```sh
 task acceptance:up

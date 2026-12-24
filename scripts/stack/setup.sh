@@ -23,7 +23,6 @@ free_port() {
 cat >"$ENV_FILE" <<SETTINGS
 MATARA_ENV_NAME=$name
 MATARA_PORT=$(free_port 4100)
-GITHUB_PORT=$(free_port 4200)
 MIX_ENV=dev
 SETTINGS
 echo "created $ENV_FILE for the environment $name:"
