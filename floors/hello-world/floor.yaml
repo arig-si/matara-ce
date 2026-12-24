@@ -5,9 +5,7 @@ top_group:
   stations:
     - name: greeter
       title: Greeter
-      profiles:
-        - name: default
-          harness: claude-code
-          model: claude-sonnet-5-5
-          when: Short, simple requests.
-          recommended: true
+      worker:
+        llm:
+          harness:
+            claude-code: { model: claude-sonnet-5-5 }

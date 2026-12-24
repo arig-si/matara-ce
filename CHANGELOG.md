@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Run the `hello-world` Floor's Station on Claude Code through `worker` instead of Profiles (#53)
 - **Upgrading:** the GitHub Extension no longer has a port or a page of its own; connect your GitHub App from Matara's Settings page (#52)
 - **Upgrading:** Matara now connects to Extensions; run `task fetch`, then `task update` (#51)
 - Stop checking out `matarunner` and `matara-docker`, and remove `task update:docker` (#50)
