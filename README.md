@@ -94,12 +94,7 @@ task acceptance
 
 ### Acceptance stack
 
-The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080 and its folder is `~/.matara/acceptance`.
-
-It differs from the development stack in two ways, set in [`acceptance/compose.yaml`](acceptance/compose.yaml) and [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh):
-
-- **No model credential.** The Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite.
-- **A stand-in Extension**, `com.example.acceptance`, registered by `task acceptance:up`. For a Station that declares `extensions.com.example.acceptance.note`, it adds the note to `notes.txt` in the Workbench. It has a card on Settings that links to a page of its own, and it counts its connections in Matara's Extension storage.
+The suite has a stack of its own, named `acceptance`, which runs next to yours on port 28080. It needs no model credential: a stand-in Harness and a stand-in Extension take the place of the real ones. [`acceptance/`](acceptance) holds what differs from the development stack.
 
 ```sh
 task acceptance:up
