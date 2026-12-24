@@ -94,7 +94,12 @@ task acceptance
 
 ### Acceptance stack
 
-The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080 and its folder is `~/.matara/acceptance`. It needs no model credential: the Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite. It also has a stand-in Extension, `com.example.acceptance`, registered by `task acceptance:up`: for a Station that declares `extensions.com.example.acceptance.note`, it adds the note to `notes.txt` in the Workbench. It also has a card on Settings, which links to a page of its own, and counts its connections in Matara's Extension storage. [`acceptance/compose.yaml`](acceptance/compose.yaml) and [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh) hold these differences.
+The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080 and its folder is `~/.matara/acceptance`.
+
+It differs from the development stack in two ways, set in [`acceptance/compose.yaml`](acceptance/compose.yaml) and [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh):
+
+- **No model credential.** The Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite.
+- **A stand-in Extension**, `com.example.acceptance`, registered by `task acceptance:up`. For a Station that declares `extensions.com.example.acceptance.note`, it adds the note to `notes.txt` in the Workbench. It has a card on Settings that links to a page of its own, and it counts its connections in Matara's Extension storage.
 
 ```sh
 task acceptance:up
