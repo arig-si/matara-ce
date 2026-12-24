@@ -28,5 +28,8 @@ defmodule Acceptance.ScriptedAgentHelpers do
     ])
   end
 
+  @doc "What the file `notes.txt` in the agent's folder held when the agent started."
+  def notes(turn), do: turn.notes
+
   def inbox(turn), do: Turn.call_tool(turn, "inbox", %{})
 end

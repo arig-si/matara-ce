@@ -27,6 +27,18 @@ defmodule Acceptance.Stack do
   @doc "Runs the `matara` command against the stack, as its owner, and returns its output."
   def run_cli(args), do: MataraCli.run!(args, env())
 
+  @doc "Calls the stack's REST API as its owner, for what the `matara` command cannot do, and returns the answer."
+  def rest!(method, path, body \\ nil) do
+    headers = [
+      {"authorization", "Bearer " <> owner_token()},
+      {"content-type", "application/json"}
+    ]
+
+    request = Finch.build(method, "#{@url}/rest/v1#{path}", headers, body && JSON.encode!(body))
+    %{status: 200, body: answer} = Finch.request!(request, Anubis.Finch)
+    JSON.decode!(answer)
+  end
+
   @doc "Grants every Floor to the stack's Workbench Provider, as `task floors:grant` does."
   def grant_floors do
     :global.trans({__MODULE__, self()}, fn ->

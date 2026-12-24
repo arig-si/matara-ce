@@ -49,7 +49,11 @@ task login -- claude   # once per environment
 task up
 ```
 
-`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension with the `websocket_url` Matara connects to, `ws://matara-ext-github:8080/matara`. It returns once Matara is connected to it. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+
+Matara starts no Work Item while a registered Extension is not connected: a red dot in the top bar says why. So delete the registration of an Extension you stop for good. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.si.arig.matara.github`.
+
+A stack from before Matara connected to Extensions needs `task fetch`, then `task update`, not `task up` alone, which keeps the old images. It registers the GitHub Extension again, with a new key. Remove `github-station-login` from your Stations.
 
 Workbench containers join the network `<name>-workbenches`, which only Matara shares with them, and Docker groups them under that name.
 
@@ -91,7 +95,7 @@ task acceptance
 
 ### Acceptance stack
 
-The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080, the GitHub Extension on port 28081 and its folder is `~/.matara/acceptance`. It needs no model credential: the Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite. [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh) holds that difference.
+The suite has a stack of its own, named `acceptance`, which runs next to yours. It is the [development stack](#development-stack) with `MIX_ENV=prod` and the settings in [`acceptance/stack.env`](acceptance/stack.env): Matara is on port 28080, the GitHub Extension on port 28081 and its folder is `~/.matara/acceptance`. It needs no model credential: the Workbench Provider offers one Harness, `stand-in`, which carries an agent's messages with `websocat` from a Workbench ([`acceptance/workbench/`](acceptance/workbench)) to a scripted agent inside the running suite. It also has a stand-in Extension, `com.example.acceptance`, registered by `task acceptance:up`: for a Station that declares `extensions.com.example.acceptance.note`, it adds the note to `notes.txt` in the Workbench. [`acceptance/compose.yaml`](acceptance/compose.yaml) and [`acceptance/stack-overrides.sh`](acceptance/stack-overrides.sh) hold these differences.
 
 ```sh
 task acceptance:up

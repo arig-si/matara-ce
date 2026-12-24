@@ -3,6 +3,9 @@
 OWNER_EMAIL=owner@example.com
 PROVIDER_NAME=ducktory-workbench-docker
 EXTENSION=si.arig.matara.github
+EXTENSION_URL=ws://matara-ext-github:8080/matara
+# The services Matara connects to as Extensions.
+EXTENSION_SERVICES=(matara-ext-github)
 
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||
@@ -88,14 +91,31 @@ bootstrap_provider() {
 }
 
 bootstrap_extension() {
-  local registered key
-  registered=$(api GET '/extensions?limit=100' | jq -r --arg id "$EXTENSION" '.data[] | select(.identifier == $id).identifier')
-  [ -z "$registered" ] || [ ! -s "$SECRETS/extension-github.env" ] || return 0
-  key=$(api PUT "/extensions/$EXTENSION" '{"address":"http://matara-ext-github:8080"}' | jq -er .data.key)
+  local registered key owner_key
+  registered=$(api GET '/extensions?limit=100' | jq -r --arg id "$EXTENSION" '.data[] | select(.identifier == $id).websocket_url')
+  [ "$registered" != "$EXTENSION_URL" ] || [ ! -s "$SECRETS/extension-github.env" ] || return 0
+  # Registering again replaces Matara's key; the owner key of an earlier registration stays.
+  owner_key=$(sed -n 's/^MATARA_EXTENSION_OWNER_KEY=//p' "$SECRETS/extension-github.env" 2>/dev/null || true)
+  key=$(api PUT "/extensions/$EXTENSION" "{\"websocket_url\":\"$EXTENSION_URL\"}" | jq -er .data.key)
   {
     echo "MATARA_EXTENSION_KEY=$key"
-    echo "MATARA_EXTENSION_OWNER_KEY=$(random)"
+    echo "MATARA_EXTENSION_OWNER_KEY=${owner_key:-$(random)}"
   } | write_private "$SECRETS/extension-github.env"
+}
+
+# Registers what another stack than the development one adds.
+bootstrap_other_extensions() { :; }
+
+# Matara starts no Work Item until then. It retries at most every 30 seconds.
+wait_for_extension() {
+  local service=$1 deadline=$((SECONDS + 90))
+  until compose logs --no-log-prefix "$service" 2>&1 |
+    grep -E 'Matara (connected|disconnected)' | tail -n 1 | grep -q 'Matara connected'; do
+    [ "$SECONDS" -lt "$deadline" ] ||
+      die "Matara did not connect to $service, see: docker logs $COMPOSE_PROJECT_NAME-$service-1"
+    sleep 1
+  done
+  echo "Matara is connected to $service"
 }
 
 wait_for_provider() {

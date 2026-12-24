@@ -30,7 +30,8 @@
 
 - The systems under test are `matara-ce` components: `matara`, `matara-cli`, `matara-ext-github` and `ducktory-workbench-docker`.
 - The initial suite MUST NOT involve an LLM. This may be revisited.
-- `matara-ext-github` SHOULD NOT be in the initial suite's scope. This may be revisited.
+- `matara-ext-github` SHOULD NOT be in the initial suite's scope. This may be revisited. It runs on the stack, and every Work Item waits until Matara is connected to it.
+- What Matara does with Extensions SHOULD be tested with a stand-in Extension that is part of the acceptance stack, not of the suite's process.
 - GitHub SHOULD NOT be part of the system under test.
 - The suite process SHOULD run on the host, next to the CLI, against the Docker stack.
 - The suite Github actions workflow SHOULD bring the system up with the same scripts a developer uses, so that breaking those scripts shows up as a failing run. The suite is not required to assert on the setup path itself.

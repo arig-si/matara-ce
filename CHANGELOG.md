@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- **Upgrading:** Matara now connects to Extensions; run `task fetch`, then `task update` (#51)
 - Stop checking out `matarunner` and `matara-docker`, and remove `task update:docker` (#50)
 - Let the development stack run 12 Workbenches at once (#48)
 - Run the development environment as its own stack with `task up`; the update of a `matara docker` stack is now `task update:docker` (#47)

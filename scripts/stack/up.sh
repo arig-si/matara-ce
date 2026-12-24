@@ -29,12 +29,16 @@ echo "==> preparing the owner, the Workbench Provider and the GitHub Extension"
 bootstrap_owner
 bootstrap_provider
 bootstrap_extension
+bootstrap_other_extensions
 
 build_workbench_image
 
-echo "==> starting the Workbench Provider and the GitHub Extension"
-compose up --detach ducktory-workbench-docker matara-ext-github
+echo "==> starting the Workbench Provider and the Extensions"
+compose up --detach ducktory-workbench-docker "${EXTENSION_SERVICES[@]}"
 wait_for_provider
+for service in "${EXTENSION_SERVICES[@]}"; do
+  wait_for_extension "$service"
+done
 
 echo
 echo "Matara runs at $MATARA_URL (environment $NAME, MIX_ENV=$MIX_ENV)"

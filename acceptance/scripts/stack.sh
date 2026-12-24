@@ -4,6 +4,7 @@ source "$ROOT/scripts/images.sh"
 
 export STACK_SETTINGS=$ROOT/acceptance/stack.env
 export STACK_OVERRIDES=$ROOT/acceptance/stack-overrides.sh
+export STACK_COMPOSE_FILE=$ROOT/acceptance/compose.yaml
 ENV_FILE=$STACK_SETTINGS
 CLI=$ROOT/components/matara-cli
 MATARA=$ROOT/.local/bin/matara

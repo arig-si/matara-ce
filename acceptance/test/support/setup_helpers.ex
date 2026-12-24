@@ -12,13 +12,16 @@ defmodule Acceptance.SetupHelpers do
     [floor_folder: folder, floor_name: name]
   end
 
-  @doc "Loads a Floor of the test's own whose Station is run by the stand-in, and gives the test the agent to script."
-  def setup_floor_scripted(_context) do
+  @doc """
+  Loads a Floor of the test's own whose Station is run by the stand-in, and gives the test the agent to script.
+  `@tag floor: "<fixture>"` picks another fixture than `scripted`.
+  """
+  def setup_floor_scripted(context) do
     agent = ScriptedAgent.new()
     ExUnit.Callbacks.start_supervised!({ScriptedAgent, agent})
 
     {folder, name} =
-      copy_floor("scripted", "Scripted", %{
+      copy_floor(Map.get(context, :floor, "scripted"), "Scripted", %{
         "SCRIPTED_AGENT" => ScriptedAgent.introduction(agent)
       })
 

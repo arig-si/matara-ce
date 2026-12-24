@@ -1,0 +1,11 @@
+floor: Scripted
+top_group:
+  name: scripted
+  root_station: only
+  stations:
+    - name: only
+      worker:
+        llm:
+          harness:
+            stand-in: {}
+      setup: echo "written by the setup script" > notes.txt
