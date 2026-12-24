@@ -14,7 +14,6 @@ load_settings() {
   [[ $MATARA_PORT =~ ^[0-9]+$ ]] || die "MATARA_PORT in $ENV_FILE must be a port number"
   [[ $MIX_ENV == dev || $MIX_ENV == prod ]] || die "MIX_ENV in $ENV_FILE must be dev or prod"
   STACK_DIR=$HOME/.matara/$NAME
-  [ ! -e "$STACK_DIR/docker.env" ] || die "$STACK_DIR belongs to matara docker, choose another MATARA_ENV_NAME"
   SECRETS=$STACK_DIR/secrets
   MATARA_URL=http://localhost:$MATARA_PORT
   COMPOSE_PROJECT_NAME=matara-ce-$NAME
