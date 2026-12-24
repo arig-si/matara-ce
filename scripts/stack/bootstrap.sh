@@ -4,6 +4,8 @@ OWNER_EMAIL=owner@example.com
 PROVIDER_NAME=ducktory-workbench-docker
 EXTENSION=si.arig.matara.github
 EXTENSION_URL=ws://matara-ext-github:8080/matara
+# The services Matara connects to as Extensions.
+EXTENSION_SERVICES=(matara-ext-github)
 
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||
@@ -101,16 +103,19 @@ bootstrap_extension() {
   } | write_private "$SECRETS/extension-github.env"
 }
 
+# Registers what another stack than the development one adds.
+bootstrap_other_extensions() { :; }
+
 # Matara starts no Work Item until then. It retries at most every 30 seconds.
 wait_for_extension() {
-  local deadline=$((SECONDS + 90))
-  until compose logs --no-log-prefix matara-ext-github 2>/dev/null |
+  local service=$1 deadline=$((SECONDS + 90))
+  until compose logs --no-log-prefix "$service" 2>&1 |
     grep -E 'Matara (connected|disconnected)' | tail -n 1 | grep -q 'Matara connected'; do
     [ "$SECONDS" -lt "$deadline" ] ||
-      die "Matara did not connect to the GitHub Extension, see: docker logs $COMPOSE_PROJECT_NAME-matara-ext-github-1"
+      die "Matara did not connect to $service, see: docker logs $COMPOSE_PROJECT_NAME-$service-1"
     sleep 1
   done
-  echo "Matara is connected to the GitHub Extension"
+  echo "Matara is connected to $service"
 }
 
 wait_for_provider() {

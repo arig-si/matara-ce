@@ -25,7 +25,8 @@ load_settings() {
 
 compose() {
   docker compose --project-directory "$ROOT/stack" \
-    -f "$ROOT/stack/compose.yaml" -f "$ROOT/stack/compose.$MIX_ENV.yaml" "$@"
+    -f "$ROOT/stack/compose.yaml" -f "$ROOT/stack/compose.$MIX_ENV.yaml" \
+    ${STACK_COMPOSE_FILE:+-f "$STACK_COMPOSE_FILE"} "$@"
 }
 
 private_dir() { mkdir -p "$1" && chmod 700 "$1"; }

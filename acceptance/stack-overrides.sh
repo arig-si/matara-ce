@@ -1,7 +1,15 @@
 # What the acceptance stack changes in scripts/stack/bootstrap.sh: its Harness dials the suite's
-# stand-in for an agent, so it needs no model credential. Sourced by scripts/stack/up.sh.
+# stand-in for an agent, so it needs no model credential, and it has a stand-in Extension of its own
+# (compose.yaml). Sourced by scripts/stack/up.sh.
 
 require_harness_credentials() { :; }
+
+EXTENSION_SERVICES+=(stand-in-extension)
+
+# The stand-in takes any key, so the one Matara returns is not kept.
+bootstrap_other_extensions() {
+  api PUT /extensions/com.example.acceptance '{"websocket_url":"ws://stand-in-extension:8080"}' >/dev/null
+}
 
 build_workbench_image() {
   docker build --quiet --tag "$COMPOSE_PROJECT_NAME-workbench:latest" "$ROOT/acceptance/workbench"

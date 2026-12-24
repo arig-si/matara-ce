@@ -1,0 +1,10 @@
+# What the acceptance stack adds to stack/compose.yaml.
+services:
+  # Listens for Matara as an Extension, since the GitHub Extension cannot mint a token without GitHub.
+  stand-in-extension:
+    build: ../acceptance/stand-in-extension
+    restart: unless-stopped
+    init: true
+    depends_on:
+      matara:
+        condition: service_healthy

@@ -21,22 +21,6 @@ defmodule Acceptance.Stack do
   @doc "The Docker network the stack's Workbenches join."
   def network, do: "#{@name}-workbenches"
 
-  @doc "The name under which the stack's containers reach this machine."
-  def host_seen_from_containers do
-    case :os.type() do
-      {:unix, :linux} ->
-        format = "{{(index .IPAM.Config 0).Gateway}}"
-
-        {gateway, 0} =
-          System.cmd("docker", ["network", "inspect", network(), "--format", format])
-
-        String.trim(gateway)
-
-      _ ->
-        "host.docker.internal"
-    end
-  end
-
   @doc "The folder whose files the Workbench Provider reads as its Harnesses' `env_file`."
   def harness_env_dir, do: Path.join([dir(), "secrets", "harnesses"])
 
