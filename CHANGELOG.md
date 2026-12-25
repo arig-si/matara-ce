@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Run the ElevenLabs Extension in the development stack; run `task fetch`, then `task update` (#64)
 - Give a stack its own host with `MATARA_HOST` in `.env.local`, so that signing in to one does not sign you out of another; run `task fetch`, then `task update` (#63)
 - Give Stations the ChatGPT plan's models with the Ducktory Harness; run `task fetch`, then `task update` (#62)
 - Run the Grok Extension in the development stack; run `task fetch`, then `task update` (#60)

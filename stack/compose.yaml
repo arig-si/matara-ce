@@ -104,6 +104,17 @@ services:
       - path: ${STACK_DIR}/secrets/extension-grok.env
         required: false
 
+  ducktory-elevenlabs:
+    build: ../components/ducktory-community-extensions
+    command: [ducktory-elevenlabs]
+    restart: unless-stopped
+    depends_on:
+      matara:
+        condition: service_healthy
+    env_file:
+      - path: ${STACK_DIR}/secrets/extension-elevenlabs.env
+        required: false
+
   # Never started: the image of the Workbenches the provider creates.
   workbench-claude-code:
     profiles: [images]
