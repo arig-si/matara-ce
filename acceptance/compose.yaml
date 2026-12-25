@@ -1,5 +1,12 @@
 # What the acceptance stack adds to stack/compose.yaml.
 services:
+  # On a port of its own instead of behind the proxy.
+  matara:
+    ports:
+      - "127.0.0.1:${MATARA_PORT}:${MATARA_PORT}"
+    networks: !override [default, workbenches]
+    labels: !reset {}
+
   # Listens for Matara as an Extension, since the GitHub Extension cannot mint a token without GitHub.
   stand-in-extension:
     build: ../acceptance/stand-in-extension

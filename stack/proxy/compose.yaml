@@ -1,0 +1,56 @@
+# The proxy every stack on this machine shares: `task up` starts it. It gives a container with these
+# labels the name <name>.localhost, over HTTP and HTTPS, whichever project the container is from:
+#
+#   networks: [localhost-proxy]     # declared as external
+#   labels:
+#     caddy: http://<name>.localhost, https://<name>.localhost
+#     caddy.reverse_proxy: "{{upstreams <the container's port>}}"
+name: localhost-proxy
+
+services:
+  caddy:
+    image: lucaslorentz/caddy-docker-proxy:2.13.1-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    environment:
+      CADDY_INGRESS_NETWORKS: localhost-proxy
+      CADDY_DOCKER_CADDYFILE_PATH: /etc/caddy/Caddyfile
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${PROXY_CA_DIR}:/ca:ro
+    networks:
+      - localhost-proxy
+
+# Not a mounted file: the proxy outlives the checkout that started it.
+configs:
+  caddyfile:
+    content: |
+      {
+        skip_install_trust
+        servers {
+          protocols h1 h2
+        }
+        pki {
+          ca local {
+            root {
+              cert /ca/root.crt
+            }
+            intermediate {
+              cert /ca/issuer.crt
+              key /ca/issuer.key
+            }
+          }
+        }
+      }
+      http:// {
+        respond "Nothing that runs now has the name {host}." 404
+      }
+
+networks:
+  localhost-proxy:
+    name: localhost-proxy

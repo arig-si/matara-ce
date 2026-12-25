@@ -32,6 +32,7 @@ Run `task components` once in an older checkout to get the components added sinc
 | `task down` | Stops it |
 | `task update` | Rebuilds its images from `components/`, then starts it |
 | `task login -- claude` | Signs Claude Code in for it |
+| `task proxy:trust` | Makes this Mac trust the stacks' [HTTPS](#names-instead-of-ports) certificates |
 | `task floors:grant` | Grants every Floor to its Workbench Provider |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
 | `task acceptance:headful` | Runs the acceptance suite with the browser visible |
@@ -60,7 +61,7 @@ Workbench containers join the network `<name>-workbenches`, which only Matara sh
 To load Floors, point the `matara` command at the stack, then let the provider serve them:
 
 ```sh
-export MATARA_URL=http://localhost:4100                      # MATARA_PORT in .env.local
+export MATARA_URL=http://matara-ce.localhost                 # MATARA_HOST in .env.local
 export MATARA_TOKEN=$(cat ~/.matara/dev-stack/secrets/owner-token)   # MATARA_ENV_NAME in .env.local
 matara floor load floors/hello-world
 task floors:grant
@@ -73,8 +74,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | Setting | Meaning |
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
-| `MATARA_HOST` | The host in Matara's links, sign-in emails included: `localhost` (default) or `<name>.localhost`, such as `gantt.localhost`. Browsers share cookies between the ports of one host, so give each stack its own name to stay signed in to all of them |
-| `MATARA_PORT` | Matara's port on this machine |
+| `MATARA_HOST` | Matara's [name](#names-instead-of-ports) on this machine: `<name>.localhost`, such as `gantt.localhost`. The default is the environment's name. Two stacks that run at once need different names |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
 Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, turn GitHub on and use its card on Matara's Settings page.
@@ -88,6 +88,26 @@ To use a Grok subscription, turn Grok on and sign in from its card there.
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
 A new Harness's sign-in is a script in [`scripts/login/`](scripts/login) that saves its variables in `~/.matara/<name>/secrets/harnesses/<harness>.env`; its entry in the provider's configuration is in [`scripts/stack/bootstrap.sh`](scripts/stack/bootstrap.sh).
+
+### Names instead of ports
+
+A stack has no port: open Matara at its `MATARA_HOST`, such as `http://gantt.localhost`. One proxy, [Caddy](https://github.com/lucaslorentz/caddy-docker-proxy) in the Compose project `localhost-proxy`, holds ports 80 and 443 of this machine and passes each name to its container. `task up` starts it when it does not run, and `task down` leaves it to the other stacks.
+
+The names work over `https://` too. Run `task proxy:trust` once per machine to make your Mac trust the certificates; the authority that signs them can sign for `*.localhost` only. The links Matara writes itself, sign-in emails included, stay `http://`.
+
+A container of any other project gets a name the same way, with a network and two labels:
+
+```yaml
+services:
+  web:
+    networks: [default, localhost-proxy]
+    labels:
+      caddy: http://shop.localhost, https://shop.localhost
+      caddy.reverse_proxy: "{{upstreams 3000}}"   # the port inside the container
+networks:
+  localhost-proxy:
+    external: true
+```
 
 ### Models from the ChatGPT plan
 

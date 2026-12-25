@@ -2,6 +2,7 @@
 # Starts this checkout's stack and gives it what a Work Order needs. Safe to run again.
 source "$(dirname "$0")/lib.sh"
 source "$(dirname "$0")/bootstrap.sh"
+source "$(dirname "$0")/proxy.sh"
 # Another stack than the development one replaces what bootstrap.sh says about its Harness.
 [ -z "${STACK_OVERRIDES:-}" ] || source "$STACK_OVERRIDES"
 
@@ -22,8 +23,12 @@ require_harness_credentials
 write_secrets
 write_provider_config
 
+echo "==> starting the proxy, if it is not running"
+start_proxy
+
 echo "==> starting postgres and matara"
 compose up --detach --wait postgres matara
+wait_for_name
 
 echo "==> preparing the owner, the Workbench Provider and the Extensions"
 bootstrap_owner
@@ -44,9 +49,9 @@ for service in "${EXTENSION_SERVICES[@]}"; do
 done
 
 echo
-echo "Matara runs at $BROWSER_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
+echo "Matara runs at $MATARA_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
 if [ "$MIX_ENV" = dev ]; then
-  echo "Sign in as $OWNER_EMAIL by email link; the mail is at $BROWSER_URL/dev/mailbox"
+  echo "Sign in as $OWNER_EMAIL by email link; the mail is at $MATARA_URL/dev/mailbox"
 else
   echo "Sign in as $OWNER_EMAIL; the password is in $SECRETS/owner-password"
 fi

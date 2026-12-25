@@ -12,7 +12,7 @@ defmodule Acceptance.Stack do
             |> Map.new(&(&1 |> String.split("=", parts: 2) |> List.to_tuple()))
 
   @name Map.fetch!(@settings, "MATARA_ENV_NAME")
-  @url "http://localhost:#{Map.fetch!(@settings, "MATARA_PORT")}"
+  @url "http://localhost:#{Map.fetch!(@settings, "MATARA_PUBLISHED_PORT")}"
 
   def url, do: @url
 
