@@ -8,7 +8,6 @@ fromjson
     | answer(.id; {result: {
         protocolVersion: 1,
         hooks: ["workbench/prepare"],
-        title: "Stand-in",
         ui: {settings: "/card"}
       }}),
       request("get"; "storage/get"; {key: "connections"})

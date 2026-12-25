@@ -28,8 +28,8 @@ compose up --detach --wait postgres matara
 echo "==> preparing the owner, the Workbench Provider and the Extensions"
 bootstrap_owner
 bootstrap_provider
-bootstrap_extension github
-bootstrap_extension chatgpt
+bootstrap_extension github GitHub
+bootstrap_extension chatgpt ChatGPT
 bootstrap_other_extensions
 
 build_workbench_image
@@ -38,7 +38,7 @@ echo "==> starting the Workbench Provider and the Extensions"
 compose up --detach ducktory-workbench-docker "${EXTENSION_SERVICES[@]}"
 wait_for_provider
 for service in "${EXTENSION_SERVICES[@]}"; do
-  wait_for_extension "$service"
+  if extension_enabled "$service"; then wait_for_extension "$service"; fi
 done
 
 echo

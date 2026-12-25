@@ -88,18 +88,23 @@ bootstrap_provider() {
   echo "$token" | write_private "$SECRETS/provider-token"
 }
 
-# Registers ai.ducktory.<name>, which the service ducktory-<name> runs.
+# Registers ai.ducktory.<name>, which the service ducktory-<name> runs, switched off.
 bootstrap_extension() {
-  local name=$1 registered key
+  local name=$1 title=$2 registered key
   local identifier=ai.ducktory.$name url=ws://ducktory-$name:8080/matara secret=$SECRETS/extension-$name.env
   registered=$(api GET '/extensions?limit=100' | jq -r --arg id "$identifier" '.data[] | select(.identifier == $id).websocket_url')
   [ "$registered" != "$url" ] || [ ! -s "$secret" ] || return 0
-  key=$(api PUT "/extensions/$identifier" "{\"websocket_url\":\"$url\"}" | jq -er .data.key)
+  key=$(api PUT "/extensions/$identifier" "{\"title\":\"$title\",\"websocket_url\":\"$url\",\"enabled\":false}" | jq -er .data.key)
   echo "MATARA_EXTENSION_KEY=$key" | write_private "$secret"
 }
 
 # Registers what another stack than the development one adds.
 bootstrap_other_extensions() { :; }
+
+extension_enabled() {
+  api GET '/extensions?limit=100' |
+    jq -e --arg url "ws://$1:" 'any(.data[]; .enabled and (.websocket_url | startswith($url)))' >/dev/null
+}
 
 # Matara starts no Work Item until then. It retries at most every 30 seconds.
 wait_for_extension() {

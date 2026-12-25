@@ -8,7 +8,7 @@ EXTENSION_SERVICES+=(stand-in-extension)
 
 # The stand-in takes any key, so the one Matara returns is not kept.
 bootstrap_other_extensions() {
-  api PUT /extensions/com.example.acceptance '{"websocket_url":"ws://stand-in-extension:8080"}' >/dev/null
+  api PUT /extensions/com.example.acceptance '{"title":"Stand-in","websocket_url":"ws://stand-in-extension:8080"}' >/dev/null
 }
 
 build_workbench_image() {
