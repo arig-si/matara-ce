@@ -22,6 +22,7 @@ free_port() {
 
 cat >"$ENV_FILE" <<SETTINGS
 MATARA_ENV_NAME=$name
+MATARA_HOST=localhost
 MATARA_PORT=$(free_port 4100)
 MIX_ENV=dev
 SETTINGS

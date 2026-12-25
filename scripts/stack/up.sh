@@ -45,9 +45,9 @@ for service in "${EXTENSION_SERVICES[@]}"; do
 done
 
 echo
-echo "Matara runs at $MATARA_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
+echo "Matara runs at $BROWSER_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
 if [ "$MIX_ENV" = dev ]; then
-  echo "Sign in as $OWNER_EMAIL by email link; the mail is at $MATARA_URL/dev/mailbox"
+  echo "Sign in as $OWNER_EMAIL by email link; the mail is at $BROWSER_URL/dev/mailbox"
 else
   echo "Sign in as $OWNER_EMAIL; the password is in $SECRETS/owner-password"
 fi
