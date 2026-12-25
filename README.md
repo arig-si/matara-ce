@@ -41,7 +41,7 @@ Run `task components` once in an older checkout to get the components added sinc
 
 ## Development stack
 
-Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub and ChatGPT Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT and OpenAI Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
 
 ```sh
 task setup             # once per checkout
@@ -80,6 +80,8 @@ Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign 
 
 To sign in to ChatGPT, turn ChatGPT on and use its card there, in a browser on this machine. The [Extension's README](https://github.com/arig-si/ducktory-community-extensions/tree/main/extensions/chatgpt) says who may use this sign-in.
 
+To use OpenAI with an API key, turn OpenAI on and add the key from its card there.
+
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
 A new Harness's sign-in is a script in [`scripts/login/`](scripts/login) that saves its variables in `~/.matara/<name>/secrets/harnesses/<harness>.env`; its entry in the provider's configuration is in [`scripts/stack/bootstrap.sh`](scripts/stack/bootstrap.sh).
@@ -112,7 +114,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
 | [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: connects to a running Matara to load Floors and work with Work Orders. |
-| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account. |
+| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account. The OpenAI Extension holds the owner's OpenAI API key. |
 | [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
 Each component's README says how to build and test it.
