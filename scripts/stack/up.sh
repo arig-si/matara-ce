@@ -33,6 +33,7 @@ bootstrap_extension chatgpt ChatGPT
 bootstrap_extension openai OpenAI
 bootstrap_extension grok Grok
 bootstrap_extension elevenlabs ElevenLabs
+bootstrap_extension scenario Scenario
 bootstrap_other_extensions
 
 build_workbench_image
