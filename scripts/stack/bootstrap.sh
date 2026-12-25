@@ -3,7 +3,7 @@
 OWNER_EMAIL=owner@example.com
 PROVIDER_NAME=ducktory-workbench-docker
 # The services Matara connects to as Extensions.
-EXTENSION_SERVICES=(ducktory-github ducktory-chatgpt)
+EXTENSION_SERVICES=(ducktory-github ducktory-chatgpt ducktory-openai)
 
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||
@@ -15,6 +15,10 @@ write_secrets() {
   } | write_private "$SECRETS/matara-prod.env"
   # Docker would make a directory of a mounted file that does not exist.
   [ -e "$SECRETS/provider-token" ] || : | write_private "$SECRETS/provider-token"
+  [ -e "$SECRETS/openai.env" ] || {
+    echo "# The OpenAI Extension's API key, from https://platform.openai.com/api-keys. Run task up after a change."
+    echo "OPENAI_API_KEY="
+  } | write_private "$SECRETS/openai.env"
 }
 
 require_harness_credentials() {

@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Run the OpenAI Extension in the development stack, with the API key from `openai.env` in the stack's secrets folder; run `task fetch`, then `task update` (#PR)
 - **Upgrading:** Extensions have a title and the stack registers its own switched off; remove your stack's data with `task down -- --remove-data`, run `task fetch`, then `task update`, and turn on the Extensions you want on Matara's Settings page (#58)
 - Run the ChatGPT Extension in the development stack; run `task fetch`, then `task update` (#57)
 - **Upgrading:** the GitHub Extension is now `ai.ducktory.github`, from `ducktory-community-extensions`; remove your stack's data with `task down -- --remove-data`, run `task components`, then `task update`, and declare the new identifier in your Stations (#56)
