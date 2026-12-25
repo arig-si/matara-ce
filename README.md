@@ -41,7 +41,7 @@ Run `task components` once in an older checkout to get the components added sinc
 
 ## Development stack
 
-Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub Extension, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub and ChatGPT Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
 
 ```sh
 task setup             # once per checkout
@@ -49,7 +49,7 @@ task login -- claude   # once per environment
 task up
 ```
 
-`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension with the `websocket_url` Matara connects to, `ws://ducktory-github:8080/matara`, switched off. To turn an Extension on, sign in as the owner and move its switch on Matara's Settings page, or run `matara extension enable ai.ducktory.github`. `task up` returns once Matara is connected to the Extensions that are on, and leaves the switches as they are. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the Extensions with the `websocket_url` Matara connects to, such as `ws://ducktory-github:8080/matara`, switched off. To turn an Extension on, sign in as the owner and move its switch on Matara's Settings page, or run `matara extension enable ai.ducktory.github`. `task up` returns once Matara is connected to the Extensions that are on, and leaves the switches as they are. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
 
 Matara starts no Work Item while an Extension that is on is not connected: a red dot in the top bar says why. So turn off an Extension you stop. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.ai.ducktory.github`.
 
@@ -77,6 +77,8 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
 Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, turn GitHub on and use its card on Matara's Settings page.
+
+To sign in to ChatGPT, turn ChatGPT on and use its card there, in a browser on this machine. The [Extension's README](https://github.com/arig-si/ducktory-community-extensions/tree/main/extensions/chatgpt) says who may use this sign-in.
 
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
@@ -110,7 +112,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
 | [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: connects to a running Matara to load Floors and work with Work Orders. |
-| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. |
+| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account. |
 | [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
 Each component's README says how to build and test it.

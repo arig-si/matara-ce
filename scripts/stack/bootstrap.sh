@@ -2,10 +2,8 @@
 
 OWNER_EMAIL=owner@example.com
 PROVIDER_NAME=ducktory-workbench-docker
-EXTENSION=ai.ducktory.github
-EXTENSION_URL=ws://ducktory-github:8080/matara
 # The services Matara connects to as Extensions.
-EXTENSION_SERVICES=(ducktory-github)
+EXTENSION_SERVICES=(ducktory-github ducktory-chatgpt)
 
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||
@@ -90,12 +88,14 @@ bootstrap_provider() {
   echo "$token" | write_private "$SECRETS/provider-token"
 }
 
+# Registers ai.ducktory.<name>, which the service ducktory-<name> runs, switched off.
 bootstrap_extension() {
-  local registered key
-  registered=$(api GET '/extensions?limit=100' | jq -r --arg id "$EXTENSION" '.data[] | select(.identifier == $id).websocket_url')
-  [ "$registered" != "$EXTENSION_URL" ] || [ ! -s "$SECRETS/extension-github.env" ] || return 0
-  key=$(api PUT "/extensions/$EXTENSION" "{\"title\":\"GitHub\",\"websocket_url\":\"$EXTENSION_URL\",\"enabled\":false}" | jq -er .data.key)
-  echo "MATARA_EXTENSION_KEY=$key" | write_private "$SECRETS/extension-github.env"
+  local name=$1 title=$2 registered key
+  local identifier=ai.ducktory.$name url=ws://ducktory-$name:8080/matara secret=$SECRETS/extension-$name.env
+  registered=$(api GET '/extensions?limit=100' | jq -r --arg id "$identifier" '.data[] | select(.identifier == $id).websocket_url')
+  [ "$registered" != "$url" ] || [ ! -s "$secret" ] || return 0
+  key=$(api PUT "/extensions/$identifier" "{\"title\":\"$title\",\"websocket_url\":\"$url\",\"enabled\":false}" | jq -er .data.key)
+  echo "MATARA_EXTENSION_KEY=$key" | write_private "$secret"
 }
 
 # Registers what another stack than the development one adds.
