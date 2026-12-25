@@ -10,7 +10,7 @@ for tool in docker curl jq openssl; do
 done
 docker info >/dev/null 2>&1 || die "the Docker daemon is not running"
 load_settings
-for name in matara ducktory-design-system ducktory-workbench-docker matara-ext-github; do
+for name in matara ducktory-design-system ducktory-workbench-docker ducktory-community-extensions; do
   [ -e "$ROOT/components/$name/.git" ] || die "$name is not cloned, run task components"
 done
 [ -f "$ROOT/components/ducktory-workbench-docker/Dockerfile" ] ||

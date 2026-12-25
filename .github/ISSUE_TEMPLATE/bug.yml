@@ -11,7 +11,7 @@ body:
         - Not sure
         - matara (engine, web screens, REST API)
         - matara-cli (the matara command)
-        - matara-ext-github (the GitHub Extension)
+        - ducktory-community-extensions (the GitHub Extension)
         - Website and docs
         - Example Floors
     validations:

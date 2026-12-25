@@ -5,7 +5,7 @@ components:
     url: https://github.com/arig-si/ducktory-design-system.git
   - name: matara-cli
     url: https://github.com/arig-si/matara-cli.git
-  - name: matara-ext-github
-    url: https://github.com/arig-si/matara-ext-github.git
+  - name: ducktory-community-extensions
+    url: https://github.com/arig-si/ducktory-community-extensions.git
   - name: ducktory-workbench-docker
     url: https://github.com/arig-si/ducktory-workbench-docker.git

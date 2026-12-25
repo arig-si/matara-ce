@@ -59,8 +59,9 @@ services:
       - ${STACK_DIR}/secrets/harnesses:/etc/matara/harnesses:ro
       - ducktory-data:/var/lib/ducktory
 
-  matara-ext-github:
-    build: ../components/matara-ext-github
+  ducktory-github:
+    build: ../components/ducktory-community-extensions
+    command: [ducktory-github]
     restart: unless-stopped
     depends_on:
       matara:
