@@ -4,7 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
-- Run the Scenario Extension in the development stack; run `task fetch`, then `task update` (#PR)
+- Run the Scenario Extension in the development stack; run `task fetch`, then `task update` (#65)
 - Give Stations the ChatGPT plan's models with the Ducktory Harness; run `task fetch`, then `task update` (#62)
 - Run the Grok Extension in the development stack; run `task fetch`, then `task update` (#60)
 - Run the OpenAI Extension in the development stack; run `task fetch`, then `task update` (#61)
