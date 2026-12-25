@@ -1,0 +1,14 @@
+# The development stack with a stand-in for OpenAI behind the ChatGPT Extension.
+services:
+  openai:
+    image: node:24-slim
+    command: [node, /openai.mjs]
+    environment:
+      BROWSER_URL: http://localhost:9104
+    ports: ["127.0.0.1:9104:9000"]
+    volumes: ["../experiments/inference/openai.mjs:/openai.mjs:ro"]
+  ducktory-chatgpt:
+    depends_on: [openai]
+    environment:
+      OPENAI_ISSUER: http://openai:9000
+      OPENAI_API: http://openai:9000/v1

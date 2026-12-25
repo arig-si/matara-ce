@@ -1,0 +1,11 @@
+floor: ChatGPT plan
+top_group:
+  name: chatgpt-plan
+  root_station: greeter
+  stations:
+    - name: greeter
+      title: Greeter
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6-luna, inference: ai.ducktory.chatgpt }
