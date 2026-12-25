@@ -81,7 +81,7 @@ up() {
   load_settings
   [ ! -e "$STACK_DIR" ] || die "the $NAME stack already exists in $STACK_DIR: take it down with task acceptance:down"
   require_tools docker git
-  require_cloned matara-cli matara ducktory-design-system ducktory-workbench-docker matara-ext-github
+  require_cloned matara-cli matara ducktory-design-system ducktory-workbench-docker ducktory-community-extensions
 
   provide_cli
 

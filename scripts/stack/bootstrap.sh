@@ -2,10 +2,10 @@
 
 OWNER_EMAIL=owner@example.com
 PROVIDER_NAME=ducktory-workbench-docker
-EXTENSION=si.arig.matara.github
-EXTENSION_URL=ws://matara-ext-github:8080/matara
+EXTENSION=ai.ducktory.github
+EXTENSION_URL=ws://ducktory-github:8080/matara
 # The services Matara connects to as Extensions.
-EXTENSION_SERVICES=(matara-ext-github)
+EXTENSION_SERVICES=(ducktory-github)
 
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||

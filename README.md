@@ -49,11 +49,11 @@ task login -- claude   # once per environment
 task up
 ```
 
-`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension with the `websocket_url` Matara connects to, `ws://matara-ext-github:8080/matara`. It returns once Matara is connected to it. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension with the `websocket_url` Matara connects to, `ws://ducktory-github:8080/matara`. It returns once Matara is connected to it. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
 
-Matara starts no Work Item while a registered Extension is not connected: a red dot in the top bar says why. So delete the registration of an Extension you stop for good. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.si.arig.matara.github`.
+Matara starts no Work Item while a registered Extension is not connected: a red dot in the top bar says why. So delete the registration of an Extension you stop for good. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.ai.ducktory.github`.
 
-A stack from before Matara connected to Extensions needs `task fetch`, then `task update`, not `task up` alone, which keeps the old images. It registers the GitHub Extension again, with a new key. Remove `github-station-login` from your Stations.
+A stack from before the GitHub Extension became `ai.ducktory.github` needs its data removed: run `task down -- --remove-data`, `task components`, then `task update`. Otherwise Matara keeps waiting for `si.arig.matara.github` and starts no Work Item.
 
 Workbench containers join the network `<name>-workbenches`, which only Matara shares with them, and Docker groups them under that name.
 
@@ -110,7 +110,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
 | [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: connects to a running Matara to load Floors and work with Work Orders. |
-| [matara-ext-github](https://github.com/arig-si/matara-ext-github) | The GitHub Extension: gives Stations short-lived GitHub tokens for the repositories their Floor declares. |
+| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. |
 | [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
 Each component's README says how to build and test it.
