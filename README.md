@@ -41,7 +41,7 @@ Run `task components` once in an older checkout to get the components added sinc
 
 ## Development stack
 
-Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT, OpenAI, Grok and Scenario Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT, OpenAI, Grok, ElevenLabs and Scenario Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
 
 ```sh
 task setup             # once per checkout
@@ -73,6 +73,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | Setting | Meaning |
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
+| `MATARA_HOST` | The host in Matara's links, sign-in emails included: `localhost` (default) or `<name>.localhost`, such as `gantt.localhost`. Browsers share cookies between the ports of one host, so give each stack its own name to stay signed in to all of them |
 | `MATARA_PORT` | Matara's port on this machine |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
@@ -83,6 +84,8 @@ To sign in to ChatGPT, turn ChatGPT on and use its card there, in a browser on t
 To use OpenAI with an API key, turn OpenAI on and add the key from its card there.
 
 To use a Grok subscription, turn Grok on and sign in from its card there.
+
+To use ElevenLabs, turn ElevenLabs on and add an API key from its card there.
 
 To use a Scenario account, turn Scenario on and add an API key and its secret from its card there.
 
@@ -133,7 +136,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
 | [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: connects to a running Matara to load Floors and work with Work Orders. |
-| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account and lets agents use its plan's models. The OpenAI Extension holds the owner's OpenAI API key. The Grok Extension signs the owner in to their Grok subscription. The Scenario Extension holds the API key of the owner's Scenario account. |
+| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account and lets agents use its plan's models. The OpenAI Extension holds the owner's OpenAI API key. The Grok Extension signs the owner in to their Grok subscription. The ElevenLabs Extension holds the owner's ElevenLabs API key. The Scenario Extension holds the API key of the owner's Scenario account. |
 | [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
 Each component's README says how to build and test it.
