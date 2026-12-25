@@ -3,7 +3,7 @@
 OWNER_EMAIL=owner@example.com
 PROVIDER_NAME=ducktory-workbench-docker
 # The services Matara connects to as Extensions.
-EXTENSION_SERVICES=(ducktory-github ducktory-chatgpt)
+EXTENSION_SERVICES=(ducktory-github ducktory-chatgpt ducktory-openai)
 
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||
