@@ -39,6 +39,9 @@ harnesses:
   claude-code:
     command: [/opt/matara/bin/claude-agent-acp]
     env_file: /etc/matara/harnesses/claude-code.env
+  # It has no model of its own: a Station names an Extension that gives it one.
+  ducktory:
+    data_dir: /var/lib/ducktory/data
 YAML
 }
 
