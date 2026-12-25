@@ -13,12 +13,13 @@ load_settings() {
   [[ $NAME =~ ^[a-z0-9][a-z0-9_-]*$ ]] || die "MATARA_ENV_NAME in $ENV_FILE must be lower case letters, digits, - and _"
   [[ $MATARA_PORT =~ ^[0-9]+$ ]] || die "MATARA_PORT in $ENV_FILE must be a port number"
   [[ $MIX_ENV == dev || $MIX_ENV == prod ]] || die "MIX_ENV in $ENV_FILE must be dev or prod"
+  CHATGPT_CALLBACK_PORT=$((MATARA_PORT + 10000))
   STACK_DIR=$HOME/.matara/$NAME
   SECRETS=$STACK_DIR/secrets
   MATARA_URL=http://localhost:$MATARA_PORT
   COMPOSE_PROJECT_NAME=matara-ce-$NAME
   MATARA_ENV_NAME=$NAME
-  export MATARA_ENV_NAME MATARA_PORT MIX_ENV STACK_DIR COMPOSE_PROJECT_NAME
+  export MATARA_ENV_NAME MATARA_PORT MIX_ENV CHATGPT_CALLBACK_PORT STACK_DIR COMPOSE_PROJECT_NAME
 }
 
 compose() {
