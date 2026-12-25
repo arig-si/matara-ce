@@ -66,7 +66,7 @@ matara floor load floors/hello-world
 task floors:grant
 ```
 
-Run `task floors:grant` again after loading a new Floor. A Station runs on this stack when it declares a `worker` whose harness is `claude-code`.
+Run `task floors:grant` again after loading a new Floor. A Station runs on this stack when it declares a `worker` whose harness is `claude-code`, or `ducktory` with a [model from the ChatGPT plan](#models-from-the-chatgpt-plan).
 
 `.env.local` is not committed. It holds what differs between checkouts, so that two can run a stack each:
 
@@ -89,6 +89,21 @@ To use a Scenario account, turn Scenario on and add an API key and its secret fr
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
 A new Harness's sign-in is a script in [`scripts/login/`](scripts/login) that saves its variables in `~/.matara/<name>/secrets/harnesses/<harness>.env`; its entry in the provider's configuration is in [`scripts/stack/bootstrap.sh`](scripts/stack/bootstrap.sh).
+
+### Models from the ChatGPT plan
+
+Once ChatGPT is signed in, a Station can use the plan's models with the Ducktory Harness:
+
+```yaml
+harness:
+  ducktory: { model: gpt-6-luna, inference: ai.ducktory.chatgpt }
+```
+
+[`stack/stand-in-openai/`](stack/stand-in-openai) takes OpenAI's place, so that you can try this without an account. It signs anyone in and plays one short Work Item, from committing to returning the result. Use it in an environment of its own:
+
+```sh
+STACK_COMPOSE_FILE=$PWD/stack/stand-in-openai/compose.yaml task up
+```
 
 ## Acceptance suite
 
@@ -118,7 +133,7 @@ The stack always starts from scratch: when it already exists, `task acceptance:u
 | [matara](https://github.com/arig-si/matara) | The coordination engine, web screens and APIs: Work Orders, Floors, Stations and their history. |
 | [ducktory-design-system](https://github.com/arig-si/ducktory-design-system) | Shared Svelte components, design tokens and styles for Ducktory. |
 | [matara-cli](https://github.com/arig-si/matara-cli) | The `matara` command: connects to a running Matara to load Floors and work with Work Orders. |
-| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account. The OpenAI Extension holds the owner's OpenAI API key. The Grok Extension signs the owner in to their Grok subscription. The Scenario Extension holds the API key of the owner's Scenario account. |
+| [ducktory-community-extensions](https://github.com/arig-si/ducktory-community-extensions) | The Extensions of the community edition. The GitHub Extension gives Stations short-lived GitHub tokens for the repositories their Floor declares. The ChatGPT Extension signs the owner in to their ChatGPT account and lets agents use its plan's models. The OpenAI Extension holds the owner's OpenAI API key. The Grok Extension signs the owner in to their Grok subscription. The Scenario Extension holds the API key of the owner's Scenario account. |
 | [ducktory-workbench-docker](https://github.com/arig-si/ducktory-workbench-docker) | A Workbench Provider: runs the agents of Stations in Docker containers it offers to Matara. |
 
 Each component's README says how to build and test it.
