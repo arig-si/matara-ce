@@ -73,6 +73,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | Setting | Meaning |
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
+| `MATARA_HOST` | The host in Matara's links, sign-in emails included: `localhost` (default) or `<name>.localhost`, such as `gantt.localhost`. Browsers share cookies between the ports of one host, so give each stack its own name to stay signed in to all of them |
 | `MATARA_PORT` | Matara's port on this machine |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
