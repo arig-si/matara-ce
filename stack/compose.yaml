@@ -93,6 +93,17 @@ services:
       - path: ${STACK_DIR}/secrets/extension-openai.env
         required: false
 
+  ducktory-grok:
+    build: ../components/ducktory-community-extensions
+    command: [ducktory-grok]
+    restart: unless-stopped
+    depends_on:
+      matara:
+        condition: service_healthy
+    env_file:
+      - path: ${STACK_DIR}/secrets/extension-grok.env
+        required: false
+
   # Never started: the image of the Workbenches the provider creates.
   workbench-claude-code:
     profiles: [images]
