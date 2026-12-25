@@ -4,7 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
-- **Upgrading:** Extensions have a title and the stack registers its own switched off; remove your stack's data with `task down -- --remove-data`, run `task fetch`, then `task update`, and turn on the Extensions you want on Matara's Settings page (#PR)
+- **Upgrading:** Extensions have a title and the stack registers its own switched off; remove your stack's data with `task down -- --remove-data`, run `task fetch`, then `task update`, and turn on the Extensions you want on Matara's Settings page (#58)
 - **Upgrading:** the GitHub Extension is now `ai.ducktory.github`, from `ducktory-community-extensions`; remove your stack's data with `task down -- --remove-data`, run `task components`, then `task update`, and declare the new identifier in your Stations (#56)
 - Run the `hello-world` Floor's Station on Claude Code through `worker` instead of Profiles (#54)
 - **Upgrading:** the GitHub Extension no longer has a port or a page of its own; connect your GitHub App from Matara's Settings page (#52)
