@@ -1,0 +1,16 @@
+# Puts a stand-in for OpenAI behind the ChatGPT Extension. See the README's "Models from the ChatGPT plan".
+services:
+  openai:
+    image: node:24-slim
+    command: [node, /openai.mjs]
+    init: true
+    restart: unless-stopped
+    environment:
+      BROWSER_URL: http://localhost:${STAND_IN_PORT:-9100}
+    ports: ["127.0.0.1:${STAND_IN_PORT:-9100}:9000"]
+    volumes: ["./stand-in-openai/openai.mjs:/openai.mjs:ro"]
+  ducktory-chatgpt:
+    depends_on: [openai]
+    environment:
+      OPENAI_ISSUER: http://openai:9000
+      OPENAI_API: http://openai:9000/v1

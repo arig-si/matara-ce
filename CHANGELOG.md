@@ -5,6 +5,7 @@ What changed in each Matara release, for people who run Matara. The component re
 ## [Unreleased]
 
 - Give a stack its own host with `MATARA_HOST` in `.env.local`, so that signing in to one does not sign you out of another; run `task fetch`, then `task update` (#63)
+- Give Stations the ChatGPT plan's models with the Ducktory Harness; run `task fetch`, then `task update` (#62)
 - Run the Grok Extension in the development stack; run `task fetch`, then `task update` (#60)
 - Run the OpenAI Extension in the development stack; run `task fetch`, then `task update` (#61)
 - **Upgrading:** Extensions have a title and the stack registers its own switched off; remove your stack's data with `task down -- --remove-data`, run `task fetch`, then `task update`, and turn on the Extensions you want on Matara's Settings page (#58)
