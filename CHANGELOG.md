@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Run the Grok Extension in the development stack; run `task fetch`, then `task update` (#60)
 - Run the OpenAI Extension in the development stack; run `task fetch`, then `task update` (#61)
 - **Upgrading:** Extensions have a title and the stack registers its own switched off; remove your stack's data with `task down -- --remove-data`, run `task fetch`, then `task update`, and turn on the Extensions you want on Matara's Settings page (#58)
 - Run the ChatGPT Extension in the development stack; run `task fetch`, then `task update` (#57)
