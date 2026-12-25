@@ -80,7 +80,7 @@ Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign 
 
 To sign in to ChatGPT, turn ChatGPT on and use its card there, in a browser on this machine. The [Extension's README](https://github.com/arig-si/ducktory-community-extensions/tree/main/extensions/chatgpt) says who may use this sign-in.
 
-To use OpenAI with an API key, set `OPENAI_API_KEY` in `~/.matara/<name>/secrets/openai.env`, run `task up` and turn OpenAI on. Its card there says whether OpenAI accepts the key.
+To use OpenAI with an API key, turn OpenAI on and add the key from its card there.
 
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 

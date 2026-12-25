@@ -91,8 +91,6 @@ services:
     env_file:
       - path: ${STACK_DIR}/secrets/extension-openai.env
         required: false
-      - path: ${STACK_DIR}/secrets/openai.env
-        required: false
 
   # Never started: the image of the Workbenches the provider creates.
   workbench-claude-code:
