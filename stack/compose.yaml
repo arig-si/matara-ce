@@ -77,11 +77,6 @@ services:
     depends_on:
       matara:
         condition: service_healthy
-    # Where OpenAI sends the owner's browser back after signing in.
-    ports:
-      - "127.0.0.1:${CHATGPT_CALLBACK_PORT}:${CHATGPT_CALLBACK_PORT}"
-    environment:
-      MATARA_CHATGPT_CALLBACK_PORT: ${CHATGPT_CALLBACK_PORT}
     env_file:
       - path: ${STACK_DIR}/secrets/extension-chatgpt.env
         required: false

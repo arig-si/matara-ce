@@ -78,7 +78,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 
 Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, use the GitHub card on Matara's Settings page.
 
-To sign in to ChatGPT, use the ChatGPT card there, in a browser on this machine: OpenAI sends it back to `127.0.0.1`, on the port 10000 above `MATARA_PORT`. The [Extension's README](https://github.com/arig-si/ducktory-community-extensions/tree/main/extensions/chatgpt) says who may use this sign-in.
+To sign in to ChatGPT, use the ChatGPT card there, in a browser on this machine. The [Extension's README](https://github.com/arig-si/ducktory-community-extensions/tree/main/extensions/chatgpt) says who may use this sign-in.
 
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
