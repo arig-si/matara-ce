@@ -94,12 +94,17 @@ bootstrap_extension() {
   local registered key
   registered=$(api GET '/extensions?limit=100' | jq -r --arg id "$EXTENSION" '.data[] | select(.identifier == $id).websocket_url')
   [ "$registered" != "$EXTENSION_URL" ] || [ ! -s "$SECRETS/extension-github.env" ] || return 0
-  key=$(api PUT "/extensions/$EXTENSION" "{\"websocket_url\":\"$EXTENSION_URL\"}" | jq -er .data.key)
+  key=$(api PUT "/extensions/$EXTENSION" "{\"title\":\"GitHub\",\"websocket_url\":\"$EXTENSION_URL\",\"enabled\":false}" | jq -er .data.key)
   echo "MATARA_EXTENSION_KEY=$key" | write_private "$SECRETS/extension-github.env"
 }
 
 # Registers what another stack than the development one adds.
 bootstrap_other_extensions() { :; }
+
+extension_enabled() {
+  api GET '/extensions?limit=100' |
+    jq -e --arg url "ws://$1:" 'any(.data[]; .enabled and (.websocket_url | startswith($url)))' >/dev/null
+}
 
 # Matara starts no Work Item until then. It retries at most every 30 seconds.
 wait_for_extension() {

@@ -37,7 +37,7 @@ echo "==> starting the Workbench Provider and the Extensions"
 compose up --detach ducktory-workbench-docker "${EXTENSION_SERVICES[@]}"
 wait_for_provider
 for service in "${EXTENSION_SERVICES[@]}"; do
-  wait_for_extension "$service"
+  if extension_enabled "$service"; then wait_for_extension "$service"; fi
 done
 
 echo

@@ -49,9 +49,9 @@ task login -- claude   # once per environment
 task up
 ```
 
-`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension with the `websocket_url` Matara connects to, `ws://ducktory-github:8080/matara`. It returns once Matara is connected to it. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
+`task up` creates the owner, the Workbench Provider with its token and its offer `matara-workbench` for Claude Code, and registers the GitHub Extension with the `websocket_url` Matara connects to, `ws://ducktory-github:8080/matara`, switched off. To turn an Extension on, sign in as the owner and move its switch on Matara's Settings page, or run `matara extension enable ai.ducktory.github`. `task up` returns once Matara is connected to the Extensions that are on, and leaves the switches as they are. It loads no Floors and does not change which Matara the `matara` command uses. It builds only missing images: after you change code, run `task update`. Running Workbenches keep the image they started from.
 
-Matara starts no Work Item while a registered Extension is not connected: a red dot in the top bar says why. So delete the registration of an Extension you stop for good. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.ai.ducktory.github`.
+Matara starts no Work Item while an Extension that is on is not connected: a red dot in the top bar says why. So turn off an Extension you stop. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.ai.ducktory.github`.
 
 A stack from before the GitHub Extension became `ai.ducktory.github` needs its data removed: run `task down -- --remove-data`, `task components`, then `task update`. Otherwise Matara keeps waiting for `si.arig.matara.github` and starts no Work Item.
 
@@ -76,7 +76,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | `MATARA_PORT` | Matara's port on this machine |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
-Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, use the GitHub card on Matara's Settings page.
+Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, turn GitHub on and use its card on Matara's Settings page.
 
 `task down` removes the stack's containers and networks, the Workbench containers included, and keeps its volumes. `task down -- --remove-data` deletes the volumes too. Neither deletes `~/.matara/<name>`, so your sign-ins stay.
 
