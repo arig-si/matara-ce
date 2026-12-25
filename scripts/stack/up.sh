@@ -25,10 +25,11 @@ write_provider_config
 echo "==> starting postgres and matara"
 compose up --detach --wait postgres matara
 
-echo "==> preparing the owner, the Workbench Provider and the GitHub Extension"
+echo "==> preparing the owner, the Workbench Provider and the Extensions"
 bootstrap_owner
 bootstrap_provider
-bootstrap_extension
+bootstrap_extension github
+bootstrap_extension chatgpt
 bootstrap_other_extensions
 
 build_workbench_image
