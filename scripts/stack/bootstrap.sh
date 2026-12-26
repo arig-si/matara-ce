@@ -8,6 +8,16 @@ EXTENSION_SERVICES=(ducktory-github ducktory-chatgpt ducktory-openai ducktory-gr
 write_secrets() {
   [ -s "$SECRETS/postgres.env" ] ||
     echo "POSTGRES_PASSWORD=$(random)" | write_private "$SECRETS/postgres.env"
+  [ -s "$SECRETS/storage.env" ] || {
+    local key_id key
+    key_id=GK$(openssl rand -hex 12)
+    key=$(random)
+    echo "GARAGE_RPC_SECRET=$(random)"
+    echo "GARAGE_DEFAULT_ACCESS_KEY=$key_id"
+    echo "GARAGE_DEFAULT_SECRET_KEY=$key"
+    echo "MATARA_STORAGE_ACCESS_KEY_ID=$key_id"
+    echo "MATARA_STORAGE_SECRET_ACCESS_KEY=$key"
+  } | write_private "$SECRETS/storage.env"
   [ "$MIX_ENV" != prod ] || [ -s "$SECRETS/matara-prod.env" ] || {
     echo "DATABASE_URL=ecto://matara:$(sed -n 's/^POSTGRES_PASSWORD=//p' "$SECRETS/postgres.env")@postgres/matara_prod"
     echo "SECRET_KEY_BASE=$(random)$(random)"

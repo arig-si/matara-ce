@@ -41,7 +41,7 @@ Run `task components` once in an older checkout to get the components added sinc
 
 ## Development stack
 
-Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT, OpenAI, Grok, ElevenLabs and Scenario Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+Matara, Postgres, [Garage](https://garagehq.deuxfleurs.fr), the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT, OpenAI, Grok, ElevenLabs and Scenario Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
 
 ```sh
 task setup             # once per checkout
