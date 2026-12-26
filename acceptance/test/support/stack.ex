@@ -39,7 +39,6 @@ defmodule Acceptance.Stack do
     JSON.decode!(answer)
   end
 
-  @doc "Downloads a File of a Floor as the owner and returns its bytes."
   def download_file!(floor_id, sha256) do
     url = "#{@url}/rest/v1/floors/#{floor_id}/files/#{sha256}"
     request = Finch.build(:get, url, [{"authorization", "Bearer " <> owner_token()}])
