@@ -53,8 +53,3 @@ tasks:
     cmds:
       - scripts/stack/login.sh {{.CLI_ARGS}}
 
-  proxy:trust:
-    desc: Make this Mac trust the HTTPS certificates of the stacks, which are for *.localhost only
-    interactive: true
-    cmds:
-      - scripts/stack/trust.sh

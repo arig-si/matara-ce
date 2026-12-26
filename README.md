@@ -32,7 +32,6 @@ Run `task components` once in an older checkout to get the components added sinc
 | `task down` | Stops it |
 | `task update` | Rebuilds its images from `components/`, then starts it |
 | `task login -- claude` | Signs Claude Code in for it |
-| `task proxy:trust` | Makes this Mac trust the stacks' HTTPS certificates, which are for `*.localhost` only |
 | `task floors:grant` | Grants every Floor to its Workbench Provider |
 | `task acceptance` | Runs the [acceptance suite](#acceptance-suite) |
 | `task acceptance:headful` | Runs the acceptance suite with the browser visible |
@@ -61,7 +60,7 @@ Workbench containers join the network `<name>-workbenches`, which only Matara sh
 To load Floors, point the `matara` command at the stack, then let the provider serve them:
 
 ```sh
-export MATARA_URL=http://matara-ce.localhost                 # MATARA_HOST in .env.local
+export MATARA_URL=http://localhost:4100                      # MATARA_PORT in .env.local
 export MATARA_TOKEN=$(cat ~/.matara/dev-stack/secrets/owner-token)   # MATARA_ENV_NAME in .env.local
 matara floor load floors/hello-world
 task floors:grant
@@ -74,7 +73,8 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | Setting | Meaning |
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
-| `MATARA_HOST` | Where Matara opens on this machine: `<name>.localhost`, such as `gantt.localhost`, without a port. The default is the environment's name. Two stacks that run at once need different names |
+| `MATARA_HOST` | The host in Matara's links, sign-in emails included: `localhost` (default) or `<name>.localhost`, such as `gantt.localhost`. Browsers share cookies between the ports of one host, so give each stack its own name to stay signed in to all of them. While `localhost-proxy` runs on this machine, `<name>.localhost` also takes the place of the port: `http://gantt.localhost` |
+| `MATARA_PORT` | Matara's port on this machine, when `localhost-proxy` does not run |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
 Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, turn GitHub on and use its card on Matara's Settings page.

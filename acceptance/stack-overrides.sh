@@ -1,10 +1,8 @@
 # What the acceptance stack changes in scripts/stack/bootstrap.sh: its Harness dials the suite's
-# stand-in for an agent, so it needs no model credential, and it has a port and a stand-in Extension of
-# its own (compose.yaml). Sourced by scripts/stack/up.sh.
+# stand-in for an agent, so it needs no model credential, and it has a stand-in Extension of its own
+# (compose.yaml). Sourced by scripts/stack/up.sh.
 
 require_harness_credentials() { :; }
-
-start_proxy() { :; }
 
 EXTENSION_SERVICES+=(stand-in-extension)
 

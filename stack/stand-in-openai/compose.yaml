@@ -6,11 +6,8 @@ services:
     init: true
     restart: unless-stopped
     environment:
-      BROWSER_URL: http://openai.${MATARA_HOST}
-    networks: [default, localhost-proxy]
-    labels:
-      caddy: http://openai.${MATARA_HOST}, https://openai.${MATARA_HOST}
-      caddy.reverse_proxy: "{{upstreams 9000}}"
+      BROWSER_URL: http://localhost:${STAND_IN_PORT:-9100}
+    ports: ["127.0.0.1:${STAND_IN_PORT:-9100}:9000"]
     volumes: ["./stand-in-openai/openai.mjs:/openai.mjs:ro"]
   ducktory-chatgpt:
     depends_on: [openai]

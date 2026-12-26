@@ -24,6 +24,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    ports:
+      - "127.0.0.1:${MATARA_PORT}:${MATARA_PORT}"
     environment:
       PORT: ${MATARA_PORT}
       PHX_HOST: ${MATARA_HOST}
@@ -35,10 +37,6 @@ services:
     networks:
       - default
       - workbenches
-      - localhost-proxy
-    labels:
-      caddy: http://${MATARA_HOST}, https://${MATARA_HOST}
-      caddy.reverse_proxy: "{{upstreams ${MATARA_PORT}}}"
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:$${PORT}/favicon.ico"]
       interval: 2s
@@ -138,9 +136,6 @@ networks:
   # Matara and the Workbench containers only, which the provider starts outside this project.
   workbenches:
     name: ${MATARA_ENV_NAME}-workbenches
-  # The proxy that gives Matara its name on this machine: stack/proxy/compose.yaml.
-  localhost-proxy:
-    external: true
 
 volumes:
   pgdata:

@@ -1,0 +1,14 @@
+# Added when localhost-proxy runs on this machine: Matara has a name there instead of a port here.
+# localhost-proxy is a Caddy that finds containers by these labels on the network of the same name.
+services:
+  matara:
+    ports: !reset []
+    networks:
+      - localhost-proxy
+    labels:
+      caddy: http://${MATARA_HOST}, https://${MATARA_HOST}
+      caddy.reverse_proxy: "{{upstreams ${MATARA_PORT}}}"
+
+networks:
+  localhost-proxy:
+    external: true
