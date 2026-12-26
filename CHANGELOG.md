@@ -4,7 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
-- Open a stack at its `MATARA_HOST` without a port, such as `http://gantt.localhost`, while `localhost-proxy` runs on the machine (#66)
+- Open a stack at its `MATARA_HOST` without a port, such as `https://gantt.localhost`, with [portless](https://portless.sh) installed (#66)
 - Run the Scenario Extension in the development stack; run `task fetch`, then `task update` (#65)
 - Run the ElevenLabs Extension in the development stack; run `task fetch`, then `task update` (#64)
 - Give a stack its own host with `MATARA_HOST` in `.env.local`, so that signing in to one does not sign you out of another; run `task fetch`, then `task update` (#63)

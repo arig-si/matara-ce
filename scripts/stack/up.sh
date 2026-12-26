@@ -24,9 +24,6 @@ write_provider_config
 
 echo "==> starting postgres and matara"
 compose up --detach --wait postgres matara
-# localhost-proxy hears of a container a moment after it starts.
-curl --silent --fail --noproxy '*' --retry 30 --retry-delay 1 --retry-all-errors --output /dev/null "$MATARA_URL/favicon.ico" ||
-  die "Matara does not answer at $MATARA_URL"
 
 echo "==> preparing the owner, the Workbench Provider and the Extensions"
 bootstrap_owner
@@ -48,6 +45,7 @@ for service in "${EXTENSION_SERVICES[@]}"; do
   if extension_enabled "$service"; then wait_for_extension "$service"; fi
 done
 
+use_portless
 echo
 echo "Matara runs at $BROWSER_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
 if [ "$MIX_ENV" = dev ]; then

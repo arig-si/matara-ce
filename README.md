@@ -73,8 +73,8 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | Setting | Meaning |
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
-| `MATARA_HOST` | The host in Matara's links, sign-in emails included: `localhost` (default) or `<name>.localhost`, such as `gantt.localhost`. Browsers share cookies between the ports of one host, so give each stack its own name to stay signed in to all of them. While `localhost-proxy` runs on this machine, `<name>.localhost` also takes the place of the port: `http://gantt.localhost` |
-| `MATARA_PORT` | Matara's port on this machine, when `localhost-proxy` does not run |
+| `MATARA_HOST` | The host in Matara's links, sign-in emails included: `localhost` (default) or `<name>.localhost`, such as `gantt.localhost`. Browsers share cookies between the ports of one host, so give each stack its own name to stay signed in to all of them. With [portless](https://portless.sh) installed and its proxy started, `task up` also opens a named stack without a port, at `https://gantt.localhost` |
+| `MATARA_PORT` | Matara's port on this machine |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
 Secrets are in `~/.matara/<name>/secrets`, readable only by you. In `dev`, sign in as `owner@example.com` by email link and read the mail at `/dev/mailbox`. In `prod` the password is in `owner-password`. To connect a GitHub App, turn GitHub on and use its card on Matara's Settings page.

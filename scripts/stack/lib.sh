@@ -20,24 +20,25 @@ load_settings() {
   SECRETS=$STACK_DIR/secrets
   MATARA_URL=http://localhost:$MATARA_PORT
   BROWSER_URL=http://$MATARA_HOST:$MATARA_PORT
-  PROXY_COMPOSE_FILE=
-  if [ "$MATARA_HOST" != localhost ] && proxy_runs; then
-    MATARA_PORT=80
-    MATARA_URL=http://$MATARA_HOST
-    BROWSER_URL=$MATARA_URL
-    PROXY_COMPOSE_FILE=$ROOT/stack/compose.proxy.yaml
-  fi
   COMPOSE_PROJECT_NAME=matara-ce-$NAME
   MATARA_ENV_NAME=$NAME
   export MATARA_ENV_NAME MATARA_HOST MATARA_PORT MIX_ENV STACK_DIR COMPOSE_PROJECT_NAME
 }
 
-proxy_runs() { [ -n "$(docker ps --quiet --filter label=com.docker.compose.project=localhost-proxy 2>/dev/null)" ]; }
+# portless (https://portless.sh), where it is installed, opens Matara at MATARA_HOST without a port.
+use_portless() {
+  [ "$MATARA_HOST" != localhost ] && command -v portless >/dev/null || return 0
+  local name=${MATARA_HOST%.localhost} url
+  portless alias "$name" "$MATARA_PORT" >/dev/null || return 0
+  url=$(portless get "$name" --no-worktree)
+  # Its proxy may be off, and its certificate not trusted yet.
+  if curl --silent --fail --insecure --noproxy '*' --output /dev/null "$url/favicon.ico"; then BROWSER_URL=$url; fi
+}
 
 compose() {
   docker compose --project-directory "$ROOT/stack" \
     -f "$ROOT/stack/compose.yaml" -f "$ROOT/stack/compose.$MIX_ENV.yaml" \
-    ${PROXY_COMPOSE_FILE:+-f "$PROXY_COMPOSE_FILE"} ${STACK_COMPOSE_FILE:+-f "$STACK_COMPOSE_FILE"} "$@"
+    ${STACK_COMPOSE_FILE:+-f "$STACK_COMPOSE_FILE"} "$@"
 }
 
 private_dir() { mkdir -p "$1" && chmod 700 "$1"; }

@@ -20,3 +20,4 @@ if [ -s "$STACK_DIR/config/provider-id" ]; then
   [ -z "$workbenches" ] || docker rm --force --volumes $workbenches >/dev/null
 fi
 compose "${args[@]}"
+if command -v portless >/dev/null; then portless alias --remove "${MATARA_HOST%.localhost}" >/dev/null 2>&1 || true; fi
