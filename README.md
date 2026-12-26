@@ -55,8 +55,6 @@ Matara starts no Work Item while an Extension that is on is not connected: a red
 
 A stack from before the GitHub Extension became `ai.ducktory.github` needs its data removed: run `task down -- --remove-data`, `task components`, then `task update`. Otherwise Matara keeps waiting for `si.arig.matara.github` and starts no Work Item.
 
-Matara keeps the files uploaded to it in Garage, an S3-compatible store, in the volume `garage-data`. Git repositories stay on Matara's own volume, `matara-data`.
-
 Workbench containers join the network `<name>-workbenches`, which only Matara shares with them, and Docker groups them under that name.
 
 To load Floors, point the `matara` command at the stack, then let the provider serve them:
