@@ -1,0 +1,22 @@
+[server]
+listen = "0.0.0.0:8080"
+
+[server.auth]
+mode = "token"
+anonymous_read = false
+tokens = [{ principal = "matara", token_env = "WALGIT_TOKEN" }]
+
+[store]
+backend = "s3"
+bucket = "matara"
+prefix = "git/"
+
+[store.s3]
+endpoint = "http://versity:7070"
+region = "us-east-1"
+access_key_env = "ROOT_ACCESS_KEY_ID"
+secret_key_env = "ROOT_SECRET_ACCESS_KEY"
+force_path_style = true
+
+[cache]
+dir = "/var/lib/walgit"
