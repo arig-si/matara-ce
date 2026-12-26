@@ -8,7 +8,10 @@ defmodule Acceptance.Work.WorkOrderTest do
     %{floor_name: floor, agent: agent} = ctx
 
     script(agent, fn turn ->
-      turn |> commit_work_item() |> return_result("Hello, done.")
+      turn
+      |> commit_work_item()
+      |> create_repository("greeting")
+      |> return_result("Hello, done.")
     end)
 
     %{"id" => id} = create_work_order(floor, "say-hello", inputs: ["newcomer.txt"])

@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Keep Repositories in walgit in the development stack (#71)
 - Replace Garage with Versity S3 Gateway in the development stack (#70)
 - Use Garage for S3 storage in the development stack (#68)
 - Leave the port out of links in development stacks behind portless; run `task fetch`, then `task update` (#67)

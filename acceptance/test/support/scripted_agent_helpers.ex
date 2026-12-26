@@ -11,6 +11,11 @@ defmodule Acceptance.ScriptedAgentHelpers do
     turn
   end
 
+  def create_repository(turn, name) do
+    Turn.call_tool(turn, "create_repository", %{name: name, deliverable: true})
+    turn
+  end
+
   def return_result(turn, result) do
     Turn.call_tool(turn, "return_result", %{result: result})
     turn
