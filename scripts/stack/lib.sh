@@ -20,9 +20,11 @@ load_settings() {
   SECRETS=$STACK_DIR/secrets
   MATARA_URL=http://localhost:$MATARA_PORT
   BROWSER_URL=http://$MATARA_HOST:$MATARA_PORT
+  PUBLIC_SCHEME=http
+  PUBLIC_PORT=$MATARA_PORT
   COMPOSE_PROJECT_NAME=matara-ce-$NAME
   MATARA_ENV_NAME=$NAME
-  export MATARA_ENV_NAME MATARA_HOST MATARA_PORT MIX_ENV STACK_DIR COMPOSE_PROJECT_NAME
+  export MATARA_ENV_NAME MATARA_HOST MATARA_PORT PUBLIC_SCHEME PUBLIC_PORT MIX_ENV STACK_DIR COMPOSE_PROJECT_NAME
 }
 
 # portless (https://portless.sh), where it is installed, opens Matara at MATARA_HOST without a port.
@@ -32,7 +34,12 @@ use_portless() {
   portless alias "$name" "$MATARA_PORT" >/dev/null || return 0
   url=$(portless get "$name" --no-worktree)
   # Its proxy may be off, and its certificate not trusted yet.
-  if curl --silent --fail --insecure --noproxy '*' --output /dev/null "$url/favicon.ico"; then BROWSER_URL=$url; fi
+  curl --silent --head --insecure --noproxy '*' "$url" | grep -i '^x-portless:' >/dev/null || return 0
+  BROWSER_URL=$url
+  PUBLIC_SCHEME=${url%%://*}
+  if [[ $url =~ :([0-9]+)$ ]]; then PUBLIC_PORT=${BASH_REMATCH[1]}
+  elif [ "$PUBLIC_SCHEME" = https ]; then PUBLIC_PORT=443
+  else PUBLIC_PORT=80; fi
 }
 
 compose() {
