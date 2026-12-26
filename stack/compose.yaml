@@ -78,6 +78,8 @@ services:
     depends_on:
       matara:
         condition: service_healthy
+    environment:
+      MATARA_LOCAL_PORT: ${MATARA_PORT}
     env_file:
       - path: ${STACK_DIR}/secrets/extension-chatgpt.env
         required: false
