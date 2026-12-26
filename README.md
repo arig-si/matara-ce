@@ -41,7 +41,7 @@ Run `task components` once in an older checkout to get the components added sinc
 
 ## Development stack
 
-Matara, Postgres, the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT, OpenAI, Grok, ElevenLabs and Scenario Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
+Matara, Postgres, [Garage](https://garagehq.deuxfleurs.fr), the [Docker Workbench Provider](https://github.com/arig-si/ducktory-workbench-docker) and the GitHub, ChatGPT, OpenAI, Grok, ElevenLabs and Scenario Extensions, built from your checkouts under `components/` and run with Docker Compose ([`stack/`](stack)). It needs Docker with Compose, `curl`, `jq`, `openssl` and, to sign in, the `claude` command.
 
 ```sh
 task setup             # once per checkout
@@ -54,6 +54,8 @@ task up
 Matara starts no Work Item while an Extension that is on is not connected: a red dot in the top bar says why. So turn off an Extension you stop. A new Workbench goes through Setup before its agent starts: connected Extensions prepare it, then the Station's `setup` script runs in it. The GitHub Extension installs `gh` and writes a token there for a Station that declares `extensions.ai.ducktory.github`.
 
 A stack from before the GitHub Extension became `ai.ducktory.github` needs its data removed: run `task down -- --remove-data`, `task components`, then `task update`. Otherwise Matara keeps waiting for `si.arig.matara.github` and starts no Work Item.
+
+Matara keeps the files uploaded to it in Garage, an S3-compatible store, in the volume `garage-data`. Git repositories stay on Matara's own volume, `matara-data`.
 
 Workbench containers join the network `<name>-workbenches`, which only Matara shares with them, and Docker groups them under that name.
 

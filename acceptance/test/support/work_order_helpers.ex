@@ -9,10 +9,14 @@ defmodule Acceptance.WorkOrderHelpers do
   @timeout 20_000
   @interval 500
 
-  @doc "Creates a Work Order on the Floor from `test/support/fixtures/work_orders/<name>.md`."
-  def create_work_order(floor, name) do
+  @doc """
+  Creates a Work Order on the Floor from `test/support/fixtures/work_orders/<name>.md`, with the files in `inputs:`
+  attached.
+  """
+  def create_work_order(floor, name, opts \\ []) do
     file = Path.join(@work_orders, "#{name}.md")
-    Stack.run_cli(["wo", "create", file, "--floor", floor, "--yes", "--detach"])
+    inputs = opts |> Keyword.get(:inputs, []) |> Enum.flat_map(&["--input", &1])
+    Stack.run_cli(["wo", "create", file, "--floor", floor, "--yes", "--detach"] ++ inputs)
   end
 
   @doc """

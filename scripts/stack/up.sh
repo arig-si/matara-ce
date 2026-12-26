@@ -23,8 +23,8 @@ write_secrets
 write_provider_config
 
 use_portless
-echo "==> starting postgres and matara"
-compose up --detach --wait postgres matara
+echo "==> starting postgres, garage and matara"
+compose up --detach --wait postgres garage matara
 
 echo "==> preparing the owner, the Workbench Provider and the Extensions"
 bootstrap_owner
