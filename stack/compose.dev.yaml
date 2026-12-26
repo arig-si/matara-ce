@@ -6,6 +6,8 @@ services:
       additional_contexts:
         design-system: ../components/ducktory-design-system
     environment:
+      PHX_SCHEME: ${PUBLIC_SCHEME}
+      PHX_PUBLIC_PORT: ${PUBLIC_PORT}
       # config/dev.exs connects through a Unix socket.
       PGHOST: /var/run/postgresql
       PGUSER: matara

@@ -22,6 +22,7 @@ require_harness_credentials
 write_secrets
 write_provider_config
 
+use_portless
 echo "==> starting postgres and matara"
 compose up --detach --wait postgres matara
 
@@ -45,7 +46,6 @@ for service in "${EXTENSION_SERVICES[@]}"; do
   if extension_enabled "$service"; then wait_for_extension "$service"; fi
 done
 
-use_portless
 echo
 echo "Matara runs at $BROWSER_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
 if [ "$MIX_ENV" = dev ]; then
