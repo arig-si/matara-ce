@@ -10,11 +10,10 @@ write_secrets() {
     echo "POSTGRES_PASSWORD=$(random)" | write_private "$SECRETS/postgres.env"
   [ -s "$SECRETS/storage.env" ] || {
     local key_id key
-    key_id=GK$(openssl rand -hex 12)
+    key_id=$(openssl rand -hex 10)
     key=$(random)
-    echo "GARAGE_RPC_SECRET=$(random)"
-    echo "GARAGE_DEFAULT_ACCESS_KEY=$key_id"
-    echo "GARAGE_DEFAULT_SECRET_KEY=$key"
+    echo "ROOT_ACCESS_KEY_ID=$key_id"
+    echo "ROOT_SECRET_ACCESS_KEY=$key"
     echo "MATARA_STORAGE_ACCESS_KEY_ID=$key_id"
     echo "MATARA_STORAGE_SECRET_ACCESS_KEY=$key"
   } | write_private "$SECRETS/storage.env"
