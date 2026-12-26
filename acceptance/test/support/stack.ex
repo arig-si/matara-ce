@@ -39,13 +39,6 @@ defmodule Acceptance.Stack do
     JSON.decode!(answer)
   end
 
-  def download_file!(floor_id, sha256) do
-    url = "#{@url}/rest/v1/floors/#{floor_id}/files/#{sha256}"
-    request = Finch.build(:get, url, [{"authorization", "Bearer " <> owner_token()}])
-    %{status: 200, body: bytes} = Finch.request!(request, Anubis.Finch)
-    bytes
-  end
-
   @doc "Grants every Floor to the stack's Workbench Provider, as `task floors:grant` does."
   def grant_floors do
     :global.trans({__MODULE__, self()}, fn ->

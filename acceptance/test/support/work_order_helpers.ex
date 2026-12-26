@@ -11,7 +11,10 @@ defmodule Acceptance.WorkOrderHelpers do
 
   def create_work_order(floor, name, opts \\ []) do
     file = Path.join(@work_orders, "#{name}.md")
-    inputs = opts |> Keyword.get(:inputs, []) |> Enum.flat_map(&["--input", &1])
+
+    inputs =
+      opts |> Keyword.get(:inputs, []) |> Enum.flat_map(&["--input", Path.join(@work_orders, &1)])
+
     Stack.run_cli(["wo", "create", file, "--floor", floor, "--yes", "--detach"] ++ inputs)
   end
 
