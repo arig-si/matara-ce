@@ -73,7 +73,7 @@ Run `task floors:grant` again after loading a new Floor. A Station runs on this 
 | Setting | Meaning |
 |---|---|
 | `MATARA_ENV_NAME` | The environment: its Compose project is `matara-ce-<name>` and its folder `~/.matara/<name>` |
-| `MATARA_HOST` | `localhost` (default) or a name of its own for this stack, such as `gantt.localhost`. With [portless](https://portless.sh), it opens without a port |
+| `MATARA_HOST` | `localhost` (default) or a name of its own for this stack, such as `ducktory.localhost`. With [portless](https://portless.sh), it opens without a port |
 | `MATARA_PORT` | Matara's port on this machine |
 | `MIX_ENV` | `dev` (default) or `prod`, how Matara is built and run |
 
