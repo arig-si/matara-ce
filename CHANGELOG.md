@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Leave the port out of links in development stacks behind portless; run `task fetch`, then `task update` (#67)
 - Open a stack at its `MATARA_HOST` without a port, such as `https://gantt.localhost`, with [portless](https://portless.sh) installed (#66)
 - Run the Scenario Extension in the development stack; run `task fetch`, then `task update` (#65)
 - Run the ElevenLabs Extension in the development stack; run `task fetch`, then `task update` (#64)
