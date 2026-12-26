@@ -25,6 +25,16 @@ load_settings() {
   export MATARA_ENV_NAME MATARA_HOST MATARA_PORT MIX_ENV STACK_DIR COMPOSE_PROJECT_NAME
 }
 
+# portless (https://portless.sh), where it is installed, opens Matara at MATARA_HOST without a port.
+use_portless() {
+  [ "$MATARA_HOST" != localhost ] && command -v portless >/dev/null || return 0
+  local name=${MATARA_HOST%.localhost} url
+  portless alias "$name" "$MATARA_PORT" >/dev/null || return 0
+  url=$(portless get "$name" --no-worktree)
+  # Its proxy may be off, and its certificate not trusted yet.
+  if curl --silent --fail --insecure --noproxy '*' --output /dev/null "$url/favicon.ico"; then BROWSER_URL=$url; fi
+}
+
 compose() {
   docker compose --project-directory "$ROOT/stack" \
     -f "$ROOT/stack/compose.yaml" -f "$ROOT/stack/compose.$MIX_ENV.yaml" \

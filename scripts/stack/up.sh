@@ -45,6 +45,7 @@ for service in "${EXTENSION_SERVICES[@]}"; do
   if extension_enabled "$service"; then wait_for_extension "$service"; fi
 done
 
+use_portless
 echo
 echo "Matara runs at $BROWSER_URL (environment $NAME, MIX_ENV=$MIX_ENV)"
 if [ "$MIX_ENV" = dev ]; then
