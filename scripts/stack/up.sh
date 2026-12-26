@@ -23,8 +23,8 @@ write_secrets
 write_provider_config
 
 use_portless
-echo "==> starting postgres, versity and matara"
-compose up --detach --wait postgres versity matara
+echo "==> starting postgres, versity, walgit and matara"
+compose up --detach --wait postgres versity walgit matara
 
 echo "==> preparing the owner, the Workbench Provider and the Extensions"
 bootstrap_owner

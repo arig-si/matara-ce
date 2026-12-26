@@ -33,6 +33,24 @@ services:
       timeout: 5s
       retries: 30
 
+  walgit:
+    image: ghcr.io/arig-si/walgit:80e9a20b29e29aefd16a4dae6f8e274cce85cca5
+    restart: unless-stopped
+    depends_on:
+      versity:
+        condition: service_healthy
+    env_file:
+      - path: ${STACK_DIR}/secrets/storage.env
+        required: false
+      - path: ${STACK_DIR}/secrets/walgit.env
+        required: false
+    volumes:
+      - ./walgit.toml:/etc/walgit/walgit.toml:ro
+    healthcheck:
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
   matara:
     restart: unless-stopped
     init: true
@@ -41,20 +59,22 @@ services:
         condition: service_healthy
       versity:
         condition: service_healthy
+      walgit:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${MATARA_PORT}:${MATARA_PORT}"
     environment:
       PORT: ${MATARA_PORT}
       PHX_HOST: ${MATARA_HOST}
-      MATARA_DATA_DIR: /data/matara
       MATARA_STORAGE_ENDPOINT: http://versity:7070
       MATARA_STORAGE_REGION: us-east-1
       MATARA_STORAGE_BUCKET: matara
+      WALGIT_URL: http://walgit:8080
     env_file:
       - path: ${STACK_DIR}/secrets/storage.env
         required: false
-    volumes:
-      - matara-data:/data
+      - path: ${STACK_DIR}/secrets/walgit.env
+        required: false
     networks:
       - default
       - workbenches
@@ -164,5 +184,4 @@ volumes:
   pgdata:
   pgsocket:
   versity-data:
-  matara-data:
   ducktory-data:

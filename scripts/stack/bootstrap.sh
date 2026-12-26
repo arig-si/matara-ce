@@ -17,6 +17,8 @@ write_secrets() {
     echo "MATARA_STORAGE_ACCESS_KEY_ID=$key_id"
     echo "MATARA_STORAGE_SECRET_ACCESS_KEY=$key"
   } | write_private "$SECRETS/storage.env"
+  [ -s "$SECRETS/walgit.env" ] ||
+    echo "WALGIT_TOKEN=$(random)" | write_private "$SECRETS/walgit.env"
   [ "$MIX_ENV" != prod ] || [ -s "$SECRETS/matara-prod.env" ] || {
     echo "DATABASE_URL=ecto://matara:$(sed -n 's/^POSTGRES_PASSWORD=//p' "$SECRETS/postgres.env")@postgres/matara_prod"
     echo "SECRET_KEY_BASE=$(random)$(random)"
