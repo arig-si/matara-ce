@@ -1,7 +1,7 @@
 defmodule Acceptance.StandIn.AcpServer.Turn do
-  @moduledoc "One turn of a scripted agent. Its script calls Matara's work item tools through it."
+  @moduledoc "One turn of a scripted agent. Its script calls Matara's work item tools and runs commands in its Workbench through it."
 
-  @enforce_keys [:connection, :session_id, :server_id, :notes]
+  @enforce_keys [:connection, :session_id, :server_id, :notes, :workbench]
   defstruct @enforce_keys
 
   @answer_timeout 30_000
@@ -53,6 +53,15 @@ defmodule Acceptance.StandIn.AcpServer.Turn do
 
       %{"outcome" => %{"outcome" => outcome}} ->
         raise "the owner did not choose an option: #{outcome}"
+    end
+  end
+
+  def run_command(turn, command) do
+    case System.cmd("docker", ["exec", turn.workbench, "sh", "-ec", command],
+           stderr_to_stdout: true
+         ) do
+      {output, 0} -> output
+      {output, status} -> raise "the command exited with status #{status}: #{output}"
     end
   end
 

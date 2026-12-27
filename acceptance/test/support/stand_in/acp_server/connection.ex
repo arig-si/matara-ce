@@ -14,7 +14,9 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
   @protocol_version 2
 
   @impl true
-  def init(notes), do: {:ok, %{next_id: 1, pending: %{}, sessions: %{}, notes: notes}}
+  def init(%{notes: notes, workbench: workbench}) do
+    {:ok, %{next_id: 1, pending: %{}, sessions: %{}, notes: notes, workbench: workbench}}
+  end
 
   @impl true
   def handle_in({text, opcode: :text}, state), do: text |> JSON.decode!() |> handle(state)
@@ -97,7 +99,8 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
       connection: self(),
       session_id: session_id,
       server_id: server_id,
-      notes: state.notes
+      notes: state.notes,
+      workbench: state.workbench
     }
 
     message_id = "message-#{System.unique_integer([:positive])}"
