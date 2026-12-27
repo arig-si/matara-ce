@@ -11,8 +11,9 @@ defmodule Acceptance.Work.WorkOrderTest do
     script(agent, fn turn ->
       turn
       |> commit_work_item()
+      |> download_input("newcomer.txt")
       |> create_repository("greeting")
-      |> push_commit("greeting")
+      |> push_file("greeting", "newcomer.txt")
       |> return_result("Hello, done.")
     end)
 
@@ -21,7 +22,9 @@ defmodule Acceptance.Work.WorkOrderTest do
     assert %{"state" => "in_review"} = wait_for_review(id)
 
     Stack.run_cli(~w[wo download #{id} --out #{folder}])
-    assert File.read!(Path.join(folder, "greeting/hello.txt")) == "Hello\n"
+
+    assert File.read!(Path.join(folder, "greeting/newcomer.txt")) ==
+             "The person who installed Matara is called Quack.\n"
 
     assert %{"state" => "accepted"} = Stack.run_cli(~w[wo accept #{id} --yes])
   end

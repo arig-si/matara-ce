@@ -12,7 +12,7 @@ FROM websocat-${TARGETARCH} AS websocat
 FROM debian:trixie-20261123-slim
 COPY --from=websocat /websocat /usr/local/bin/websocat
 RUN apt-get update \
-  && apt-get install --yes --no-install-recommends git \
+  && apt-get install --yes --no-install-recommends curl git \
   && rm -rf /var/lib/apt/lists/* \
   && mkdir /workspace && chown nobody /workspace
 ENV HOME=/workspace
