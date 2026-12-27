@@ -4,6 +4,7 @@ What changed in each Matara release, for people who run Matara. The component re
 
 ## [Unreleased]
 
+- Run the TypeSafe AI Extension in the development stack (#78)
 - Keep Repositories in walgit in the development stack (#71)
 - Replace Garage with Versity S3 Gateway in the development stack (#70)
 - Use Garage for S3 storage in the development stack (#68)
