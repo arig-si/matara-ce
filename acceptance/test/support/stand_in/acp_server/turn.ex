@@ -10,17 +10,22 @@ defmodule Acceptance.StandIn.AcpServer.Turn do
     "io.modelcontextprotocol/clientCapabilities" => %{}
   }
 
-  @doc "Runs the agent's script for this turn in a process of its own, then ends the prompt."
-  def start(turn, agent_id, prompt_id) do
+  @doc "Runs the agent's script for this turn in a process of its own, then reports the session idle."
+  def start(turn, agent_id) do
     Task.start(fn ->
-      response =
+      ended =
         case Acceptance.ScriptedAgent.run_turn(agent_id, turn) do
-          :ok -> %{id: prompt_id, result: %{stopReason: "end_turn"}}
-          {:error, failure} -> %{id: prompt_id, error: %{code: -32603, message: failure}}
+          :ok -> %{stopReason: "end_turn"}
+          {:error, failure} -> %{stopReason: "error", error: %{code: -32603, message: failure}}
         end
 
-      send(turn.connection, {:push, response})
+      idle = Map.merge(%{sessionUpdate: "state_update", state: "idle"}, ended)
+      send(turn.connection, {:push, update(turn, idle)})
     end)
+  end
+
+  def update(turn, update) do
+    %{method: "session/update", params: %{sessionId: turn.session_id, update: update}}
   end
 
   @doc "Calls a tool of Matara's MCP server and returns its text, raising when the tool reports an error."
@@ -38,7 +43,7 @@ defmodule Acceptance.StandIn.AcpServer.Turn do
     result =
       request(turn, "session/request_permission", %{
         sessionId: turn.session_id,
-        toolCall: %{toolCallId: "tool-#{System.unique_integer([:positive])}", title: title},
+        title: title,
         options: options
       })
 

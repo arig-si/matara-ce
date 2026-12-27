@@ -1,6 +1,6 @@
 defmodule Acceptance.StandIn.AcpServer.Connection do
   @moduledoc """
-  One agent's ACP connection: JSON-RPC in text frames.
+  One agent's ACP version 2 connection: JSON-RPC in text frames.
 
   It answers Matara as an agent would, runs each prompt as a turn of the session's scripted agent, and
   carries the turn's own requests (Matara's MCP tools) to Matara and their answers back.
@@ -10,6 +10,8 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
 
   alias Acceptance.ScriptedAgent
   alias Acceptance.StandIn.AcpServer.Turn
+
+  @protocol_version 2
 
   @impl true
   def init(notes), do: {:ok, %{next_id: 1, pending: %{}, sessions: %{}, notes: notes}}
@@ -28,21 +30,35 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
 
   def handle_info(_, state), do: {:ok, state}
 
-  defp handle(%{"method" => "initialize", "id" => id}, state) do
+  defp handle(
+         %{"method" => "initialize", "id" => id, "params" => %{"protocolVersion" => requested}},
+         state
+       )
+       when requested >= @protocol_version do
     push(
       %{
         id: id,
         result: %{
-          protocolVersion: 1,
-          agentCapabilities: %{
-            mcpCapabilities: %{acp: true, http: false},
-            sessionCapabilities: %{systemPrompt: %{}}
-          },
-          agentInfo: %{name: "acceptance-stand-in", version: "0"}
+          protocolVersion: @protocol_version,
+          capabilities: %{session: %{mcp: %{acp: %{}}, systemPrompt: %{}}},
+          info: %{name: "acceptance-stand-in", version: "0"}
         }
       },
       state
     )
+  end
+
+  defp handle(
+         %{"method" => "initialize", "id" => id, "params" => %{"protocolVersion" => requested}},
+         state
+       ) do
+    error = %{
+      code: -32022,
+      message: "Unsupported protocol version",
+      data: %{requested: requested, supported: [@protocol_version]}
+    }
+
+    push(%{id: id, error: error}, state)
   end
 
   defp handle(%{"method" => "session/new", "id" => id, "params" => params}, state) do
@@ -68,7 +84,11 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
   end
 
   defp handle(
-         %{"method" => "session/prompt", "id" => id, "params" => %{"sessionId" => session_id}},
+         %{
+           "method" => "session/prompt",
+           "id" => id,
+           "params" => %{"sessionId" => session_id, "prompt" => prompt}
+         },
          state
        ) do
     %{agent_id: agent_id, server_id: server_id} = state.sessions[session_id]
@@ -80,8 +100,21 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
       notes: state.notes
     }
 
-    Turn.start(turn, agent_id, id)
-    {:ok, state}
+    message_id = "message-#{System.unique_integer([:positive])}"
+    Turn.start(turn, agent_id)
+
+    push(
+      [
+        %{id: id, result: %{messageId: message_id}},
+        Turn.update(turn, %{
+          sessionUpdate: "user_message",
+          messageId: message_id,
+          content: prompt
+        }),
+        Turn.update(turn, %{sessionUpdate: "state_update", state: "running"})
+      ],
+      state
+    )
   end
 
   defp handle(%{"method" => method, "id" => id}, state) do
@@ -104,8 +137,13 @@ defmodule Acceptance.StandIn.AcpServer.Connection do
     end
   end
 
-  defp push(message, state) do
-    {:push, {:text, message |> Map.put(:jsonrpc, "2.0") |> JSON.encode!()}, state}
+  defp push(messages, state) do
+    frames =
+      for message <- List.wrap(messages) do
+        {:text, message |> Map.put(:jsonrpc, "2.0") |> JSON.encode!()}
+      end
+
+    {:push, frames, state}
   end
 
   defp system_prompt(params) do
