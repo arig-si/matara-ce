@@ -1,5 +1,5 @@
 defmodule Acceptance.ScriptedAgentHelpers do
-  @moduledoc "What a test scripts its agent to do: each step calls a work item tool of Matara's MCP server and returns the turn."
+  @moduledoc "What a test scripts its agent to do: each step calls a work item tool of Matara's MCP server or runs a command in the agent's Workbench, and returns the turn."
 
   alias Acceptance.ScriptedAgent
   alias Acceptance.StandIn.AcpServer.Turn
@@ -13,6 +13,22 @@ defmodule Acceptance.ScriptedAgentHelpers do
 
   def create_repository(turn, name) do
     Turn.call_tool(turn, "create_repository", %{name: name, deliverable: true})
+    turn
+  end
+
+  def push_commit(turn, name) do
+    %{"data" => repositories} = turn |> Turn.call_tool("repositories", %{}) |> JSON.decode!()
+    %{"clone_url" => url} = Enum.find(repositories, &(&1["name"] == name))
+
+    Turn.run_command(turn, """
+    git clone #{url} #{name}
+    cd #{name}
+    echo "Hello" > hello.txt
+    git add hello.txt
+    git -c user.name=Agent -c user.email=agent@example.com commit -m "Say hello"
+    git push origin HEAD
+    """)
+
     turn
   end
 

@@ -28,7 +28,7 @@ harnesses:
     command:
       - sh
       - -c
-      - 'exec websocat -t -E --buffer-size 10000000 --header="Authorization: Bearer \$STAND_IN_SECRET" --header="X-Stand-In-Notes: \$(base64 -w0 notes.txt 2>/dev/null)" "\$STAND_IN_URL"'
+      - 'exec websocat -t -E --buffer-size 10000000 --header="Authorization: Bearer \$STAND_IN_SECRET" --header="X-Stand-In-Workbench: \$(hostname)" --header="X-Stand-In-Notes: \$(base64 -w0 notes.txt 2>/dev/null)" "\$STAND_IN_URL"'
     env_file: /etc/matara/harnesses/stand-in.env
 YAML
 }
