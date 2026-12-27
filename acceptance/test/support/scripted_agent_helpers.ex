@@ -16,7 +16,7 @@ defmodule Acceptance.ScriptedAgentHelpers do
     turn
   end
 
-  def download_input(turn, label) do
+  def download_file(turn, label) do
     %{"attachments" => attachments} = turn |> Turn.call_tool("work_item", %{}) |> JSON.decode!()
     %{"file_sha256" => sha256} = Enum.find(attachments, &(&1["label"] == label))
 
@@ -27,16 +27,25 @@ defmodule Acceptance.ScriptedAgentHelpers do
     turn
   end
 
-  def push_file(turn, name, file) do
+  def write_file(turn, file, text) do
+    Turn.run_command(turn, """
+    echo "#{text}" > #{file}
+    """)
+
+    turn
+  end
+
+  def push_commit(turn, name, files) do
     %{"data" => repositories} = turn |> Turn.call_tool("repositories", %{}) |> JSON.decode!()
     %{"clone_url" => url} = Enum.find(repositories, &(&1["name"] == name))
+    files = Enum.join(files, " ")
 
     Turn.run_command(turn, """
     git clone #{url} #{name}
-    cp #{file} #{name}
+    cp #{files} #{name}
     cd #{name}
-    git add #{file}
-    git -c user.name=Agent -c user.email=agent@example.com commit -m "Add #{file}"
+    git add #{files}
+    git -c user.name=Agent -c user.email=agent@example.com commit -m "Add #{files}"
     git push origin HEAD
     """)
 
