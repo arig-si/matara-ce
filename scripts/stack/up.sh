@@ -35,6 +35,7 @@ bootstrap_extension openai OpenAI
 bootstrap_extension grok Grok
 bootstrap_extension elevenlabs ElevenLabs
 bootstrap_extension scenario Scenario
+bootstrap_extension typesafe "TypeSafe AI"
 bootstrap_other_extensions
 
 build_workbench_image
