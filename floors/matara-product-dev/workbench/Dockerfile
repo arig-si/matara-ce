@@ -7,7 +7,7 @@ ARG CLAUDE_AGENT_ACP_VERSION=0.109.1
 
 FROM node:${NODE_VERSION}-trixie-slim AS node
 
-FROM hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION} AS base
+FROM hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}
 
 ARG POSTGRES_VERSION
 ARG CLAUDE_AGENT_ACP_VERSION
@@ -47,29 +47,3 @@ RUN initdb --pgdata=/home/node/postgres --auth=trust --encoding=UTF8 --locale=C.
 RUN mix local.hex --force && mix local.rebar --force
 
 WORKDIR /workspace
-
-FROM base AS seed
-USER root
-RUN mkdir /opt/matara-deps && chown node:node /opt/matara-deps
-COPY --chmod=755 seed-matara-deps /usr/local/bin/
-USER node
-WORKDIR /opt/matara-deps
-COPY --chown=node:node --from=matara mix.exs mix.lock ./
-RUN mix deps.get --check-locked
-COPY --chown=node:node --from=matara config config
-RUN MIX_ENV=dev mix deps.compile && MIX_ENV=test mix deps.compile
-RUN mix volt.priv.vendor deps/volt/priv/ts
-COPY --chown=node:node --from=matara assets/package.json assets/npm.lock assets/
-RUN mix run --no-start -e '{:ok, _} = Application.ensure_all_started(:req); File.cd!("assets", fn -> :ok = NPM.install(frozen: true) end)' \
- && rm -rf _build/dev/lib/matara
-WORKDIR /workspace
-COPY --chown=node:node --from=matara . matara
-COPY --chown=node:node --from=design-system src ducktory-design-system/src
-RUN cd matara && seed-matara-deps && mix assets.build
-
-FROM base
-COPY --from=seed --chown=node:node /opt/matara-deps /opt/matara-deps
-COPY --from=seed --chown=node:node /home/node/.hex /home/node/.hex
-COPY --from=seed --chown=node:node /home/node/.cache /home/node/.cache
-COPY --from=seed --chown=node:node /home/node/.npm_ex /home/node/.npm_ex
-COPY --from=seed /usr/local/bin/seed-matara-deps /usr/local/bin/seed-matara-deps

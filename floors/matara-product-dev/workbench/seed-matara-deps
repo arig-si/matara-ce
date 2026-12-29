@@ -1,8 +1,0 @@
-#!/bin/sh
-set -e
-if ! grep -qs 'app: :matara,' mix.exs; then
-  echo "seed-matara-deps: run it in a clone of matara" >&2
-  exit 1
-fi
-cp -a /opt/matara-deps/deps /opt/matara-deps/_build .
-cp -a /opt/matara-deps/assets/node_modules assets/
