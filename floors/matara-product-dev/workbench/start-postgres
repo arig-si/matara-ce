@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+pg_isready --quiet && exit 0
+exec pg_ctl --pgdata=/home/node/postgres --log=/home/node/postgres.log --wait start
