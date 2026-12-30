@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$#" -ne 2 ]; then
+  echo "usage: screenshot URL FILE" >&2
+  exit 2
+fi
+exec chromium-headless-shell --no-sandbox --disable-dev-shm-usage --hide-scrollbars \
+  --window-size=1440,900 --timeout=30000 --screenshot="$2" "$1"
