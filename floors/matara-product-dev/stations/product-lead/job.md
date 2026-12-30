@@ -1,0 +1,1 @@
+Product Lead receives the work order, breaks it into work items for the stations, and assembles what comes back into the delivery.
