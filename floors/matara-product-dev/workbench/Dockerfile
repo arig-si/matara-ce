@@ -35,6 +35,7 @@ RUN useradd --create-home --uid 1000 --shell /bin/bash node \
  && chown node:node /workspace
 
 COPY --chmod=755 screenshot start-postgres /usr/local/bin/
+COPY --from=skills --chown=node:node . /home/node/.claude/skills/
 
 USER node
 ENV HOME=/home/node

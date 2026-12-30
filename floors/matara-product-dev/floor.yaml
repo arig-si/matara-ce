@@ -1,0 +1,62 @@
+floor: Matara Product Development
+handoff_rounds: 5
+top_group:
+  name: matara-product-dev
+  root_station: product-lead
+  stations:
+    - name: product-lead
+      title: Product Lead
+      position: 0
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.3-astra, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119, effective-management]
+    - name: research
+      title: Research
+      position: 1
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119]
+    - name: architecture
+      title: Architecture
+      position: 2
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.3-astra, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119]
+    - name: ui-design
+      title: UI design
+      position: 3
+      worker:
+        llm:
+          harness:
+            claude-code: { model: sonnet }
+      skills: [floor-playbook, speak-rfc2119]
+    - name: qa-design
+      title: QA design
+      position: 4
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119]
+    - name: build
+      title: Build
+      position: 5
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119]
+    - name: review
+      title: Review
+      position: 6
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119]

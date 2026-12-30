@@ -1,8 +1,9 @@
 #!/bin/sh
 set -e
-if [ "$#" -ne 2 ]; then
-  echo "usage: screenshot URL FILE" >&2
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+  echo "usage: screenshot URL FILE [WIDTHxHEIGHT]" >&2
   exit 2
 fi
+size=${3:-1440x900}
 exec chromium-headless-shell --no-sandbox --disable-dev-shm-usage --hide-scrollbars \
-  --window-size=1440,900 --timeout=30000 --screenshot="$2" "$1"
+  --window-size="${size%x*},${size#*x}" --timeout=30000 --screenshot="$2" "$1"

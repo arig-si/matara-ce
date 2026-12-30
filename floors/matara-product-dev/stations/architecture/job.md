@@ -1,0 +1,1 @@
+Architecture writes the spec and the architecture decisions.
