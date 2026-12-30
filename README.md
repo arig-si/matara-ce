@@ -147,7 +147,7 @@ task acceptance:up
 task acceptance:down
 ```
 
-The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. It builds the images from your checkouts under `components/` and takes the `matara` command that `matara-cli` publishes for your commit, or builds it. To pick up changed code, take the stack down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data and its folder. Images and build caches stay.
+The stack always starts from scratch: when it already exists, `task acceptance:up` refuses. It takes the images that `matara`, `ducktory-workbench-docker` and `ducktory-community-extensions` publish for the commits checked out under `components/`, and the `matara` command that `matara-cli` publishes. It builds what has no published image or command, and what comes from a checkout with changes; for Matara's image, changes in `ducktory-design-system` count too. To pick up changed code, take the stack down and bring it up again. `task acceptance:down` does not ask before it stops the stack and deletes its data and its folder. Images and build caches stay.
 
 ## Components
 

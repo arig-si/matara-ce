@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Waits for what the acceptance suite downloads in GitHub Actions: the command of matara-cli for the
-# commit checked out in components/. The CI of its main branch publishes it a few minutes after a
-# commit lands.
+# Waits for what the acceptance suite downloads in GitHub Actions: the command of matara-cli and the
+# images of the components its stack runs, for the commits checked out in components/. The CI of
+# their main branches publishes them a few minutes after a commit lands.
 source "$(dirname "$0")/../../scripts/lib.sh"
 source "$(dirname "$0")/../../scripts/images.sh"
 
-COMPONENTS=(matara-cli)
+COMPONENTS=(matara-cli matara ducktory-workbench-docker ducktory-community-extensions)
 TIMEOUT=${WAIT_TIMEOUT:-900}
 INTERVAL=${WAIT_INTERVAL:-15}
 NO_RUN_GRACE=${WAIT_NO_RUN_GRACE:-180}

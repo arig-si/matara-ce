@@ -77,17 +77,58 @@ provide_cli() {
   echo "==> matara-cli: built the command of $rev"
 }
 
+pull_image() {
+  local ref=$1 output
+  if ! output=$(docker pull --quiet "$ref" 2>&1); then
+    echo "could not pull $ref: $(tail -n 1 <<<"$output")"
+    return 1
+  fi
+}
+
+services_of() {
+  compose config --format json |
+    jq -r --arg context "$ROOT/components/$1" '.services | to_entries[] | select(.value.build.context == $context).key'
+}
+
+provide_image() {
+  local name=$1 rev ref reason service
+  local -a services
+  services=($(services_of "$name"))
+  [ ${#services[@]} -gt 0 ] || die "no service of the stack is built from components/$name"
+  rev=$(revision "$name")
+  ref=ghcr.io/arig-si/$name:$rev
+  case $rev in
+    *-dirty) reason="the checkout has changes" ;;
+    *)
+      if [ "$name" = matara ] && [[ $(revision ducktory-design-system) == *-dirty ]]; then
+        reason="the checkout of ducktory-design-system has changes"
+      elif reason=$(pull_image "$ref"); then
+        for service in "${services[@]}"; do docker tag "$ref" "$COMPOSE_PROJECT_NAME-$service"; done
+        echo "==> $name: pulled the image of $rev"
+        return
+      fi
+      ;;
+  esac
+  [ "${GITHUB_ACTIONS-}" != true ] || die "$name at commit ${rev%-dirty}: $reason"
+  echo "==> $name: not pulled, $reason"
+  compose build "${services[@]}"
+  echo "==> $name: built the image of $rev"
+}
+
 up() {
   load_settings
   [ ! -e "$STACK_DIR" ] || die "the $NAME stack already exists in $STACK_DIR: take it down with task acceptance:down"
-  require_tools docker git
+  require_tools docker git jq
   require_cloned matara-cli matara ducktory-design-system ducktory-workbench-docker ducktory-community-extensions
 
   provide_cli
 
-  echo "==> building the images of the $NAME stack"
+  local name
+  for name in matara ducktory-workbench-docker ducktory-community-extensions; do
+    provide_image "$name"
+  done
   # up.sh builds only missing images, and the images of an earlier stack stay.
-  compose build
+  compose build stand-in-extension
   "$ROOT/scripts/stack/up.sh"
 }
 
