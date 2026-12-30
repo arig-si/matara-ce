@@ -21,7 +21,7 @@ top_group:
             - arig-si/matara-cli
             - arig-si/ducktory-workbench-docker
             - arig-si/ducktory-community-extensions
-          permissions: {contents: write, pull_requests: write, issues: write}
+          permissions: {contents: write, pull_requests: write, issues: write, actions: read, checks: read, workflows: write}
     - name: research
       title: Research
       position: 1
@@ -33,7 +33,7 @@ top_group:
       extensions:
         ai.ducktory.github:
           repositories: *repositories
-          permissions: {contents: read, pull_requests: read, issues: write}
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
     - name: architecture
       title: Architecture
       position: 2
@@ -45,7 +45,7 @@ top_group:
       extensions:
         ai.ducktory.github:
           repositories: *repositories
-          permissions: {contents: read, pull_requests: read, issues: write}
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
     - name: ui-design
       title: UI design
       position: 3
@@ -57,7 +57,7 @@ top_group:
       extensions:
         ai.ducktory.github:
           repositories: *repositories
-          permissions: {contents: read, pull_requests: read, issues: write}
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
     - name: qa-design
       title: QA design
       position: 4
@@ -69,7 +69,7 @@ top_group:
       extensions:
         ai.ducktory.github:
           repositories: *repositories
-          permissions: {contents: read, pull_requests: read, issues: write}
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
     - name: build
       title: Build
       position: 5
@@ -81,7 +81,7 @@ top_group:
       extensions:
         ai.ducktory.github:
           repositories: *repositories
-          permissions: {contents: read, pull_requests: read, issues: write}
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
     - name: review
       title: Review
       position: 6
@@ -93,4 +93,4 @@ top_group:
       extensions:
         ai.ducktory.github:
           repositories: *repositories
-          permissions: {contents: read, pull_requests: read, issues: write}
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
