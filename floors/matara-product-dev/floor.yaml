@@ -41,7 +41,7 @@ top_group:
         llm:
           harness:
             ducktory: { model: gpt-6.3-astra, inference: ai.ducktory.chatgpt }
-      skills: [floor-playbook, speak-rfc2119]
+      skills: [floor-playbook, speak-rfc2119, ponytail]
       extensions:
         ai.ducktory.github:
           repositories: *repositories
@@ -65,7 +65,7 @@ top_group:
         llm:
           harness:
             ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
-      skills: [floor-playbook, speak-rfc2119]
+      skills: [floor-playbook, speak-rfc2119, ponytail]
       extensions:
         ai.ducktory.github:
           repositories: *repositories
@@ -77,7 +77,7 @@ top_group:
         llm:
           harness:
             ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
-      skills: [floor-playbook, speak-rfc2119]
+      skills: [floor-playbook, speak-rfc2119, ponytail]
       extensions:
         ai.ducktory.github:
           repositories: *repositories
@@ -89,7 +89,7 @@ top_group:
         llm:
           harness:
             ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
-      skills: [floor-playbook, speak-rfc2119]
+      skills: [floor-playbook, speak-rfc2119, ponytail-review]
       extensions:
         ai.ducktory.github:
           repositories: *repositories

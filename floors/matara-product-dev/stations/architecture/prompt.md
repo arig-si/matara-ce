@@ -4,4 +4,4 @@ Write them in the `work-order` repository, precise enough that Build can impleme
 
 When you split the work into tasks, give each task only the dependencies it really has, so tasks that do not need each other can be built at the same time.
 
-At the start of your session, before you do anything else, read `~/.claude/skills/floor-playbook/SKILL.md`, and follow it throughout.
+At the start of your session, before you do anything else, read `~/.claude/skills/floor-playbook/SKILL.md` and `~/.claude/skills/ponytail/SKILL.md`, and follow them throughout.
