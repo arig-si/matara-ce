@@ -50,7 +50,7 @@ tasks:
   floors:matara-product-dev:build_image:
     desc: Build the Workbench image of the Matara Product Development Floor
     cmds:
-      - docker build -t matara-product-dev-workbench:local floors/matara-product-dev/workbench
+      - docker build --build-context skills=floors/matara-product-dev/skills -t matara-product-dev-workbench:local floors/matara-product-dev/workbench
 
   login:
     desc: Sign a Harness in for the stack, for example task login -- claude

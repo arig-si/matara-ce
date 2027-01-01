@@ -1,0 +1,96 @@
+floor: Matara Product Development
+handoff_rounds: 5
+top_group:
+  name: matara-product-dev
+  root_station: product-lead
+  stations:
+    - name: product-lead
+      title: Product Lead
+      position: 0
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.3-astra, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119, effective-management]
+      extensions:
+        ai.ducktory.github:
+          repositories: &repositories
+            - arig-si/matara-ce
+            - arig-si/matara
+            - arig-si/ducktory-design-system
+            - arig-si/matara-cli
+            - arig-si/ducktory-workbench-docker
+            - arig-si/ducktory-community-extensions
+          permissions: {contents: write, pull_requests: write, issues: write, actions: read, checks: read, workflows: write}
+    - name: research
+      title: Research
+      position: 1
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119]
+      extensions:
+        ai.ducktory.github:
+          repositories: *repositories
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
+    - name: architecture
+      title: Architecture
+      position: 2
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.3-astra, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119, ponytail]
+      extensions:
+        ai.ducktory.github:
+          repositories: *repositories
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
+    - name: ui-design
+      title: UI design
+      position: 3
+      worker:
+        llm:
+          harness:
+            claude-code: { model: sonnet }
+      skills: [floor-playbook, speak-rfc2119]
+      extensions:
+        ai.ducktory.github:
+          repositories: *repositories
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
+    - name: qa-design
+      title: QA design
+      position: 4
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119, ponytail]
+      extensions:
+        ai.ducktory.github:
+          repositories: *repositories
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
+    - name: build
+      title: Build
+      position: 5
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119, ponytail]
+      extensions:
+        ai.ducktory.github:
+          repositories: *repositories
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}
+    - name: review
+      title: Review
+      position: 6
+      worker:
+        llm:
+          harness:
+            ducktory: { model: gpt-6.2-sol, inference: ai.ducktory.chatgpt }
+      skills: [floor-playbook, speak-rfc2119, ponytail-review]
+      extensions:
+        ai.ducktory.github:
+          repositories: *repositories
+          permissions: {contents: read, pull_requests: read, issues: write, actions: read, checks: read}

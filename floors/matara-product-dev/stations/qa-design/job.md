@@ -1,0 +1,1 @@
+QA design writes the tests the implementation must pass.
